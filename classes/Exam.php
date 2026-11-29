@@ -20,117 +20,150 @@ class Exam{
     $query = "SELECT * FROM tbl_category ORDER BY id ASC";
     return $this->db->select($query);
 }
-
 public function addQuestions($data) {
-    $category_id = $this->fm->validation($data['category_id']);
-    $subject_id  = $this->fm->validation($data['subject_id']);
-    $quesNo      = $this->fm->validation($data['quesNo']);
-    $ques        = mysqli_real_escape_string($this->db->link, $data['ques']);
-    
+    $quesNo      = isset($data['quesNo']) ? mysqli_real_escape_string($this->db->link, trim($data['quesNo'])) : 0;
+    $category_id = isset($data['category_id']) ? (int)$data['category_id'] : 0;
+    $subject_id  = isset($data['subject_id']) ? (int)$data['subject_id'] : 0;
+    $ques        = isset($data['ques']) ? mysqli_real_escape_string($this->db->link, trim($data['ques'])) : '';
+    $hints       = isset($data['hints']) ? trim($data['hints']) : '';
+
     $ans = array();
-    $ans[1] = $this->fm->validation($data['ans1']);
-    $ans[2] = $this->fm->validation($data['ans2']);
-    $ans[3] = $this->fm->validation($data['ans3']);
-    $ans[4] = $this->fm->validation($data['ans4']);
-    $rightAns = $this->fm->validation($data['rightAns']);
+    $ans[1] = isset($data['ans1']) ? mysqli_real_escape_string($this->db->link, trim($data['ans1'])) : '';
+    $ans[2] = isset($data['ans2']) ? mysqli_real_escape_string($this->db->link, trim($data['ans2'])) : '';
+    $ans[3] = isset($data['ans3']) ? mysqli_real_escape_string($this->db->link, trim($data['ans3'])) : '';
+    $ans[4] = isset($data['ans4']) ? mysqli_real_escape_string($this->db->link, trim($data['ans4'])) : '';
 
-    $query = "INSERT INTO tbl_ques(quesNo, category_id, subject_id, ques) 
-              VALUES('$quesNo', '$category_id', '$subject_id', '$ques')";
-    
-    $insert_ques = mysqli_query($this->db->link, $query);
+    $rightAns = isset($data['rightAns']) ? (int)$data['rightAns'] : 0;
 
-    if ($insert_ques) {
-        $inserted_ques_id = mysqli_insert_id($this->db->link);
+    if ($ques == "" || $ans[1] == "" || $ans[2] == "" || $ans[3] == "" || $ans[4] == "" || $rightAns < 1 || $rightAns > 4) {
+        return "<div class='p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold'>অনুগ্রহ করে সকল আবশ্যকীয় ঘর সঠিকভাবে পূরণ করুন।</div>";
+    }
 
+    $hintsSql = ($hints !== '')
+        ? "'" . mysqli_real_escape_string($this->db->link, $hints) . "'"
+        : "NULL";
+
+    $qQuery = "INSERT INTO tbl_ques (quesNo, category_id, subject_id, ques, isDeleted, hints)
+               VALUES ('$quesNo', '$category_id', '$subject_id', '$ques', 0, $hintsSql)";
+    $inserted_row = $this->db->insert($qQuery);
+
+    if ($inserted_row) {
+        $lastQuesId = $this->db->link->insert_id;
         foreach ($ans as $key => $ansName) {
-            if (!empty($ansName)) {
-                $rAns = ($rightAns == $key) ? '1' : '0';
-                $ansNameEscaped = mysqli_real_escape_string($this->db->link, $ansName);
-                
-                $ansQuery = "INSERT INTO tbl_ans(quesNo, rightAns, ans) 
-                             VALUES('$inserted_ques_id', '$rAns', '$ansNameEscaped')";
-                
-                mysqli_query($this->db->link, $ansQuery);
+            if ($ansName != '') {
+                $rQuery = ($rightAns == $key) ? '1' : '0';
+                $aQuery = "INSERT INTO tbl_ans (quesNo, rightAns, ans) VALUES ('$lastQuesId', '$rQuery', '$ansName')";
+                $this->db->insert($aQuery);
             }
         }
-
-        return "<div class='p-4 mb-4 text-sm text-emerald-800 rounded-xl bg-emerald-50 border border-emerald-200'>প্রশ্ন ও উত্তরসমূহ সফলভাবে সেভ হয়েছে!</div>";
-    } else {
-        return "<div class='p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 border border-red-200'>এরর: " . mysqli_error($this->db->link) . "</div>";
+        return "<div class='p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold'>প্রশ্নটি সফলভাবে যুক্ত হয়েছে!</div>";
     }
+
+    return "<div class='p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold'>প্রশ্ন যুক্ত করতে সমস্যা হয়েছে।</div>";
 }
 
-public function importBulkQuestions($fileData) {
-    if (!isset($fileData['csv_file']) || $fileData['csv_file']['error'] != 0) {
-        return "<div class='p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold'>সঠিক CSV ফাইল আপলোড করুন!</div>";
+public function importBulkQuestions($files) {
+    if (!isset($files['csv_file']) || $files['csv_file']['error'] !== UPLOAD_ERR_OK) {
+        return "<div class='p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold'>সঠিক CSV ফাইল নির্বাচন করুন।</div>";
     }
 
-    $fileName = $fileData['csv_file']['tmp_name'];
-    $fileSize = $fileData['csv_file']['size'];
+    $tmpName = $files['csv_file']['tmp_name'];
+    $handle  = fopen($tmpName, 'r');
+    if ($handle === false) {
+        return "<div class='p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold'>CSV ফাইলটি ওপেন করা যাচ্ছে না।</div>";
+    }
 
-    if ($fileSize > 0) {
-        $file = fopen($fileName, "r");
-        fgetcsv($file);
+    $rowIndex      = 0;
+    $importedCount = 0;
+    $colMap        = array(
+        'category_id' => 0,
+        'subject_id'  => 1,
+        'ques'        => 2,
+        'ans1'        => 3,
+        'ans2'        => 4,
+        'ans3'        => 5,
+        'ans4'        => 6,
+        'rightAns'    => 7,
+        'hints'       => 8
+    );
 
-        $insertedCount = 0;
+    while (($row = fgetcsv($handle, 0, ",")) !== false) {
+        if ($rowIndex === 0) {
+            // UTF-8 BOM থাকলে রিমুভ করা
+            if (isset($row[0])) {
+                $row[0] = preg_replace('/^\xEF\xBB\xBF/', '', trim($row[0]));
+            }
+            $normalizedHeaders = array_map(function($h) {
+                return strtolower(trim($h));
+            }, $row);
 
-        while (($column = fgetcsv($file, 10000, ",")) !== FALSE) {
-            if (empty(array_filter($column))) {
+            // প্রথম লাইন হেডার কি না তা যাচাই
+            if (in_array('ques', $normalizedHeaders) || in_array('rightans', $normalizedHeaders)) {
+                foreach ($normalizedHeaders as $idx => $colName) {
+                    if ($colName === 'category_id') $colMap['category_id'] = $idx;
+                    elseif ($colName === 'subject_id') $colMap['subject_id']  = $idx;
+                    elseif ($colName === 'ques')        $colMap['ques']        = $idx;
+                    elseif ($colName === 'ans1')        $colMap['ans1']        = $idx;
+                    elseif ($colName === 'ans2')        $colMap['ans2']        = $idx;
+                    elseif ($colName === 'ans3')        $colMap['ans3']        = $idx;
+                    elseif ($colName === 'ans4')        $colMap['ans4']        = $idx;
+                    elseif ($colName === 'rightans')    $colMap['rightAns']    = $idx;
+                    elseif ($colName === 'hints' || $colName === 'explanation') $colMap['hints'] = $idx;
+                }
+                $rowIndex++;
                 continue;
             }
-
-            $category_id = isset($column[0]) ? mysqli_real_escape_string($this->db->link, trim($column[0])) : '';
-            $subject_id  = isset($column[1]) ? mysqli_real_escape_string($this->db->link, trim($column[1])) : '';
-            $ques        = isset($column[2]) ? mysqli_real_escape_string($this->db->link, trim($column[2])) : '';
-            $ans1        = isset($column[3]) ? mysqli_real_escape_string($this->db->link, trim($column[3])) : '';
-            $ans2        = isset($column[4]) ? mysqli_real_escape_string($this->db->link, trim($column[4])) : '';
-            $ans3        = isset($column[5]) ? mysqli_real_escape_string($this->db->link, trim($column[5])) : '';
-            $ans4        = isset($column[6]) ? mysqli_real_escape_string($this->db->link, trim($column[6])) : '';
-            $rightAns    = isset($column[7]) ? mysqli_real_escape_string($this->db->link, trim($column[7])) : '';
-
-            if (!empty($ques) && !empty($ans1) && !empty($ans2) && !empty($rightAns)) {
-                $nextQuesNo = 1;
-                $numQuery = "SELECT MAX(quesNo) AS max_no FROM tbl_ques 
-                             WHERE category_id = '$category_id' AND subject_id = '$subject_id'";
-                $numRes = $this->db->select($numQuery);
-                
-                if ($numRes) {
-                    $row = $numRes->fetch_assoc();
-                    if ($row['max_no'] !== NULL) {
-                        $nextQuesNo = (int)$row['max_no'] + 1;
-                    }
-                }
-
-                $query = "INSERT INTO tbl_ques(quesNo, category_id, subject_id, ques) 
-                          VALUES('$nextQuesNo', '$category_id', '$subject_id', '$ques')";
-                $insert_row = $this->db->insert($query);
-
-                if ($insert_row) {
-                    $quesId = $this->db->link->insert_id;
-
-                    $options = array(1 => $ans1, 2 => $ans2, 3 => $ans3, 4 => $ans4);
-
-                    foreach ($options as $key => $option_name) {
-                        if ($option_name !== '') {
-                            $right_val = ($rightAns == $key) ? '1' : '0';
-                            
-                            $ansQuery = "INSERT INTO tbl_ans(quesNo, rightAns, ans) 
-                                         VALUES('$quesId', '$right_val', '$option_name')";
-                            $this->db->insert($ansQuery);
-                        }
-                    }
-                    $insertedCount++;
-                }
-            }
         }
-        fclose($file);
+        $rowIndex++;
 
-        if ($insertedCount > 0) {
-            return "<div class='p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold'>সফলভাবে মোট {$insertedCount} টি প্রশ্ন ইম্পোর্ট করা হয়েছে!</div>";
-        } else {
-            return "<div class='p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold'>কোনো ডাটা ইম্পোর্ট করা সম্ভব হয়নি। ফাইলের ফরম্যাট যাচাই করুন।</div>";
+        // সম্পূর্ণ ফাঁকা লাইন স্কিপ করা
+        if (count(array_filter($row, function($v) { return trim((string)$v) !== ''; })) === 0) {
+            continue;
+        }
+
+        $category_id = isset($row[$colMap['category_id']]) ? (int)trim($row[$colMap['category_id']]) : 0;
+        $subject_id  = isset($row[$colMap['subject_id']])  ? (int)trim($row[$colMap['subject_id']])  : 0;
+        $ques        = isset($row[$colMap['ques']])        ? trim($row[$colMap['ques']])        : '';
+        $ans1        = isset($row[$colMap['ans1']])        ? trim($row[$colMap['ans1']])        : '';
+        $ans2        = isset($row[$colMap['ans2']])        ? trim($row[$colMap['ans2']])        : '';
+        $ans3        = isset($row[$colMap['ans3']])        ? trim($row[$colMap['ans3']])        : '';
+        $ans4        = isset($row[$colMap['ans4']])        ? trim($row[$colMap['ans4']])        : '';
+        $rightAns    = isset($row[$colMap['rightAns']])    ? (int)trim($row[$colMap['rightAns']]) : 0;
+        $hints       = isset($row[$colMap['hints']])       ? trim($row[$colMap['hints']])       : '';
+
+        if ($ques === '' || $ans1 === '' || $ans2 === '' || $ans3 === '' || $ans4 === '' || $rightAns < 1 || $rightAns > 4) {
+            continue;
+        }
+
+        $totalRows = $this->getTotalRows();
+        $nextQuesNo = $totalRows ? ($totalRows + 1) : 1;
+
+        $quesEsc    = mysqli_real_escape_string($this->db->link, $ques);
+        $hintsSql   = ($hints !== '')
+            ? "'" . mysqli_real_escape_string($this->db->link, $hints) . "'"
+            : "NULL";
+
+        $qQuery = "INSERT INTO tbl_ques (quesNo, category_id, subject_id, ques, isDeleted, hints)
+                   VALUES ('$nextQuesNo', '$category_id', '$subject_id', '$quesEsc', 0, $hintsSql)";
+        if ($this->db->insert($qQuery)) {
+            $lastQuesId = $this->db->link->insert_id;
+            $choices = array(
+                1 => mysqli_real_escape_string($this->db->link, $ans1),
+                2 => mysqli_real_escape_string($this->db->link, $ans2),
+                3 => mysqli_real_escape_string($this->db->link, $ans3),
+                4 => mysqli_real_escape_string($this->db->link, $ans4),
+            );
+            foreach ($choices as $k => $val) {
+                $isR = ($rightAns === $k) ? '1' : '0';
+                $this->db->insert("INSERT INTO tbl_ans (quesNo, rightAns, ans) VALUES ('$lastQuesId', '$isR', '$val')");
+            }
+            $importedCount++;
         }
     }
+
+    fclose($handle);
+
+    return "<div class='p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold'>মোট {$importedCount}টি প্রশ্ন সফলভাবে CSV থেকে ইম্পোর্ট হয়েছে!</div>";
 }
 
 public function addCircular($data) {
@@ -887,6 +920,7 @@ public function updateQuestionById($id, $data) {
     $subject_id  = (int)$this->fm->validation($data['subject_id'] ?? 0);
     $quesNo      = (int)$this->fm->validation($data['quesNo'] ?? 0);
     $ques        = mysqli_real_escape_string($this->db->link, trim($data['ques'] ?? ''));
+    $hints       = isset($data['hints']) ? trim($data['hints']) : '';
     $rightAns    = (int)$this->fm->validation($data['rightAns'] ?? 0);
 
     $ans = array(
@@ -899,9 +933,14 @@ public function updateQuestionById($id, $data) {
     if ($id <= 0 || $category_id <= 0 || $subject_id <= 0 || $ques === '') {
         return "<div class='p-4 mb-4 text-xs text-rose-700 bg-rose-100 rounded-xl font-bold'>ক্যাটাগরি, বিষয় এবং প্রশ্ন সঠিকভাবে পূরণ করুন!</div>";
     }
-	$updateQuesQuery = "UPDATE tbl_ques 
-                    SET category_id = '$category_id', subject_id = '$subject_id', ques = '$ques' 
-                    WHERE id = '$id'";					
+
+    $hintsSql = ($hints !== '')
+        ? "'" . mysqli_real_escape_string($this->db->link, $hints) . "'"
+        : "NULL";
+
+    $updateQuesQuery = "UPDATE tbl_ques 
+                        SET category_id = '$category_id', subject_id = '$subject_id', ques = '$ques', hints = $hintsSql 
+                        WHERE id = '$id'";					
     $updatedQues = $this->db->update($updateQuesQuery);
 
     if ($updatedQues) {

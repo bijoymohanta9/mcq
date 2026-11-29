@@ -33,6 +33,37 @@ if (!$total) {
         $total = Session::get("exam_total_ques") ? Session::get("exam_total_ques") : $exm->getTotalRows();
     }
 }
+
+// Hints সংগ্রহ করার হেল্পার ফাংশন
+function getQuestionHints($db, $question, $fallbackQuesNo = null) {
+    if (is_array($question) && array_key_exists('hints', $question) && !empty(trim((string)$question['hints']))) {
+        return trim($question['hints']);
+    }
+
+    if (is_array($question) && !empty($question['id'])) {
+        $qId = (int)$question['id'];
+        $res = $db->select("SELECT hints FROM tbl_ques WHERE id = '$qId' LIMIT 1");
+        if ($res && $res->num_rows > 0) {
+            $row = $res->fetch_assoc();
+            if (!empty(trim((string)$row['hints']))) {
+                return trim($row['hints']);
+            }
+        }
+    }
+
+    $qNo = (is_array($question) && !empty($question['quesNo'])) ? (int)$question['quesNo'] : (int)$fallbackQuesNo;
+    if ($qNo > 0) {
+        $res = $db->select("SELECT hints FROM tbl_ques WHERE quesNo = '$qNo' AND isDeleted = 0 LIMIT 1");
+        if ($res && $res->num_rows > 0) {
+            $row = $res->fetch_assoc();
+            if (!empty(trim((string)$row['hints']))) {
+                return trim($row['hints']);
+            }
+        }
+    }
+
+    return '';
+}
 ?>
 
 <div class="max-w-4xl mx-auto my-10 px-4">
@@ -73,6 +104,7 @@ if (!$total) {
                         // প্রশ্নের মূল আইডি নির্ধারণ (id অথবা quesNo)
                         $realQuesId    = isset($question['id']) ? $question['id'] : (isset($question['quesNo']) ? $question['quesNo'] : $quesNo);
                         $selectedAnsId = isset($userAnswers[$quesNo]) ? $userAnswers[$quesNo] : (isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null);
+                        $hintsText     = getQuestionHints($db, $question, $quesNo);
         ?>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <!-- Question Title Header -->
@@ -140,6 +172,18 @@ if (!$total) {
                             echo "<p class='text-xs text-rose-500 italic p-2'>কোনো উত্তর পাওয়া যায়নি!</p>";
                         }
                     ?>
+
+                    <?php if ($hintsText !== ''): ?>
+                        <div class="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                                <span>ব্যাখ্যা (Explanation):</span>
+                            </div>
+                            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                                <?php echo nl2br(htmlspecialchars($hintsText, ENT_QUOTES, 'UTF-8')); ?>
+                            </p>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php 
@@ -167,6 +211,7 @@ if (!$total) {
                         
                         $realQuesId    = isset($question['id']) ? $question['id'] : $question['quesNo'];
                         $selectedAnsId = isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null;
+                        $hintsText     = getQuestionHints($db, $question, $question['quesNo'] ?? null);
         ?>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <div class="bg-slate-50 border-b border-slate-100 p-5">
@@ -229,6 +274,18 @@ if (!$total) {
                             echo "<p class='text-xs text-rose-500 italic p-2'>কোনো উত্তর পাওয়া যায়নি!</p>";
                         }
                     ?>
+
+                    <?php if ($hintsText !== ''): ?>
+                        <div class="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
+                                <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                                <span>ব্যাখ্যা (Explanation):</span>
+                            </div>
+                            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                                <?php echo nl2br(htmlspecialchars($hintsText, ENT_QUOTES, 'UTF-8')); ?>
+                            </p>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         <?php 

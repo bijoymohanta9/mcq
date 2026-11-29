@@ -102,7 +102,8 @@
                             <th class="px-3 py-2 border-r border-slate-200 font-mono">ans2</th>
                             <th class="px-3 py-2 border-r border-slate-200 font-mono">ans3</th>
                             <th class="px-3 py-2 border-r border-slate-200 font-mono">ans4</th>
-                            <th class="px-3 py-2 font-mono">rightAns</th>
+                            <th class="px-3 py-2 border-r border-slate-200 font-mono">rightAns</th>
+                            <th class="px-3 py-2 font-mono">hints</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 font-mono text-[11px]">
@@ -114,7 +115,8 @@
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">High Text Markup...</td>
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">Hyper Text Makeup...</td>
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">None</td>
-                            <td class="px-3 py-2 font-bold text-emerald-600">1</td>
+                            <td class="px-3 py-2 border-r border-slate-100 font-bold text-emerald-600">1</td>
+                            <td class="px-3 py-2 font-sans min-w-[150px]">HTML মানে Hyper Text Markup Language।</td>
                         </tr>
                         <tr>
                             <td class="px-3 py-2 border-r border-slate-100">5</td>
@@ -124,13 +126,14 @@
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">Server-side</td>
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">Database</td>
                             <td class="px-3 py-2 border-r border-slate-100 font-sans">Markup</td>
-                            <td class="px-3 py-2 font-bold text-emerald-600">2</td>
+                            <td class="px-3 py-2 border-r border-slate-100 font-bold text-emerald-600">2</td>
+                            <td class="px-3 py-2 font-sans min-w-[150px]">PHP কোড সার্ভারে এক্সিকিউট হয়।</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <p class="text-[11px] text-slate-500 mt-2">
-                <b>নোট:</b> <code class="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700">rightAns</code> কলামে সঠিক উত্তরের ক্রমানুমিক নম্বর (যেমন: ১, ২, ৩ অথবা ৪) দিতে হবে।
+                <b>নোট:</b> <code class="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700">rightAns</code> কলামে সঠিক উত্তরের ক্রমানুমিক নম্বর (১, ২, ৩ অথবা ৪) দিতে হবে এবং <code class="bg-slate-200/60 px-1 py-0.5 rounded text-slate-700">hints</code> কলামে প্রশ্নের ব্যাখ্যা দেওয়া যাবে (ঐচ্ছিক)।
             </p>
         </div>
     </div>
@@ -233,18 +236,27 @@
                 </div>
             </div>
 
-            <!-- Right Answer Selection -->
-            <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
-                <label class="block text-xs font-bold text-indigo-900 uppercase tracking-wider mb-2">
-                    সঠিক উত্তর নম্বর (Correct Answer Number) <span class="text-rose-500">*</span>
-                </label>
-                <select name="rightAns" required class="w-full md:w-1/2 bg-white border border-indigo-200 text-slate-800 text-xs rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none transition">
-                    <option value="">-- সঠিক অপশন নম্বর নির্বাচন করুন --</option>
-                    <option value="1">অপশন ১ (Choice One)</option>
-                    <option value="2">Option 2 (Choice Two)</option>
-                    <option value="3">অপশন ৩ (Choice Three)</option>
-                    <option value="4">অপশন ৪ (Choice Four)</option>
-                </select>
+            <!-- Right Answer Selection & Explanation (hints) Side-by-Side -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-4">
+                    <label class="block text-xs font-bold text-indigo-900 uppercase tracking-wider mb-2">
+                        সঠিক উত্তর নম্বর (Correct Answer Number) <span class="text-rose-500">*</span>
+                    </label>
+                    <select name="rightAns" required class="w-full bg-white border border-indigo-200 text-slate-800 text-xs rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        <option value="">-- সঠিক অপশন নম্বর নির্বাচন করুন --</option>
+                        <option value="1">অপশন ১ (Choice One)</option>
+                        <option value="2">অপশন ২ (Choice Two)</option>
+                        <option value="3">অপশন ৩ (Choice Three)</option>
+                        <option value="4">অপশন ৪ (Choice Four)</option>
+                    </select>
+                </div>
+
+                <div class="bg-amber-50/50 border border-amber-200/80 rounded-xl p-4">
+                    <label for="hints" class="block text-xs font-bold text-amber-900 uppercase tracking-wider mb-2">
+                        প্রশ্নের ব্যাখ্যা (Explanation / Hints)
+                    </label>
+                    <textarea id="hints" name="hints" rows="2" placeholder="সঠিক উত্তরের সংক্ষিপ্ত ব্যাখ্যা বা হিন্টস লিখুন..." class="w-full bg-white border border-amber-200 text-slate-800 text-xs rounded-xl px-3.5 py-2 focus:ring-2 focus:ring-amber-400 outline-none transition"></textarea>
+                </div>
             </div>
 
             <!-- Submit Button -->
