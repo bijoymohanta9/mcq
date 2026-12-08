@@ -7,11 +7,52 @@
     include_once '../classes/Exam.php';
     $exm = new Exam();
 
-    // ১. সিঙ্গেল প্রশ্ন ম্যানুয়ালি যুক্ত করার হ্যান্ডলার
+    // ১. AJAX এর মাধ্যমে সিঙ্গেল প্রশ্ন যুক্ত করার হ্যান্ডলার (No Page Reload)
+    if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['ajax_single_add'])) {
+        header('Content-Type: application/json');
+
+        $cat_id = isset($_POST['category_id']) ? (int)$_POST['category_id'] : 0;
+        $sub_id = isset($_POST['subject_id']) ? (int)$_POST['subject_id'] : 0;
+
+        if ($cat_id > 0) $_SESSION['locked_category_id'] = $cat_id;
+        if ($sub_id > 0) $_SESSION['locked_subject_id']  = $sub_id;
+
+        $addQue = $exm->addQuestions($_POST);
+        $isSuccess = (strpos($addQue, 'সফলভাবে') !== false);
+
+        $total = $exm->getTotalRows();
+        $next  = $total ? ($total + 1) : 1;
+
+        echo json_encode([
+            'status'      => $isSuccess ? 'success' : 'error',
+            'message'     => $addQue,
+            'nextQuesNo'  => $next,
+            'category_id' => $_SESSION['locked_category_id'] ?? 0,
+            'subject_id'  => $_SESSION['locked_subject_id'] ?? 0
+        ]);
+        exit();
+    }
+
+    // Fallback: যদি কোনো কারণে সাধারণ POST সাবমিট হয়
     if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['single_add'])) {
+        if (!empty($_POST['category_id'])) {
+            $_SESSION['locked_category_id'] = (int)$_POST['category_id'];
+        }
+        if (!empty($_POST['subject_id'])) {
+            $_SESSION['locked_subject_id'] = (int)$_POST['subject_id'];
+        }
+
         $addQue = $exm->addQuestions($_POST);
         $_SESSION['msg'] = $addQue;
         
+        header("Location: quesadd.php");
+        exit();
+    }
+
+    // নতুন করে ক্যাটাগরি ও বিষয় সিলেক্ট করার (রিসেট) হ্যান্ডলার
+    if (isset($_GET['reset_selection'])) {
+        unset($_SESSION['locked_category_id']);
+        unset($_SESSION['locked_subject_id']);
         header("Location: quesadd.php");
         exit();
     }
@@ -38,6 +79,11 @@
         $msg = $_SESSION['msg'];
         unset($_SESSION['msg']);
     }
+
+    // সেশনে সেভ থাকা ক্যাটাগরি ও বিষয় চেক করা
+    $saved_cat_id = isset($_SESSION['locked_category_id']) ? (int)$_SESSION['locked_category_id'] : 0;
+    $saved_sub_id = isset($_SESSION['locked_subject_id']) ? (int)$_SESSION['locked_subject_id'] : 0;
+    $is_locked    = ($saved_cat_id > 0 && $saved_sub_id > 0);
 ?>
 
 <div class="w-full max-w-4xl mx-auto my-8 px-4 space-y-8">
@@ -48,12 +94,12 @@
         <p class="text-slate-500 text-xs mt-1">ম্যানুয়ালি ফরম পুরণ করে অথবা CSV ফাইল আপলোড করে একসাথে একাধিক প্রশ্ন এন্ট্রি দিন</p>
     </div>
 
-    <!-- Alert Messages -->
-    <?php if (!empty($msg)): ?>
-        <div>
+    <!-- Alert Messages (AJAX & Session উভয়ের জন্য) -->
+    <div id="alertBox">
+        <?php if (!empty($msg)): ?>
             <?php echo $msg; ?>
-        </div>
-    <?php endif; ?>
+        <?php endif; ?>
+    </div>
 
     <!-- Bulk CSV/Excel Import Section -->
     <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border border-emerald-200/80 rounded-2xl p-6 shadow-sm space-y-6">
@@ -140,14 +186,35 @@
 
     <!-- Manual Form Card -->
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-8">
-        <div class="mb-6 border-b border-slate-100 pb-4">
-            <h2 class="text-base font-bold text-slate-800">ম্যানুয়াল প্রশ্ন এন্ট্রি</h2>
+
+        <!-- Manual Form Card -->
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-8">
+        <div class="mb-6 border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <h2 class="text-base font-bold text-slate-800">ম্যানুয়াল প্রশ্ন এন্ট্রি</h2>
+                <?php if ($is_locked): ?>
+                    <p class="text-[11px] text-emerald-600 font-semibold mt-0.5">
+                        <i class="fa-solid fa-lock mr-1"></i> নির্বাচিত ক্যাটাগরি ও বিষয়ে প্রশ্ন যুক্ত হচ্ছে
+                    </p>
+                <?php endif; ?>
+            </div>
+
+            <?php if ($is_locked): ?>
+                <a href="quesadd.php?reset_selection=1" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 transition">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>ক্যাটাগরি ও বিষয় পরিবর্তন করুন</span>
+                </a>
+            <?php endif; ?>
         </div>
 
         <form action="quesadd.php" method="post" class="space-y-6">
             <input type="hidden" name="single_add" value="1">
             
-            <!-- Category, Subject & Question No. (Grid Layout) -->
+            <?php if ($is_locked): ?>
+                <input type="hidden" name="category_id" value="<?php echo $saved_cat_id; ?>">
+                <input type="hidden" name="subject_id" value="<?php echo $saved_sub_id; ?>">
+            <?php endif; ?>
+            
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 
                 <!-- Exam Category -->
@@ -156,14 +223,15 @@
                         পরীক্ষার ধরন (Category) <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
-                        <select name="category_id" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition appearance-none">
+                        <select name="category_id" <?php echo $is_locked ? 'disabled' : 'required'; ?> class="w-full <?php echo $is_locked ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 text-slate-800'; ?> border border-slate-300 text-xs rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition appearance-none">
                             <option value="">-- ক্যাটাগরি সিলেক্ট করুন --</option>
                             <?php 
                                 $query = "SELECT * FROM tbl_category ORDER BY category_name ASC";
                                 $getCats = $db->select($query);
                                 if ($getCats) {
                                     while ($cat = $getCats->fetch_assoc()) {
-                                        echo "<option value='{$cat['id']}'>{$cat['id']} - {$cat['category_name']}</option>";
+                                        $sel = ($cat['id'] == $saved_cat_id) ? 'selected' : '';
+                                        echo "<option value='{$cat['id']}' {$sel}>{$cat['id']} - {$cat['category_name']}</option>";
                                     }
                                 }
                             ?>
@@ -178,14 +246,15 @@
                         বিষয় (Subject) <span class="text-rose-500">*</span>
                     </label>
                     <div class="relative">
-                        <select name="subject_id" required class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition appearance-none">
+                        <select name="subject_id" <?php echo $is_locked ? 'disabled' : 'required'; ?> class="w-full <?php echo $is_locked ? 'bg-slate-100 text-slate-500 cursor-not-allowed' : 'bg-slate-50 text-slate-800'; ?> border border-slate-300 text-xs rounded-xl px-3.5 py-3 focus:ring-2 focus:ring-indigo-500 outline-none transition appearance-none">
                             <option value="">-- বিষয় সিলেক্ট করুন --</option>
                             <?php 
                                 $query = "SELECT * FROM tbl_subject ORDER BY subject_name ASC";
                                 $getSubs = $db->select($query);
                                 if ($getSubs) {
                                     while ($sub = $getSubs->fetch_assoc()) {
-                                        echo "<option value='{$sub['id']}'>{$sub['id']} - {$sub['subject_name']}</option>";
+                                        $sel = ($sub['id'] == $saved_sub_id) ? 'selected' : '';
+                                        echo "<option value='{$sub['id']}' {$sel}>{$sub['id']} - {$sub['subject_name']}</option>";
                                     }
                                 }
                             ?>
@@ -210,7 +279,7 @@
                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                     প্রশ্ন (Question Title) <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="ques" rows="3" placeholder="প্রশ্নটি লিখুন..." required class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl p-3.5 focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
+                <textarea name="ques" rows="3" placeholder="প্রশ্নটি লিখুন..." required autofocus class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-xs rounded-xl p-3.5 focus:ring-2 focus:ring-indigo-500 outline-none transition"></textarea>
             </div>
 
             <!-- Choices Grid -->
@@ -263,13 +332,3 @@
             <div class="pt-2">
                 <button type="submit" class="w-full md:w-auto px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all flex items-center justify-center gap-2">
                     <i class="fa-solid fa-plus-circle text-sm"></i>
-                    <span>প্রশ্নটি যোগ করুন</span>
-                </button>
-            </div>
-
-        </form>
-    </div>
-
-</div>
-
-<?php include 'inc/footer.php'; ?>
