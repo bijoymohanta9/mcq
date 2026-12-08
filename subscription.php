@@ -49,7 +49,19 @@
                                 <div class="w-12 h-12 <?php echo $color['bg']; ?> <?php echo $color['text']; ?> rounded-xl flex items-center justify-center mb-4 text-xl <?php echo $color['hover']; ?> group-hover:text-white transition">
                                     <i class="fa-solid <?php echo $icon; ?>"></i>
                                 </div>
-                                <h4 class="font-bold text-slate-800 text-lg mb-1"><?php echo htmlspecialchars($cat['category_name']); ?></h4>
+                                <h4 class="font-bold text-slate-800 text-lg mb-1"><?php
+    $highlightCatId = isset($_GET['highlight_cat']) ? (int)$_GET['highlight_cat'] : 0;
+    // শুধু যে ক্যাটাগরিতে ক্লিক করে আসা হয়েছে, অথবা ডাটাবেসে নতুন যোগ হওয়া আইডি (যেমন id >= 8)
+    $isNewCat = ($highlightCatId > 0 && $highlightCatId === (int)$cat['id']) || ((int)$cat['id'] >= 8);
+?>
+<div class="flex items-center gap-2 mb-1 flex-wrap">
+    <h4 class="font-bold text-slate-800 text-lg"><?php echo htmlspecialchars($cat['category_name']); ?></h4>
+    <?php if ($isNewCat) { ?>
+        <span class="new-blink-badge inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
+            New
+        </span>
+    <?php } ?>
+</div></h4>
                                 <p class="text-slate-500 text-xs leading-relaxed"><?php echo htmlspecialchars($cat['category_name']); ?> সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্ট।</p>
                             </div>
                             <div class="mt-4 flex items-center justify-between text-xs <?php echo $color['text']; ?> font-semibold">

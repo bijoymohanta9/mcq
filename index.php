@@ -26,11 +26,27 @@
 <meta name="description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট এবং A-Z আবেদন সহায়তা।">
 
 <!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- <script src="https://cdn.tailwindcss.com"></script> -->
 <!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Hind Siliguri"', 'system-ui', 'sans-serif'] } } } };
+</script> -->
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Font: Noto Sans Bengali -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  };
 </script>
 
 <style>
@@ -41,7 +57,7 @@
     color-scheme:light;
   }
   html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);}
-  body{font-family:'Hind Siliguri',system-ui,sans-serif;background:#f1f5f9;color:#1e293b;overflow-x:hidden;}
+  body{background:#f1f5f9;color:#1e293b;overflow-x:hidden;}
   *:focus-visible{outline:2px solid #4f46e5;outline-offset:2px;border-radius:6px;}
 
   .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}

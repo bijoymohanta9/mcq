@@ -1,5 +1,6 @@
 <?php
     ob_start();
+    date_default_timezone_set('Asia/Dhaka');
     $filepath = realpath(dirname(__FILE__));
     include_once ($filepath.'/../lib/Session.php');
     Session::init();
@@ -26,9 +27,14 @@
     // Active page helper
     $currentPage = basename($_SERVER['PHP_SELF']);
 
-    // Header navbar user picture lookup (if available)
+    // Header navbar user picture lookup & Notification data
     $navPicPath = '';
     $navInitial = strtoupper(substr(Session::get('name') ?? 'R', 0, 1));
+    $hasApprovedSub = false;
+    $hasAnySub = false;
+    $notifications = [];
+    $unreadCount = 0;
+
     if (Session::get("login") == true) {
         $navSessionUserId = (int)(Session::get("userId") ?? Session::get("user_id") ?? Session::get("id") ?? $_SESSION['userId'] ?? $_SESSION['user_id'] ?? 0);
         $navUserRow = false;
@@ -39,6 +45,7 @@
             $navRes = $db->select("SELECT * FROM tbl_user WHERE email = '$safeNavEmail' LIMIT 1");
             if ($navRes && $navRes->num_rows > 0) {
                 $navUserRow = $navRes->fetch_assoc();
+                $navSessionUserId = (int)$navUserRow['userid'];
             }
         }
         if ($navUserRow) {
@@ -49,6 +56,123 @@
                 $navPicPath = 'uploads/users/' . htmlspecialchars(basename($navUserRow['picture']), ENT_QUOTES, 'UTF-8');
             }
         }
+
+        if ($navSessionUserId > 0) {
+            // অন্তত একটি approved সাবস্ক্রিপশন আছে কি না (নতুন সার্কুলার ও ক্যাটাগরির জন্য)
+            $subCheck = $db->select("SELECT id FROM tbl_subscription WHERE user_id = $navSessionUserId AND status = 'approved' LIMIT 1");
+            if ($subCheck && $subCheck->num_rows > 0) {
+                $hasApprovedSub = true;
+            }
+
+            // যেকোনো সাবস্ক্রিপশন রেকর্ড আছে কি না
+            $anySubCheck = $db->select("SELECT id FROM tbl_subscription WHERE user_id = $navSessionUserId LIMIT 1");
+            if ($anySubCheck && $anySubCheck->num_rows > 0) {
+                $hasAnySub = true;
+            }
+        }
+
+     
+         if ($hasAnySub) {
+            $lastSeenAt = '1970-01-01 00:00:00';
+            $seenRes = $db->select("SELECT last_seen_at FROM tbl_notification_seen WHERE user_id = $navSessionUserId LIMIT 1");
+            if ($seenRes && $seenRes->num_rows > 0) {
+                $lastSeenAt = $seenRes->fetch_assoc()['last_seen_at'];
+            }
+            $safeLastSeen = mysqli_real_escape_string($db->link, $lastSeenAt);
+            $nowStr = date('Y-m-d H:i:s');
+
+            // ১. সাবস্ক্রিপশন স্ট্যাটাস পরিবর্তন (Approved / Rejected / Expired) — শুধু না দেখাগুলো
+            $userSubRes = $db->select("SELECT * FROM tbl_subscription WHERE user_id = $navSessionUserId ORDER BY id DESC");
+            if ($userSubRes && $userSubRes->num_rows > 0) {
+                while ($sRow = $userSubRes->fetch_assoc()) {
+                    $subId          = (int)$sRow['id'];
+                    $subStatus      = strtolower(trim((string)($sRow['status'] ?? '')));
+                    $examType       = !empty($sRow['exam_type']) ? $sRow['exam_type'] : 'Subscription';
+                    $expireDate     = $sRow['expire_date'] ?? '';
+                    $hasValidExpire = (!empty($expireDate) && $expireDate != '0000-00-00 00:00:00');
+                    $isExpired      = ($subStatus === 'approved' && $hasValidExpire && ($nowStr > $expireDate));
+                    $statusTimeStr  = !empty($sRow['updated_at']) ? $sRow['updated_at'] : $sRow['created_at'];
+
+                    if ($subStatus === 'rejected') {
+                        if ($statusTimeStr > $lastSeenAt) {
+                            $unreadCount++;
+                            $notifications[] = [
+                                'type'       => 'sub_rejected',
+                                'title'      => $examType . ' — সাবস্ক্রিপশন Rejected',
+                                'subtitle'   => 'আপনার সাবস্ক্রিপশন আবেদনটি বাতিল করা হয়েছে। বিস্তারিত দেখুন।',
+                                'time_label' => 'Rejected',
+                                'sort_time'  => strtotime($statusTimeStr) ?: time(),
+                                'url'        => 'my_subscriptions.php?highlight_sub=' . $subId
+                            ];
+                        }
+                    } elseif ($isExpired) {
+                        $expiredTimeStr = ($expireDate > $statusTimeStr) ? $expireDate : $statusTimeStr;
+                        if ($expiredTimeStr > $lastSeenAt) {
+                            $unreadCount++;
+                            $notifications[] = [
+                                'type'       => 'sub_expired',
+                                'title'      => $examType . ' — মেয়াদ শেষ হয়েছে',
+                                'subtitle'   => 'মেয়াদ শেষ: ' . date('d M, Y', strtotime($expireDate)) . '। রিনিউ করতে ক্লিক করুন।',
+                                'time_label' => 'Expired',
+                                'sort_time'  => strtotime($expiredTimeStr) ?: time(),
+                                'url'        => 'my_subscriptions.php?highlight_sub=' . $subId
+                            ];
+                        }
+                    } elseif ($subStatus === 'approved') {
+                        if ($statusTimeStr > $lastSeenAt) {
+                            $unreadCount++;
+                            $notifications[] = [
+                                'type'       => 'sub_approved',
+                                'title'      => $examType . ' — সাবস্ক্রিপশন Approved',
+                                'subtitle'   => 'আপনার সাবস্ক্রিপশন সক্রিয় হয়েছে। এখন পরীক্ষা দিতে পারবেন।',
+                                'time_label' => 'Approved',
+                                'sort_time'  => strtotime($statusTimeStr) ?: time(),
+                                'url'        => 'my_subscriptions.php?highlight_sub=' . $subId
+                            ];
+                        }
+                    }
+                }
+            }
+
+            // ২. অন্তত একটি approved সাবস্ক্রিপশন থাকলে নতুন ও না দেখা সার্কুলার এবং ক্যাটাগরি
+            if ($hasApprovedSub) {
+                $cirRes = $db->select("SELECT id, title, organization, created_at FROM tbl_circular WHERE status = 1 AND created_at > '$safeLastSeen' ORDER BY created_at DESC, id DESC LIMIT 15");
+                if ($cirRes && $cirRes->num_rows > 0) {
+                    while ($row = $cirRes->fetch_assoc()) {
+                        $unreadCount++;
+                        $notifications[] = [
+                            'type'       => 'circular',
+                            'title'      => $row['title'],
+                            'subtitle'   => !empty($row['organization']) ? $row['organization'] : 'নতুন সার্কুলার যুক্ত হয়েছে',
+                            'time_label' => date('d M, Y', strtotime($row['created_at'])),
+                            'sort_time'  => strtotime($row['created_at']),
+                            'url'        => 'circulars.php'
+                        ];
+                    }
+                }
+
+                $catRes = $db->select("SELECT id, category_name, created_at FROM tbl_category WHERE created_at > '$safeLastSeen' ORDER BY created_at DESC, id DESC LIMIT 15");
+                if ($catRes && $catRes->num_rows > 0) {
+                    while ($cRow = $catRes->fetch_assoc()) {
+                        $catId = (int)$cRow['id'];
+                        $unreadCount++;
+                        $notifications[] = [
+                            'type'       => 'category',
+                            'title'      => $cRow['category_name'],
+                            'subtitle'   => 'নতুন ক্যাটাগরি যুক্ত হয়েছে',
+                            'time_label' => 'নতুন ক্যাটাগরি',
+                            'sort_time'  => strtotime($cRow['created_at']),
+                            'url'        => 'subscription.php?highlight_cat=' . $catId
+                        ];
+                    }
+                }
+            }
+
+            usort($notifications, function($a, $b) {
+                return $b['sort_time'] <=> $a['sort_time'];
+            });
+        }
+        
     }
 
     header("Cache-Control: no-store, no-cache, must-revalidate"); 
@@ -76,6 +200,13 @@
     <script src="js/main.js"></script>
     <style>
         body { font-family: 'Hind Siliguri', sans-serif; }
+        @keyframes blinkNew {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.06); }
+        }
+        .new-blink-badge {
+            animation: blinkNew 1.1s infinite;
+        }
     </style>
 </head>
 <body class="bg-slate-50 min-h-screen flex flex-col justify-between text-slate-800">
@@ -118,13 +249,107 @@
                 </nav>
 
                 <!-- Right Side Actions & User Menu -->
-                <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 sm:space-x-3">
                     <?php if (Session::get("login") == true) { ?>
                         
                         <!-- Primary Action: Buy Subscription -->
                         <a href="subscription.php" class="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl transition shadow-sm hover:shadow flex items-center gap-1.5">
                             <i class="fa-solid fa-gem text-amber-300"></i> Plan কিনুন
                         </a>
+
+                        <?php if ($hasAnySub) { ?>
+                        <!-- Notification Menu -->
+                        <div class="relative" id="notifMenuWrapper">
+                            <button type="button" id="notifMenuBtn" class="relative p-2.5 rounded-xl text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition focus:outline-none" title="নোটিফিকেশন">
+                                <i class="fa-regular fa-bell text-base"></i>
+                                <?php if ($unreadCount > 0) { ?>
+                                    <span id="notifBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow">
+                                        <?php echo (int)$unreadCount; ?>
+                                    </span>
+                                <?php } ?>
+                            </button>
+
+                            <!-- Notification Dropdown Box -->
+                            <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50">
+                                <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                                    <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-bell text-indigo-600"></i> নোটিফিকেশন
+                                    </span>
+                                    <span id="notifCountText" class="text-[11px] font-semibold text-rose-600">
+                                        <?php echo ($unreadCount > 0) ? (int)$unreadCount . 'টি নতুন' : '০টি নতুন'; ?>
+                                    </span>
+                                </div>
+
+                                <div id="notifListBody" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                                    <?php if (!empty($notifications)) { ?>
+                                        <?php foreach ($notifications as $n) { ?>
+                                            <a href="<?php echo htmlspecialchars($n['url'], ENT_QUOTES, 'UTF-8'); ?>" class="flex items-start gap-3 px-4 py-3 hover:bg-indigo-50/50 transition <?php echo ($n['type'] === 'sub_rejected' || $n['type'] === 'sub_expired') ? 'bg-rose-50/40' : 'bg-indigo-50/20'; ?>">
+                                                <?php if ($n['type'] == 'circular') { ?>
+                                                    <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-briefcase text-xs"></i>
+                                                    </div>
+                                                <?php } elseif ($n['type'] == 'category') { ?>
+                                                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-layer-group text-xs"></i>
+                                                    </div>
+                                                <?php } elseif ($n['type'] == 'sub_rejected') { ?>
+                                                    <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-circle-xmark text-xs"></i>
+                                                    </div>
+                                                <?php } elseif ($n['type'] == 'sub_expired') { ?>
+                                                    <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-hourglass-end text-xs"></i>
+                                                    </div>
+                                                <?php } else { ?>
+                                                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                                                        <i class="fa-solid fa-circle-check text-xs"></i>
+                                                    </div>
+                                                <?php } ?>
+
+                                                <div class="flex-1 min-w-0">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <?php
+                                                            $labelText = 'নতুন সার্কুলার';
+                                                            $labelColor = 'text-indigo-600';
+                                                            if ($n['type'] == 'category') {
+                                                                $labelText = 'নতুন ক্যাটাগরি';
+                                                                $labelColor = 'text-emerald-600';
+                                                            } elseif ($n['type'] == 'sub_rejected') {
+                                                                $labelText = 'সাবস্ক্রিপশন বাতিল';
+                                                                $labelColor = 'text-rose-600';
+                                                            } elseif ($n['type'] == 'sub_expired') {
+                                                                $labelText = 'সাবস্ক্রিপশন মেয়াদ শেষ';
+                                                                $labelColor = 'text-amber-600';
+                                                            } elseif ($n['type'] == 'sub_approved') {
+                                                                $labelText = 'সাবস্ক্রিপশন অনুমোদিত';
+                                                                $labelColor = 'text-emerald-600';
+                                                            }
+                                                        ?>
+                                                        <span class="text-[10px] font-bold uppercase tracking-wide <?php echo $labelColor; ?>">
+                                                            <?php echo $labelText; ?>
+                                                        </span>
+                                                        <span class="text-[10px] text-slate-400 shrink-0">
+                                                            <?php echo htmlspecialchars($n['time_label'], ENT_QUOTES, 'UTF-8'); ?>
+                                                        </span>
+                                                    </div>
+                                                    <p class="text-xs font-bold text-slate-800 truncate mt-0.5">
+                                                        <?php echo htmlspecialchars($n['title'], ENT_QUOTES, 'UTF-8'); ?>
+                                                    </p>
+                                                    <p class="text-[11px] text-slate-500 truncate">
+                                                        <?php echo htmlspecialchars($n['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
+                                                    </p>
+                                                </div>
+                                            </a>
+                                        <?php } ?>
+                                    <?php } else { ?>
+                                        <div class="px-4 py-8 text-center text-xs text-slate-400">
+                                            কোনো নতুন নোটিফিকেশন নেই।
+                                        </div>
+                                    <?php } ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php } ?>
 
                         <!-- User Profile Dropdown Menu -->
                         <div class="relative" id="userMenuWrapper">
@@ -199,6 +424,33 @@
     </header>
 
     <script>
+        // Notification Dropdown Toggle & Mark as Read
+        const notifMenuBtn = document.getElementById('notifMenuBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const notifBadge = document.getElementById('notifBadge');
+        const notifCountText = document.getElementById('notifCountText');
+
+        if (notifMenuBtn && notifDropdown) {
+            notifMenuBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (userDropdown) userDropdown.classList.add('hidden');
+                const willOpen = notifDropdown.classList.contains('hidden');
+                notifDropdown.classList.toggle('hidden');
+
+                if (willOpen) {
+                    if (notifBadge) notifBadge.remove();
+                    if (notifCountText) notifCountText.textContent = '০টি নতুন';
+                    fetch('inc/mark_notifications_read.php', { method: 'POST' }).catch(() => {});
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!notifMenuBtn.contains(e.target) && !notifDropdown.contains(e.target)) {
+                    notifDropdown.classList.add('hidden');
+                }
+            });
+        }
+
         // User Profile Dropdown Toggle
         const userMenuBtn = document.getElementById('userMenuBtn');
         const userDropdown = document.getElementById('userDropdown');
@@ -206,6 +458,7 @@
         if (userMenuBtn && userDropdown) {
             userMenuBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (notifDropdown) notifDropdown.classList.add('hidden');
                 userDropdown.classList.toggle('hidden');
             });
 

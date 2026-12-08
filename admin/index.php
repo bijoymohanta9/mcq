@@ -3,13 +3,29 @@
     include_once ($filepath.'/inc/header.php');
 ?>
 <!-- Tailwind CSS & FontAwesome CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
+<!-- <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"> -->
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Font: Noto Sans Bengali -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+        }
+      }
+    }
+  };
+</script>
 
 <style>
     /* Admin Area Clean Reset */
-    body { font-family: 'Hind Siliguri', sans-serif !important; background-color: #f8fafc !important; }
+    body { font-family: background-color: #f8fafc !important; }
     .main { width: 100% !important; max-width: 1000px !important; margin: 0 auto !important; padding: 20px 10px !important; background: transparent !important; border: none !important; box-shadow: none !important; }
     .main h1 { display: none !important; } /* Hide old duplicate title */
     a { text-decoration: none !important; }

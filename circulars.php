@@ -45,6 +45,9 @@
                     $formatted_deadline = date("d M, Y", strtotime($row['deadline']));
                     // সার্কুলারের টাইটেল নিরাপদভাবে JS-এ পাঠানোর জন্য
                     $safe_title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
+
+                    // সাম্প্রতিক (যেমন গত ৭ দিনে বা নতুন যুক্ত হওয়া) সার্কুলার চেক
+                    $isNewCircular = !empty($row['created_at']) && strtotime($row['created_at']) >= strtotime('-7 days');
         ?>
             <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
@@ -60,9 +63,16 @@
 
                     <!-- Title & Organization -->
                     <div>
-                        <h3 class="text-sm font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
-                            <?php echo $row['title']; ?>
-                        </h3>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-sm font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
+                                <?php echo $row['title']; ?>
+                            </h3>
+                            <?php if ($isNewCircular): ?>
+                                <span class="new-blink-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
+                                    New
+                                </span>
+                            <?php endif; ?>
+                        </div>
                         <p class="text-xs text-slate-500 mt-1 font-medium flex items-center gap-1.5">
                             <i class="fa-solid fa-building text-slate-400"></i>
                             <span><?php echo $row['organization']; ?></span>

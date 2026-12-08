@@ -1,4 +1,5 @@
 <?php 
+    date_default_timezone_set('Asia/Dhaka');
     $filepath = realpath(dirname(__FILE__));
     include_once ($filepath.'/inc/header.php');
 
@@ -6,6 +7,8 @@
     
     // Check if user is logged in
     Session::checkSession();
+
+    $highlightSubId = isset($_GET['highlight_sub']) ? (int)$_GET['highlight_sub'] : 0;
 ?>
 
 <div class="w-full max-w-4xl mx-auto my-8 px-4">
@@ -17,7 +20,7 @@
                 <h2 class="text-xl font-bold text-slate-800">আমার সাবস্ক্রিপশনসমূহ</h2>
                 <p class="text-xs text-slate-500 mt-1">আপনার কেনা সমস্ত প্যাকেজের তালিকা ও বর্তমান স্ট্যাটাস</p>
             </div>
-            <a href="checkout.php" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+            <a href="subscription.php" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
                 <i class="fa-solid fa-plus"></i> নতুন প্ল্যান কিনুন
             </a>
         </div>
@@ -40,13 +43,23 @@
                         $getUserSub = $exm->getSubscriptionByUserId($userId);
                         if ($getUserSub && $getUserSub->num_rows > 0) {
                             while ($data = $getUserSub->fetch_assoc()) {
-                                $status      = strtolower(trim((string)($data['status'] ?? '')));
-                                $currentDate = date('Y-m-d H:i:s');
-                                $expireDate  = $data['expire_date'] ?? '';
+                                $subRowId      = (int)($data['id'] ?? 0);
+                                $status        = strtolower(trim((string)($data['status'] ?? '')));
+                                $currentDate   = date('Y-m-d H:i:s');
+                                $expireDate    = $data['expire_date'] ?? '';
+                                $isExpired     = ($status == 'approved' && !empty($expireDate) && $expireDate != '0000-00-00 00:00:00' && $currentDate > $expireDate);
+                                $isHighlighted = ($highlightSubId > 0 && $highlightSubId === $subRowId);
                     ?>
-                        <tr class="hover:bg-slate-50 transition">
+                        <tr class="transition <?php echo $isHighlighted ? 'bg-rose-50/70 ring-1 ring-inset ring-rose-200' : 'hover:bg-slate-50'; ?>">
                             <td class="p-4 font-bold text-slate-900">
-                                <?php echo htmlspecialchars($data['exam_type'] ?? 'General Exam'); ?>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span><?php echo htmlspecialchars($data['exam_type'] ?? 'General Exam'); ?></span>
+                                    <?php if ($isHighlighted): ?>
+                                        <span class="new-blink-badge px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
+                                            আপডেট
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                             <td class="p-4">
                                 <?php echo htmlspecialchars($data['duration'] ?? ''); ?>
@@ -63,17 +76,25 @@
                                 ৳<?php echo number_format((float)($data['amount'] ?? 0), 2); ?>
                             </td>
                             <td class="p-4">
-                                <?php 
-                                    if ($status == 'rejected') {
-                                        echo '<span class="px-2.5 py-1 bg-rose-100 text-rose-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>';
-                                    } elseif ($status == 'approved' && !empty($expireDate) && $currentDate > $expireDate) {
-                                        echo '<span class="px-2.5 py-1 bg-rose-100 text-rose-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-xmark"></i> Expired</span>';
-                                    } elseif ($status == 'approved') {
-                                        echo '<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Active</span>';
-                                    } else {
-                                        echo '<span class="px-2.5 py-1 bg-amber-100 text-amber-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> Pending</span>';
-                                    }
-                                ?>
+                                <div class="flex flex-col items-start gap-1.5">
+                                    <?php 
+                                        if ($status == 'rejected') {
+                                            echo '<span class="px-2.5 py-1 bg-rose-100 text-rose-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-xmark"></i> Rejected</span>';
+                                        } elseif ($isExpired) {
+                                            echo '<span class="px-2.5 py-1 bg-rose-100 text-rose-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-xmark"></i> Expired</span>';
+                                        } elseif ($status == 'approved') {
+                                            echo '<span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Active</span>';
+                                        } else {
+                                            echo '<span class="px-2.5 py-1 bg-amber-100 text-amber-700 font-bold rounded-full text-[10px] inline-flex items-center gap-1"><i class="fa-solid fa-clock"></i> Pending</span>';
+                                        }
+                                    ?>
+
+                                    <?php if ($status == 'rejected' || $isExpired): ?>
+                                        <a href="subscription.php" class="inline-flex items-center gap-1 text-[11px] font-bold text-indigo-600 hover:underline">
+                                            <i class="fa-solid fa-rotate-right text-[10px]"></i> আবার কিনুন
+                                        </a>
+                                    <?php endif; ?>
+                                </div>
                             </td>
                             <td class="p-4 text-slate-500 font-mono">
                                 <?php echo (!empty($expireDate) && $expireDate != '0000-00-00 00:00:00' && $status == 'approved') ? date('d M, Y', strtotime($expireDate)) : 'N/A'; ?>
