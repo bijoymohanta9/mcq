@@ -13,25 +13,56 @@ if (Session::get("login") != true) {
 }
 
 $db = new Database();
-$userId = (int)(Session::get("userId") ?? Session::get("user_id") ?? Session::get("id") ?? $_SESSION['userId'] ?? $_SESSION['user_id'] ?? 0);
+if (!$db || !$db->link) {
+    echo json_encode(['ok' => false, 'reason' => 'db_error']);
+    exit();
+}
+
+@$db->link->set_charset('utf8mb4');
+@$db->link->query("SET time_zone = '+06:00'");
+
+$userId = (int)(Session::get("userId") ?? Session::get("user_id") ?? Session::get("userid") ?? Session::get("id") ?? $_SESSION['userId'] ?? $_SESSION['user_id'] ?? 0);
 
 if ($userId <= 0 && !empty(Session::get('email'))) {
-    $safeEmail = mysqli_real_escape_string($db->link, Session::get('email'));
+    $safeEmail = mysqli_real_escape_string($db->link, (string)Session::get('email'));
     $uRes = $db->select("SELECT userid FROM tbl_user WHERE email = '$safeEmail' LIMIT 1");
     if ($uRes && $uRes->num_rows > 0) {
         $userId = (int)$uRes->fetch_assoc()['userid'];
     }
 }
 
-if ($userId > 0) {
-    $db->link->query("CREATE TABLE IF NOT EXISTS `tbl_notification_seen` (
-        `user_id` int(11) NOT NULL PRIMARY KEY,
-        `last_seen_at` datetime NOT NULL DEFAULT current_timestamp()
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+$notifKey = isset($_POST['notif_key']) ? trim((string)$_POST['notif_key']) : '';
+$notifKey = preg_replace('/[^a-zA-Z0-9_\-]/', '', $notifKey);
 
-    $ok = $db->link->query("INSERT INTO `tbl_notification_seen` (`user_id`, `last_seen_at`) VALUES ($userId, NOW())
-                            ON DUPLICATE KEY UPDATE `last_seen_at` = NOW()");
-    echo json_encode(['ok' => (bool)$ok, 'user_id' => $userId]);
+if ($userId > 0 && $notifKey !== '') {
+    $createSql = "CREATE TABLE IF NOT EXISTS `tbl_notification_read` (
+        `id` int(11) NOT NULL AUTO_INCREMENT,
+        `user_id` int(11) NOT NULL,
+        `notif_key` varchar(120) NOT NULL,
+        `read_at` datetime NOT NULL DEFAULT current_timestamp(),
+        PRIMARY KEY (`id`),
+        UNIQUE KEY `uniq_user_notif` (`user_id`, `notif_key`),
+        KEY `idx_user_id` (`user_id`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+    $db->link->query($createSql);
+
+    $safeKey = mysqli_real_escape_string($db->link, $notifKey);
+    $nowDhaka = date('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO `tbl_notification_read` (`user_id`, `notif_key`, `read_at`)
+            VALUES ($userId, '$safeKey', '$nowDhaka')
+            ON DUPLICATE KEY UPDATE `read_at` = '$nowDhaka'";
+    $ok = $db->link->query($sql);
+
+    // অবশিষ্ট unread সংখ্যা গণনা
+    $remRes = $db->select("SELECT COUNT(*) AS cnt FROM `tbl_notification_read` WHERE `user_id` = $userId");
+    $readTotal = ($remRes && $remRes->num_rows > 0) ? (int)$remRes->fetch_assoc()['cnt'] : 0;
+
+    echo json_encode([
+        'ok' => (bool)$ok,
+        'notif_key' => $notifKey,
+        'read_count' => $readTotal
+    ]);
 } else {
-    echo json_encode(['ok' => false, 'reason' => 'no_user_id']);
+    echo json_encode(['ok' => false, 'reason' => 'invalid_request']);
 }

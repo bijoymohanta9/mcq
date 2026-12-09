@@ -3,6 +3,8 @@
     Session::checkSession();
     include_once 'classes/Exam.php';
     $exm = new Exam();
+
+    $highlightCatId = isset($_GET['highlight_cat']) ? (int)$_GET['highlight_cat'] : 0;
 ?>
 
 <div class="w-full max-w-5xl mx-auto my-6 px-4">
@@ -26,42 +28,32 @@
 
             <div class="grid md:grid-cols-3 gap-5">
                 <?php 
-                    $getCats = $exm->getCategories();
-                    if ($getCats) {
-                        $i = 0;
-                        $icons  = ['fa-book-bookmark', 'fa-building-columns', 'fa-graduation-cap', 'fa-user-tie', 'fa-gear'];
-                        $colors = [
+                    $getCats =$exm->getCategories();
+                    if ($getCats) {$i = 0;
+                        $icons  = ['fa-book-bookmark', 'fa-building-columns', 'fa-graduation-cap', 'fa-user-tie', 'fa-gear'];$colors = [
                             ['bg' => 'bg-indigo-100', 'text' => 'text-indigo-600', 'hover' => 'group-hover:bg-indigo-600'],
                             ['bg' => 'bg-emerald-100', 'text' => 'text-emerald-600', 'hover' => 'group-hover:bg-emerald-600'],
                             ['bg' => 'bg-amber-100', 'text' => 'text-amber-600', 'hover' => 'group-hover:bg-amber-600']
                         ];
 
-                        while ($cat = $getCats->fetch_assoc()) {
-                            $icon  = $icons[$i % count($icons)];
-                            $color = $colors[$i % count($colors)];
-                            $i++;
+                        while ($cat = $getCats->fetch_assoc()) {$icon     = $icons[$i % count($icons)];$color    = $colors[$i % count($colors)];$catRowId = (int)$cat['id'];$isNewCat = ($highlightCatId > 0 &&$highlightCatId === $catRowId);$isChecked = ($highlightCatId > 0) ?$isNewCat : ($i == 0);$i++;
                 ?>
                     <!-- Dynamic Category Card -->
                     <label class="relative cursor-pointer group">
-                        <input type="radio" name="category_id" value="<?php echo $cat['id']; ?>" class="peer sr-only" required <?php if($i == 1) echo 'checked'; ?>>
-                        <div class="p-6 bg-white border-2 border-slate-200 rounded-2xl peer-checked:border-indigo-600 peer-checked:bg-indigo-50/40 peer-checked:shadow-md transition-all h-full flex flex-col justify-between">
+                        <input type="radio" name="category_id" value="<?php echo $catRowId; ?>" class="peer sr-only" required <?php if($isChecked) echo 'checked'; ?>>
+                        <div class="p-6 bg-white border-2 <?php echo $isNewCat ? 'border-rose-400 ring-2 ring-rose-200 bg-rose-50/20' : 'border-slate-200'; ?> rounded-2xl peer-checked:border-indigo-600 peer-checked:bg-indigo-50/40 peer-checked:shadow-md transition-all h-full flex flex-col justify-between">
                             <div>
-                                <div class="w-12 h-12 <?php echo $color['bg']; ?> <?php echo $color['text']; ?> rounded-xl flex items-center justify-center mb-4 text-xl <?php echo $color['hover']; ?> group-hover:text-white transition">
+                                <div class="w-12 h-12 <?php echo $color['bg']; ?> <?php echo $color['text']; ?> rounded-xl flex items-center justify-center mb-4 text-xl <?php echo$color['hover']; ?> group-hover:text-white transition">
                                     <i class="fa-solid <?php echo $icon; ?>"></i>
                                 </div>
-                                <h4 class="font-bold text-slate-800 text-lg mb-1"><?php
-    $highlightCatId = isset($_GET['highlight_cat']) ? (int)$_GET['highlight_cat'] : 0;
-    // শুধু যে ক্যাটাগরিতে ক্লিক করে আসা হয়েছে, অথবা ডাটাবেসে নতুন যোগ হওয়া আইডি (যেমন id >= 8)
-    $isNewCat = ($highlightCatId > 0 && $highlightCatId === (int)$cat['id']) || ((int)$cat['id'] >= 8);
-?>
-<div class="flex items-center gap-2 mb-1 flex-wrap">
-    <h4 class="font-bold text-slate-800 text-lg"><?php echo htmlspecialchars($cat['category_name']); ?></h4>
-    <?php if ($isNewCat) { ?>
-        <span class="new-blink-badge inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
-            New
-        </span>
-    <?php } ?>
-</div></h4>
+                                <div class="flex items-center gap-2 mb-1 flex-wrap">
+                                    <h4 class="font-bold text-slate-800 text-lg"><?php echo htmlspecialchars($cat['category_name']); ?></h4>
+                                    <?php if ($isNewCat) { ?>
+                                        <span class="new-blink-badge inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
+                                            new
+                                        </span>
+                                    <?php } ?>
+                                </div>
                                 <p class="text-slate-500 text-xs leading-relaxed"><?php echo htmlspecialchars($cat['category_name']); ?> সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্ট।</p>
                             </div>
                             <div class="mt-4 flex items-center justify-between text-xs <?php echo $color['text']; ?> font-semibold">
@@ -162,8 +154,7 @@
 
         // 2. Update price on duration radio change
         $('.duration-radio').change(function() {
-            var price = $(this).data('price');
-            $('#totalAmount').text(toBengaliNumber(price));
+            var price = $(this).data('price');$('#totalAmount').text(toBengaliNumber(price));
         });
 
         // 3. Handle form submission & redirect to checkout.php

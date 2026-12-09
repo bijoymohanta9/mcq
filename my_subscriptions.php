@@ -56,7 +56,7 @@
                                     <span><?php echo htmlspecialchars($data['exam_type'] ?? 'General Exam'); ?></span>
                                     <?php if ($isHighlighted): ?>
                                         <span class="new-blink-badge px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
-                                            আপডেট
+                                            new
                                         </span>
                                     <?php endif; ?>
                                 </div>

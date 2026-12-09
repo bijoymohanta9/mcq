@@ -3,9 +3,10 @@
     include_once 'classes/Exam.php';
     $exm = new Exam();
 
-    // ক্যাটাগরি ফিল্টার চেক
-    $selected_cat = isset($_GET['category']) ? (int)$_GET['category'] : null;
-    $getCirculars = $exm->getActiveCirculars($selected_cat);
+    // ক্যাটাগরি ফিল্টার ও নোটিফিকেশন হাইলাইট চেক
+    $selected_cat   = isset($_GET['category']) ? (int)$_GET['category'] : null;
+    $highlightCirId = isset($_GET['highlight_cir']) ? (int)$_GET['highlight_cir'] : 0;
+    $getCirculars   = $exm->getActiveCirculars($selected_cat);
     
     // আপনার হোয়াটসঅ্যাপ নম্বর (স্পেস বা + ছাড়া)
     $whatsapp_no = "8801954819285";
@@ -46,10 +47,10 @@
                     // সার্কুলারের টাইটেল নিরাপদভাবে JS-এ পাঠানোর জন্য
                     $safe_title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
 
-                    // সাম্প্রতিক (যেমন গত ৭ দিনে বা নতুন যুক্ত হওয়া) সার্কুলার চেক
-                    $isNewCircular = !empty($row['created_at']) && strtotime($row['created_at']) >= strtotime('-7 days');
+                    $cirRowId      = (int)$row['id'];
+                    $isNewCircular = ($highlightCirId > 0 && $highlightCirId === $cirRowId);
         ?>
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+            <div class="bg-white border <?php echo $isNewCircular ? 'border-rose-400 ring-2 ring-rose-200 bg-rose-50/20' : 'border-slate-200'; ?> rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
                     <!-- Category Badge & Deadline -->
                     <div class="flex items-center justify-between gap-2">
@@ -69,7 +70,7 @@
                             </h3>
                             <?php if ($isNewCircular): ?>
                                 <span class="new-blink-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
-                                    New
+                                    new
                                 </span>
                             <?php endif; ?>
                         </div>
