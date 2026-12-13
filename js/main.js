@@ -1,7 +1,7 @@
 $(function() {
 
     // 1. User Registration
-    $("#signupSubmit").click(function(e){
+   /*   $("#signupSubmit").click(function(e){
         e.preventDefault();
 
         var name     = $("#name").val();
@@ -22,8 +22,34 @@ $(function() {
                 $(".msg").html(data);
             }
         });
-    });
+    });*/
+	$("#signupSubmit").click(function(e){
+    e.preventDefault();
 
+    var name     = $("#name").val();
+    var username = $("#username").val();
+    var password = $("#password").val();
+    var email    = $("#email").val();
+
+    $(".msg").html('<span class="text-slate-500">Processing...</span>');
+
+    $.ajax({
+        type: "POST",
+        url: "getregister.php",
+        data: {
+            name: name,
+            username: username,
+            password: password,
+            email: email
+        },
+        success: function(data){
+            $(".msg").html(data);
+        },
+        error: function(xhr, status, error){
+            $(".msg").html('<span class="text-red-600">Request failed: ' + xhr.status + ' (' + error + ')</span>');
+        }
+    });
+});
 
     // 2. User Login
     $("#loginsubmit").click(function(e){

@@ -22,8 +22,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Online Exam System – Job Prep & Assessment</title>
-<meta name="description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট এবং A-Z আবেদন সহায়তা।">
+<title>Online Exam System | Smart Job Preparation & Model Tests</title>
+<meta name="description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট, Job Preparation এবং A-Z Online Application Support।">
 
 <!-- Tailwind CSS CDN -->
 <!-- <script src="https://cdn.tailwindcss.com"></script> -->
@@ -36,29 +36,50 @@
 <!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Google Font: Noto Sans Bengali -->
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   tailwind.config = {
     theme: {
       extend: {
         fontFamily: {
-          sans: ['"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+          sans: ['"Inter"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
         }
       }
     }
   };
 </script>
 
+<script>
+  (function () {
+    try {
+      const saved = localStorage.getItem('oes-theme');
+      const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
 <style>
   :root{
     box-sizing:border-box;
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
     color-scheme:light;
+    --brand:#087f5b;
+    --brand-dark:#065f46;
+    --navy:#0b1b2b;
+    --page:#f4f7f8;
+    --surface:#ffffff;
+    --surface-soft:#f8fafc;
+    --ink:#172b3a;
+    --muted:#64748b;
+    --line:#e2e8f0;
   }
   html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px);}
-  body{background:#f1f5f9;color:#1e293b;overflow-x:hidden;}
-  *:focus-visible{outline:2px solid #4f46e5;outline-offset:2px;border-radius:6px;}
+  body{background:var(--page);color:var(--ink);overflow-x:hidden;font-family:Inter,"Noto Sans Bengali",system-ui,sans-serif;}
+  *:focus-visible{outline:2px solid #10b981;outline-offset:3px;border-radius:6px;}
+  ::selection{background:rgba(16,185,129,.2);color:inherit;}
 
   .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
   .dots{background-image:radial-gradient(#fff 1px,transparent 1px);background-size:16px 16px;}
@@ -75,8 +96,8 @@
   .navlink{position:relative;}
   .navlink::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#4f46e5;transform:scaleX(0);transition:transform .3s;}
   .navlink:hover::after{transform:scaleX(1);}
-  .pulse-link{animation:navpulse 1.8s ease-in-out infinite;}
-  @keyframes navpulse{0%,100%{color:#4338ca;text-shadow:0 0 0 rgba(79,70,229,0)}50%{color:#d97706;text-shadow:0 0 10px rgba(245,158,11,.55)}}
+  .pulse-link{animation:none;color:#047857!important;}
+  @keyframes navpulse{0%,100%{color:#047857;text-shadow:none}50%{color:#059669;text-shadow:none}}
   .join-btn{animation:ring 2.2s infinite;}
   @keyframes ring{0%{box-shadow:0 0 0 0 rgba(79,70,229,.5)}70%{box-shadow:0 0 0 12px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
   .wa-pulse{animation:waring 2.2s infinite;}
@@ -167,6 +188,111 @@
     .reveal,.slide .a,.slide .card-in,.pop{opacity:1;transform:none;}
     .dot.active i{animation:none !important;transform:scaleX(1);}
   }
+
+
+  /* ---------- premium visual system ---------- */
+  #header{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);}
+  .navlink{border-radius:12px;transition:background .2s,color .2s;}
+  .navlink:hover{background:#ecfdf5;color:#047857;}
+  .navlink::after{background:#10b981;}
+  .join-btn{background:linear-gradient(135deg,#059669,#065f46)!important;animation:none;}
+  .join-btn:hover{background:linear-gradient(135deg,#047857,#064e3b)!important;}
+  .hero-signup{background:#fff!important;color:#065f46!important;}
+  .hero-signup:hover{background:#ecfdf5!important;color:#064e3b!important;}
+  #progress{background:linear-gradient(90deg,#10b981,#fbbf24);}
+  .uline{background:linear-gradient(90deg,#059669,#fbbf24);}
+  .course-card,.tile{box-shadow:0 8px 28px -22px rgba(15,23,42,.38);}
+  .course-card:hover,.tile:hover{box-shadow:0 22px 44px -28px rgba(6,95,70,.42);}
+  #hero{background:#0b1b2b;}
+  .slide{min-height:490px;}
+  .slide .card-in>div{border:1px solid rgba(255,255,255,.7);}
+  .theme-toggle{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #dbe5e7;border-radius:999px;background:#f8fafc;color:#334155;transition:all .2s;flex:none;}
+  .theme-toggle:hover{background:#ecfdf5;border-color:#a7f3d0;color:#047857;transform:translateY(-1px);}
+  .theme-toggle svg{width:18px;height:18px;}
+  .faq-item{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;font-weight:700;color:var(--ink);}
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary:after{content:'+';font-size:22px;line-height:1;color:#059669;transition:transform .2s;}
+  .faq-item[open] summary:after{content:'−';}
+  .faq-item .faq-answer{padding:0 20px 18px;color:var(--muted);font-size:14px;line-height:1.8;}
+  .section-kicker{display:inline-flex;align-items:center;gap:8px;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;}
+  .hero-proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .hero-proof span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);font-size:12px;color:#e2e8f0;}
+  .hero-proof svg{color:#6ee7b7;}
+  #loader{background:var(--surface);}
+  #loader .ring{border-color:#d1fae5;border-top-color:#059669;}
+  .marquee{animation-duration:38s;}
+  .wa-pulse{animation:none;}
+  .shine::after{opacity:.45;}
+  .course-card{border-radius:20px;}
+  .tile{border-radius:18px;}
+  .course-card .card-icon{box-shadow:0 10px 24px rgba(15,23,42,.12);}
+  .modal-card{border-radius:24px;}
+
+  /* ---------- complete dark theme ---------- */
+  html[data-theme="dark"]{color-scheme:dark;--page:#0b1220;--surface:#111c2d;--surface-soft:#172437;--ink:#e5edf5;--muted:#a5b4c5;--line:#29384b;}
+  html[data-theme="dark"] body{background:var(--page);color:var(--ink);}
+  html[data-theme="dark"] #loader{background:#0b1220;}
+  html[data-theme="dark"] #header{background:rgba(12,22,36,.94)!important;border-color:#26364a!important;}
+  html[data-theme="dark"] #header.scrolled{box-shadow:0 12px 30px -18px rgba(0,0,0,.85);}
+  html[data-theme="dark"] #mnav{background:#111c2d!important;border-color:#29384b!important;}
+  html[data-theme="dark"] .burger span{background:#dbeafe;}
+  html[data-theme="dark"] .navlink:hover{background:#17382f;color:#6ee7b7;}
+  html[data-theme="dark"] .theme-toggle{background:#1b2a3d;border-color:#34465d;color:#fbbf24;}
+  html[data-theme="dark"] .theme-toggle:hover{background:#24384e;border-color:#10b981;color:#6ee7b7;}
+  html[data-theme="dark"] .bg-white{background-color:#111c2d!important;}
+  html[data-theme="dark"] .bg-white\/95{background-color:rgba(12,22,36,.94)!important;}
+  html[data-theme="dark"] .bg-slate-50,html[data-theme="dark"] .bg-slate-100{background-color:#172437!important;}
+  html[data-theme="dark"] .bg-indigo-50,html[data-theme="dark"] .bg-indigo-50\/40{background-color:#1b2940!important;}
+  html[data-theme="dark"] .bg-emerald-50{background-color:#12352f!important;}
+  html[data-theme="dark"] .bg-amber-50{background-color:#3b3020!important;}
+  html[data-theme="dark"] .bg-rose-50{background-color:#3b222b!important;}
+  html[data-theme="dark"] .text-slate-900,html[data-theme="dark"] .text-slate-800{color:#edf4fb!important;}
+  html[data-theme="dark"] .text-slate-700{color:#d5e0eb!important;}
+  html[data-theme="dark"] .text-slate-600{color:#b7c5d4!important;}
+  html[data-theme="dark"] .text-slate-500{color:#9aabbd!important;}
+  html[data-theme="dark"] .text-slate-400{color:#8396aa!important;}
+  html[data-theme="dark"] .text-indigo-700,html[data-theme="dark"] .text-indigo-600{color:#a5b4fc!important;}
+  html[data-theme="dark"] .text-emerald-700,html[data-theme="dark"] .text-emerald-600{color:#6ee7b7!important;}
+  html[data-theme="dark"] .border-slate-100,html[data-theme="dark"] .border-slate-200,html[data-theme="dark"] .border-slate-300{border-color:#2b3b50!important;}
+  html[data-theme="dark"] .border-indigo-100,html[data-theme="dark"] .border-indigo-200{border-color:#34486a!important;}
+  html[data-theme="dark"] .border-emerald-100,html[data-theme="dark"] .border-emerald-200{border-color:#245c4b!important;}
+  html[data-theme="dark"] .border-amber-200{border-color:#66502b!important;}
+  html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color:#edf4fb!important;background-color:#172437;}
+  html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8396aa!important;}
+  html[data-theme="dark"] select option{background:#172437;color:#edf4fb;}
+  html[data-theme="dark"] .faq-item{background:#111c2d;border-color:#29384b;}
+  html[data-theme="dark"] .faq-item summary{color:#edf4fb;}
+  html[data-theme="dark"] .faq-item .faq-answer{color:#b7c5d4;}
+  html[data-theme="dark"] .skel{background:linear-gradient(90deg,#1d2b3e 25%,#29394e 50%,#1d2b3e 75%);background-size:200% 100%;}
+  html[data-theme="dark"] .modal-card{background:#111c2d!important;border-color:#29384b!important;}
+  html[data-theme="dark"] #loginModal .bg-slate-50,html[data-theme="dark"] #applyHelpModal .bg-slate-50{background:#172437!important;}
+  html[data-theme="dark"] #loginModal .bg-indigo-50{background:#1b2940!important;}
+  html[data-theme="dark"] footer{background:#070d17!important;border-color:#26364a;}
+  html[data-theme="dark"] .tile,html[data-theme="dark"] .course-card{box-shadow:0 12px 32px -22px rgba(0,0,0,.9);}
+  html[data-theme="dark"] .tile:hover,html[data-theme="dark"] .course-card:hover{border-color:#168866!important;}
+  html[data-theme="dark"] .hero-proof span{background:rgba(255,255,255,.07);}
+  html[data-theme="dark"] .slide .hero-signup{background:#fff!important;color:#065f46!important;}
+  html[data-theme="dark"] .slide .card-in>div{background:#f8fafc!important;color:#172b3a!important;}
+  html[data-theme="dark"] .slide .card-in .text-slate-900{color:#172b3a!important;}
+  html[data-theme="dark"] .slide .card-in .text-slate-500{color:#64748b!important;}
+  html[data-theme="dark"] .slide .card-in .bg-white{background:#fff!important;}
+  html[data-theme="dark"] .slide .card-in .bg-slate-100{background:#f1f5f9!important;}
+  html[data-theme="dark"] .slide .card-in .border-slate-200{border-color:#e2e8f0!important;}
+  html[data-theme="dark"] .slide .card-in .text-slate-700{color:#334155!important;}
+  html[data-theme="dark"] .slide .card-in .bg-slate-100 span{color:#475569!important;}
+
+  @media(max-width:767px){
+    .slide{min-height:540px;}
+    #hero .slide .relative.max-w-7xl{padding-top:42px;padding-bottom:66px;}
+    .section-kicker{font-size:11px;}
+    .faq-item summary{padding:16px;font-size:14px;}
+    .faq-item .faq-answer{padding:0 16px 16px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero-proof span,.theme-toggle{transition:none;}
+  }
+
 </style>
 </head>
 
@@ -198,6 +324,8 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
 </svg>
@@ -209,55 +337,45 @@
      ============================================================ -->
 <header id="header" class="bg-white/95 backdrop-blur border-b border-slate-200 sticky z-50 transition-shadow" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-
-    <a href="index.php" class="flex items-center gap-3 min-w-0">
-      <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md flex-none">
+    <a href="index.php" class="flex items-center gap-3 min-w-0" aria-label="Online Exam System home">
+      <div class="bg-emerald-600 text-white p-2.5 rounded-2xl shadow-md flex-none">
         <svg class="ic w-5 h-5"><use href="#i-cap"/></svg>
       </div>
       <div class="min-w-0">
-        <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none truncate">Online Exam System</h1>
-        <span class="hidden sm:block text-xs text-slate-500">Job Prep &amp; Assessment</span>
+        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none truncate">Online Exam System</h1>
+        <span class="hidden sm:block text-[11px] text-slate-500 mt-1">Smart Job Preparation Platform</span>
       </div>
     </a>
 
-    <!-- Desktop menu -->
-    <nav class="hidden lg:flex items-center gap-1">
-      <a href="#live-circulars" class="navlink pulse-link px-3 py-2 text-sm font-bold flex items-center gap-1.5">
-        <svg class="ic w-4 h-4"><use href="#i-brief"/></svg> সরকারি সার্কুলার ও আবেদন
-      </a>
-      <a href="#courses" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition">পরীক্ষাসমূহ</a>
-      <a href="#plans" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition">সাবস্ক্রিপশন প্ল্যান</a>
-      <a href="#services" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition">সেবাসমূহ</a>
-      <a href="leaderboard.php" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 transition flex items-center gap-1.5">
-        <svg class="ic w-4 h-4 text-amber-500"><use href="#i-trophy"/></svg> Leaderboard
-      </a>
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+      <a href="#courses" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">পরীক্ষাসমূহ</a>
+      <a href="#live-circulars" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">Job Circulars</a>
+      <a href="#services" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">সুবিধাসমূহ</a>
+      <a href="#plans" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">Pricing</a>
+      <a href="#faq" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">FAQ</a>
+      <a href="leaderboard.php" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 flex items-center gap-1.5"><svg class="ic w-4 h-4 text-amber-500"><use href="#i-trophy"/></svg> Leaderboard</a>
     </nav>
 
-    <!-- Login + Join Now -->
     <div class="flex items-center gap-2">
-      <button type="button" data-open-login class="hidden sm:flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-full transition">
-        <svg class="ic w-4 h-4"><use href="#i-user"/></svg> Login
-      </button>
-      <a href="register.php" class="join-btn shine inline-flex items-center gap-1.5 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-indigo-800 hover:from-indigo-700 hover:to-indigo-900 transition">
-        Join Now <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg>
-      </a>
-      <button type="button" id="burger" class="burger lg:hidden flex flex-col gap-[5px] p-2 ml-1" aria-label="মেনু খুলুন" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg class="ic" data-theme-icon><use href="#i-moon"/></svg></button>
+      <button type="button" data-open-login class="hidden sm:flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-full transition"><svg class="ic w-4 h-4"><use href="#i-user"/></svg> Login</button>
+      <a href="register.php" class="join-btn shine inline-flex items-center gap-1.5 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">Free Signup <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
+      <button type="button" id="burger" class="burger lg:hidden flex flex-col gap-[5px] p-2 ml-0" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 
-  <!-- Mobile menu -->
   <div id="mnav" class="lg:hidden bg-white border-t border-slate-100">
     <div class="px-4 py-3 flex flex-col">
-      <a href="#live-circulars" class="py-2.5 text-sm font-bold text-indigo-600 border-b border-slate-100 flex items-center gap-2"><svg class="ic w-4 h-4"><use href="#i-brief"/></svg> সরকারি সার্কুলার ও A-Z আবেদন</a>
       <a href="#courses" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">পরীক্ষাসমূহ</a>
-      <a href="#plans" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">সাবস্ক্রিপশন প্ল্যান</a>
-      <a href="#services" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">সেবাসমূহ</a>
-      <a href="leaderboard.php" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100 flex items-center gap-2"><svg class="ic w-4 h-4 text-amber-500"><use href="#i-trophy"/></svg> Leaderboard</a>
-      <div class="flex gap-2 pt-3">
-        <button type="button" data-open-login class="flex-1 py-2.5 text-sm font-bold text-indigo-600 bg-indigo-50 rounded-full">Login</button>
-        <a href="register.php" class="flex-1 py-2.5 text-sm font-bold text-white bg-indigo-600 rounded-full text-center">Signup Free</a>
+      <a href="#live-circulars" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">Job Circulars & A-Z Support</a>
+      <a href="#services" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">সুবিধাসমূহ</a>
+      <a href="#plans" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">Pricing & Plans</a>
+      <a href="#faq" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">FAQ</a>
+      <a href="leaderboard.php" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">Leaderboard</a>
+      <div class="flex items-center gap-2 pt-3">
+        <button type="button" data-theme-toggle class="theme-toggle" aria-label="Switch theme" title="Switch theme"><svg class="ic" data-theme-icon><use href="#i-moon"/></svg></button>
+        <button type="button" data-open-login class="flex-1 py-2.5 text-sm font-bold text-emerald-700 bg-emerald-50 rounded-full">Login</button>
+        <a href="register.php" class="flex-1 py-2.5 text-sm font-bold text-white bg-emerald-600 rounded-full text-center">Signup Free</a>
       </div>
     </div>
   </div>
@@ -282,7 +400,7 @@
 </section>
 
 <!-- Ticker -->
-<div class="bg-indigo-950 text-indigo-100 overflow-hidden py-2.5 text-sm">
+<div class="bg-slate-950 text-emerald-50 overflow-hidden py-2.5 text-sm">
   <div class="marquee" id="marquee"></div>
 </div>
 
@@ -379,14 +497,24 @@
                 if ($count >= 3) break; // হোমপেজে সর্বোচ্চ ৩টি লেটেস্ট সার্কুলার দেখাবে
                 $count++;
                 $formatted_deadline = date("d M, Y", strtotime($row['deadline']));
-                $safe_title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
+                $safe_title = htmlspecialchars((string)$row['title'], ENT_QUOTES, 'UTF-8');
+                $safe_category = htmlspecialchars((string)($row['category_name'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $safe_organization = htmlspecialchars((string)($row['organization'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $safe_vacancy = htmlspecialchars((string)($row['vacancy'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $pdf_url_value = trim((string)($row['pdf_url'] ?? ''));
+                $apply_url_value = trim((string)($row['apply_url'] ?? ''));
+                $is_safe_url = static function ($url) {
+                    return $url !== '' && (preg_match('~^(https?://|/|\./|\.\./)~i', $url) === 1);
+                };
+                $safe_pdf_url = $is_safe_url($pdf_url_value) ? htmlspecialchars($pdf_url_value, ENT_QUOTES, 'UTF-8') : '#';
+                $safe_apply_url = $is_safe_url($apply_url_value) ? htmlspecialchars($apply_url_value, ENT_QUOTES, 'UTF-8') : '#';
       ?>
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4">
             <div class="space-y-3">
                 <!-- Category & Deadline -->
                 <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-lg">
-                        <?php echo $row['category_name']; ?>
+                        <?php echo $safe_category; ?>
                     </span>
                     <span class="text-[11px] font-semibold text-rose-600 flex items-center gap-1 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-100">
                         <svg class="ic w-3.5 h-3.5"><use href="#i-clock"/></svg> শেষ: <?php echo $formatted_deadline; ?>
@@ -396,11 +524,11 @@
                 <!-- Title & Organization -->
                 <div>
                     <h3 class="text-base font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
-                        <?php echo $row['title']; ?>
+                        <?php echo $safe_title; ?>
                     </h3>
                     <p class="text-xs text-slate-500 mt-1 font-medium flex items-center gap-1.5">
                         <svg class="ic w-3.5 h-3.5 text-slate-400"><use href="#i-building"/></svg>
-                        <span><?php echo $row['organization']; ?></span>
+                        <span><?php echo $safe_organization; ?></span>
                     </p>
                 </div>
 
@@ -408,7 +536,7 @@
                 <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-center justify-between text-xs">
                     <div>
                         <span class="block text-[10px] text-slate-400 font-bold uppercase">মোট পদসংখ্যা</span>
-                        <span class="font-bold text-slate-700"><?php echo !empty($row['vacancy']) ? $row['vacancy'] : 'বিজ্ঞপ্তি দেখুন'; ?></span>
+                        <span class="font-bold text-slate-700"><?php echo $safe_vacancy !== '' ? $safe_vacancy : 'বিজ্ঞপ্তি দেখুন'; ?></span>
                     </div>
                     <div class="text-right">
                         <span class="block text-[10px] text-slate-400 font-bold uppercase">আবেদনের মাধ্যম</span>
@@ -421,7 +549,7 @@
             <div class="pt-3 border-t border-slate-100 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <?php if (!empty($row['pdf_url'])): ?>
-                        <a href="<?php echo $row['pdf_url']; ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5">
+                        <a href="<?php echo $safe_pdf_url; ?>" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5">
                             <svg class="ic w-3.5 h-3.5 text-rose-500"><use href="#i-file"/></svg>
                             <span>PDF নোটিশ</span>
                         </a>
@@ -429,7 +557,7 @@
                         <span></span>
                     <?php endif; ?>
 
-                    <a href="<?php echo $row['apply_url']; ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5">
+                    <a href="<?php echo $safe_apply_url; ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5">
                         <span>আবেদন করুন</span>
                         <svg class="ic w-3.5 h-3.5"><use href="#i-ext"/></svg>
                     </a>
@@ -437,7 +565,7 @@
 
                 <!-- Smart & Professional A-to-Z Application Support Button -->
                 <button type="button" 
-                        onclick="openApplyHelpModal('<?php echo $safe_title; ?>')"
+                        data-circular-title="<?php echo $safe_title; ?>"
                         class="w-full py-2.5 px-3 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                     <svg class="ic w-4 h-4 text-emerald-600"><use href="#i-wa"/></svg>
                     <span>আবেদন সহায়তা নিন (A-Z সাপোর্ট)</span>
@@ -463,21 +591,21 @@
 <section id="courses" class="py-14 sm:py-20">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center mb-8 reveal">
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">সময়োপযোগী পরীক্ষা ও কোর্সসমূহ</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">আপনার Target Exam বেছে নিন</h2>
       <div class="uline"></div>
-      <p class="text-slate-600 text-sm mt-4 max-w-xl mx-auto">আপনার কাঙ্ক্ষিত পরীক্ষার কোর্সটি বেছে নিন। মেয়াদ বদলালে নিচের দামও সাথে সাথে বদলে যাবে।</p>
+      <p class="text-slate-600 text-sm mt-4 max-w-xl mx-auto">পছন্দের Exam Category খুঁজে নিন, Subscription Duration নির্বাচন করুন এবং প্রস্তুতি শুরু করুন।</p>
     </div>
 
     <!-- Filters -->
     <div class="grid md:grid-cols-3 gap-3 mb-8 reveal" style="--d:100ms">
-      <select id="fGroup" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <select id="fGroup" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <option value="all">সব ধরনের পরীক্ষা</option>
         <option value="govt">সরকারি চাকরি</option>
         <option value="teacher">শিক্ষক নিয়োগ</option>
         <option value="bank">ব্যাংক</option>
         <option value="eng">ইঞ্জিনিয়ারিং</option>
       </select>
-      <select id="fDur" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+      <select id="fDur" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <option value="3_months">ট্রায়াল প্যাক – ৩ মাস</option>
         <option value="6_months" selected>স্ট্যান্ডার্ড – ৬ মাস</option>
         <option value="1_year">প্রিমিয়াম – ১ বছর</option>
@@ -500,11 +628,11 @@
 <!-- ============================================================
      COUNTERS
      ============================================================ -->
-<section class="bg-gradient-to-br from-indigo-600 to-indigo-900 text-white relative overflow-hidden">
+<section class="bg-gradient-to-br from-slate-900 to-emerald-950 text-white relative overflow-hidden">
   <div class="absolute inset-0 dots opacity-10"></div>
   <div class="relative max-w-7xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
     <div class="reveal"><div class="text-4xl sm:text-5xl font-black" data-count="5">০</div><p class="text-indigo-200 text-sm mt-1">পরীক্ষার ক্যাটাগরি</p></div>
-    <div class="reveal" style="--d:100ms"><div class="text-4xl sm:text-5xl font-black" data-count="3">০</div><p class="text-indigo-200 text-sm mt-1">সাবস্ক্রিপশন প্ল্যান</p></div>
+    <div class="reveal" style="--d:100ms"><div class="text-4xl sm:text-5xl font-black" data-count="3">০</div><p class="text-indigo-200 text-sm mt-1">Subscription Plans</p></div>
     <div class="reveal" style="--d:200ms"><div class="text-4xl sm:text-5xl font-black" data-count="125" data-pre="৳ ">০</div><p class="text-indigo-200 text-sm mt-1">প্রতি মাসে খরচ শুরু</p></div>
     <div class="reveal" style="--d:300ms"><div class="text-4xl sm:text-5xl font-black" data-count="12" data-suf=" মাস">০</div><p class="text-indigo-200 text-sm mt-1">সর্বোচ্চ মেয়াদ</p></div>
   </div>
@@ -516,7 +644,7 @@
 <section id="services" class="py-14 sm:py-20">
   <div class="max-w-7xl mx-auto px-4">
     <div class="text-center mb-10 reveal">
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">এক প্ল্যাটফর্মে সব সুবিধা</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">এক Platform-এ Preparation-এর সব Tools</h2>
       <div class="uline"></div>
     </div>
     <div id="tiles" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"></div>
@@ -530,14 +658,14 @@
   <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
     <div class="reveal reveal-l order-2 md:order-1">
       <h3 class="text-sm font-semibold text-indigo-600 mb-1">যেকোনো জায়গা থেকে</h3>
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-4">নিজের সময়ে, নিজের ডিভাইসে মডেল টেস্ট দিন</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-4">যেকোনো Device থেকে নিজের সুবিধামতো Exam দিন</h2>
       <p class="text-slate-600 leading-relaxed">মোবাইল, ট্যাবলেট বা কম্পিউটার — ব্রাউজার খুলে লগইন করলেই পরীক্ষা দেওয়া যায়। পেমেন্ট সম্পন্ন হওয়ার সাথে সাথেই সকল মডেল টেস্ট একটিভ হয়ে যায়, অপেক্ষা করতে হয় না।</p>
       <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
         <li class="flex items-center gap-2"><svg class="ic w-5 h-5 text-emerald-600"><use href="#i-checkc"/></svg> পেমেন্টের পরেই সব পরীক্ষা চালু</li>
         <li class="flex items-center gap-2"><svg class="ic w-5 h-5 text-emerald-600"><use href="#i-checkc"/></svg> বিষয়ভিত্তিক ও পূর্ণাঙ্গ দুই ধরনের পরীক্ষা</li>
         <li class="flex items-center gap-2"><svg class="ic w-5 h-5 text-emerald-600"><use href="#i-checkc"/></svg> ফলাফল দেখা যায় Exam Records-এ</li>
       </ul>
-      <a href="register.php" class="shine mt-7 inline-flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 shadow-lg transition">ফ্রি সাইনআপ করুন <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
+      <a href="register.php" class="shine mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 shadow-lg transition">ফ্রি সাইনআপ করুন <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
     </div>
 
     <div class="reveal reveal-r order-1 md:order-2">
@@ -590,7 +718,7 @@
     </div>
     <div class="reveal reveal-r">
       <h3 class="text-sm font-semibold text-indigo-600 mb-1">নিজেকে যাচাই করুন</h3>
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-4">লিডারবোর্ডে নিজের অবস্থান জানুন</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight mb-4">Leaderboard-এ নিজের অবস্থান দেখুন</h2>
       <p class="text-slate-600 leading-relaxed">পরীক্ষা দিন, ফলাফল দেখুন, তারপর লিডারবোর্ডে অন্য পরীক্ষার্থীদের সাথে নিজের অবস্থান মিলিয়ে নিন। প্রতিটি পরীক্ষার রেকর্ড Exam Records-এ জমা থাকে, তাই আগের ফলের সাথে তুলনা করাও সহজ।</p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="leaderboard.php" class="shine inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 shadow-lg transition"><svg class="ic w-4 h-4"><use href="#i-trophy"/></svg> Leaderboard দেখুন</a>
@@ -606,7 +734,7 @@
 <section id="plans" class="py-14 sm:py-20 bg-white border-y border-slate-200">
   <div class="max-w-5xl mx-auto px-4">
     <div class="text-center mb-10 reveal">
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">সাবস্ক্রিপশন প্ল্যান</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">Subscription Plans</h2>
       <div class="uline"></div>
       <p class="text-slate-600 text-sm mt-4 max-w-xl mx-auto">মেয়াদ যত বেশি, মাসিক খরচ তত কম। সব দামে ট্যাক্স যুক্ত আছে।</p>
     </div>
@@ -615,19 +743,19 @@
         <div class="h-full p-6 bg-white border border-slate-200 rounded-2xl text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col">
           <span class="text-xs font-semibold text-slate-500">ট্রায়াল প্যাক</span>
           <h5 class="text-2xl font-bold text-slate-800 mt-1">৩ মাস</h5>
-          <p class="text-4xl font-black text-indigo-600 my-3">৳ ৫০০</p>
+          <p class="text-4xl font-black text-emerald-600 my-3">৳ ৫০০</p>
           <span class="text-xs text-slate-400">প্রতি মাসে ৳ ১৬৬</span>
-          <a href="subscription.php" class="mt-6 rounded-xl border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-bold py-2.5 transition">প্ল্যান নিন</a>
+          <a href="subscription.php" class="mt-6 rounded-xl border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-bold py-2.5 transition">প্ল্যান নিন</a>
         </div>
       </div>
       <div class="reveal" style="--d:120ms">
-        <div class="relative h-full p-6 bg-indigo-50/40 border-2 border-indigo-600 rounded-2xl text-center shadow-xl md:-translate-y-3 hover:-translate-y-5 transition-all duration-300 flex flex-col overflow-hidden">
-          <span class="absolute top-0 right-0 bg-indigo-600 text-white text-[11px] font-bold px-3 py-1 rounded-bl-xl">পপুলার</span>
+        <div class="relative h-full p-6 bg-emerald-50/40 border-2 border-emerald-600 rounded-2xl text-center shadow-xl md:-translate-y-3 hover:-translate-y-5 transition-all duration-300 flex flex-col overflow-hidden">
+          <span class="absolute top-0 right-0 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-bl-xl">পপুলার</span>
           <span class="text-xs font-semibold text-slate-500">স্ট্যান্ডার্ড</span>
           <h5 class="text-2xl font-bold text-slate-800 mt-1">৬ মাস</h5>
-          <p class="text-4xl font-black text-indigo-600 my-3">৳ ৯০০</p>
+          <p class="text-4xl font-black text-emerald-600 my-3">৳ ৯০০</p>
           <span class="text-xs text-slate-400">প্রতি মাসে ৳ ১৫০</span>
-          <a href="subscription.php" class="shine mt-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 shadow-lg transition">প্ল্যান নিন</a>
+          <a href="subscription.php" class="shine mt-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 shadow-lg transition">প্ল্যান নিন</a>
         </div>
       </div>
       <div class="reveal" style="--d:240ms">
@@ -635,9 +763,9 @@
           <span class="absolute top-0 right-0 bg-amber-500 text-white text-[11px] font-bold px-3 py-1 rounded-bl-xl">সেরা ছাড়</span>
           <span class="text-xs font-semibold text-slate-500">প্রিমিয়াম প্যাক</span>
           <h5 class="text-2xl font-bold text-slate-800 mt-1">১ বছর (১২ মাস)</h5>
-          <p class="text-4xl font-black text-indigo-600 my-3">৳ ১,৫০০</p>
+          <p class="text-4xl font-black text-emerald-600 my-3">৳ ১,৫০০</p>
           <span class="text-xs text-slate-400">প্রতি মাসে ৳ ১২৫</span>
-          <a href="subscription.php" class="mt-6 rounded-xl border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white font-bold py-2.5 transition">প্ল্যান নিন</a>
+          <a href="subscription.php" class="mt-6 rounded-xl border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-bold py-2.5 transition">প্ল্যান নিন</a>
         </div>
       </div>
     </div>
@@ -650,17 +778,57 @@
 <section class="py-14 sm:py-20">
   <div class="max-w-6xl mx-auto px-4">
     <div class="text-center mb-12 reveal">
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">চার ধাপে শুরু করুন</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">মাত্র ৪ ধাপে শুরু করুন</h2>
       <div class="uline"></div>
     </div>
     <div class="relative reveal">
       <div class="hidden md:block absolute top-8 left-[12.5%] right-[12.5%] h-1 bg-slate-200 rounded-full overflow-hidden"><div class="stepline h-full bg-gradient-to-r from-indigo-600 to-amber-500"></div></div>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 relative">
-        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-user"/></svg></div><p class="mt-4 text-xs font-bold text-indigo-600">ধাপ ১</p><h4 class="font-bold text-slate-800">ফ্রি সাইনআপ</h4><p class="text-xs text-slate-500 mt-1">নাম ও ইমেইল দিয়ে একাউন্ট খুলুন</p></div>
-        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-book"/></svg></div><p class="mt-4 text-xs font-bold text-indigo-600">ধাপ ২</p><h4 class="font-bold text-slate-800">পরীক্ষা ও মেয়াদ বাছুন</h4><p class="text-xs text-slate-500 mt-1">৩ মাস, ৬ মাস বা ১ বছর</p></div>
-        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-cart"/></svg></div><p class="mt-4 text-xs font-bold text-indigo-600">ধাপ ৩</p><h4 class="font-bold text-slate-800">পেমেন্ট করুন</h4><p class="text-xs text-slate-500 mt-1">পেমেন্টের সাথে সাথে একটিভ</p></div>
+        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-user"/></svg></div><p class="mt-4 text-xs font-bold text-emerald-600">ধাপ ১</p><h4 class="font-bold text-slate-800">ফ্রি সাইনআপ</h4><p class="text-xs text-slate-500 mt-1">নাম ও ইমেইল দিয়ে একাউন্ট খুলুন</p></div>
+        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-book"/></svg></div><p class="mt-4 text-xs font-bold text-emerald-600">ধাপ ২</p><h4 class="font-bold text-slate-800">পরীক্ষা ও মেয়াদ বাছুন</h4><p class="text-xs text-slate-500 mt-1">৩ মাস, ৬ মাস বা ১ বছর</p></div>
+        <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-cart"/></svg></div><p class="mt-4 text-xs font-bold text-emerald-600">ধাপ ৩</p><h4 class="font-bold text-slate-800">পেমেন্ট করুন</h4><p class="text-xs text-slate-500 mt-1">পেমেন্টের সাথে সাথে একটিভ</p></div>
         <div class="text-center"><div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-lg"><svg class="ic w-7 h-7"><use href="#i-file"/></svg></div><p class="mt-4 text-xs font-bold text-amber-600">ধাপ ৪</p><h4 class="font-bold text-slate-800">পরীক্ষা দিন</h4><p class="text-xs text-slate-500 mt-1">ফলাফল ও লিডারবোর্ড দেখুন</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ: common student questions
+     ============================================================ -->
+<section id="faq" class="py-14 sm:py-20 bg-slate-50 border-y border-slate-200">
+  <div class="max-w-4xl mx-auto px-4">
+    <div class="text-center mb-9 reveal">
+      <span class="section-kicker">সহজ উত্তর, সহজ শুরু</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-3">Frequently Asked Questions</h2>
+      <p class="text-slate-600 text-sm mt-3">Exam, subscription ও account নিয়ে সাধারণ কিছু প্রশ্নের উত্তর।</p>
+      <div class="uline"></div>
+    </div>
+    <div class="space-y-3 reveal" style="--d:100ms">
+      <details class="faq-item" open>
+        <summary>কীভাবে Free Account তৈরি করব?</summary>
+        <div class="faq-answer">Header-এর <b>Free Signup</b> বাটনে ক্লিক করে Registration সম্পন্ন করুন। Account তৈরি করার পর আপনার প্রয়োজন অনুযায়ী Exam Category ও Subscription Plan বেছে নিতে পারবেন।</div>
+      </details>
+      <details class="faq-item">
+        <summary>কোন কোন পরীক্ষার জন্য প্রস্তুতি নিতে পারব?</summary>
+        <div class="faq-answer">এই Homepage-এ BCS Preliminary, NTRCA, Primary Assistant Teacher, Bank Jobs এবং Sub Assistant Engineer-এর প্রস্তুতির ক্যাটাগরি রয়েছে।</div>
+      </details>
+      <details class="faq-item">
+        <summary>কী কী Subscription Duration পাওয়া যায়?</summary>
+        <div class="faq-answer">বর্তমান প্ল্যানে ৩ মাস, ৬ মাস এবং ১ বছরের option রয়েছে। নির্দিষ্ট Exam Category নির্বাচন করলে প্রযোজ্য মূল্য দেখতে পারবেন।</div>
+      </details>
+      <details class="faq-item">
+        <summary>Payment করার পর কখন পরীক্ষা দিতে পারব?</summary>
+        <div class="faq-answer">বর্তমান সিস্টেম অনুযায়ী payment সম্পন্ন হলে নির্বাচিত পরীক্ষার access activate হওয়ার কথা। কোনো সমস্যা হলে Support-এর সঙ্গে যোগাযোগ করুন।</div>
+      </details>
+      <details class="faq-item">
+        <summary>আগের পরীক্ষার Result কোথায় পাব?</summary>
+        <div class="faq-answer"><b>Exam Records</b> থেকে আগের পরীক্ষার ফলাফল দেখা যাবে। Leaderboard থেকে অন্য পরীক্ষার্থীদের সঙ্গে নিজের অবস্থানও মিলিয়ে নিতে পারবেন।</div>
+      </details>
+      <details class="faq-item">
+        <summary>সরকারি চাকরির Online Application-এ কি সাহায্য পাওয়া যাবে?</summary>
+        <div class="faq-answer">হ্যাঁ। Circular-এর পাশে থাকা <b>A-Z Application Support</b> option ব্যবহার করে WhatsApp-এ যোগাযোগ করতে পারবেন।</div>
+      </details>
     </div>
   </div>
 </section>
@@ -669,12 +837,12 @@
      FINAL CTA
      ============================================================ -->
 <section class="px-4 pb-16">
-  <div class="reveal max-w-5xl mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 to-indigo-900 text-white px-6 py-12 sm:px-12 text-center shadow-2xl">
+  <div class="reveal max-w-5xl mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 to-emerald-950 text-white px-6 py-12 sm:px-12 text-center shadow-2xl">
     <div class="absolute inset-0 dots opacity-10"></div>
     <div class="blob w-40 h-40 bg-white/10 -top-10 -left-10"></div>
     <div class="blob w-56 h-56 bg-amber-400/20 -bottom-20 -right-16" style="animation-delay:-3s"></div>
     <div class="relative">
-      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">আজই আপনার প্রস্তুতি শুরু করুন</h2>
+      <h2 class="text-2xl sm:text-4xl font-bold tracking-tight">আজই আপনার Preparation Journey শুরু করুন</h2>
       <p class="text-indigo-200 mt-3 max-w-xl mx-auto text-sm sm:text-base">একাউন্ট খুলতে কোনো খরচ নেই। পরীক্ষা ও মেয়াদ বেছে নিয়ে যখন ইচ্ছা সাবস্ক্রাইব করুন।</p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
         <a href="register.php" class="shine inline-flex items-center gap-2 rounded-full bg-white text-indigo-700 font-bold px-7 py-3 shadow-lg hover:scale-105 transition">Signup Free <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
@@ -704,6 +872,7 @@
         <li><a href="circulars.php" class="hover:text-white transition">সরকারি সার্কুলার</a></li>
         <li><a href="exam.php" class="hover:text-white transition">Take Exam</a></li>
         <li><a href="leaderboard.php" class="hover:text-white transition">Leaderboard</a></li>
+        <li><a href="#faq" class="hover:text-white transition">FAQ</a></li>
         <li><a href="subscription.php" class="hover:text-white transition">Buy Plan</a></li>
       </ul>
     </div>
@@ -725,7 +894,7 @@
   </div>
 </footer>
 
-<button type="button" id="toTop" class="w-11 h-11 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center" aria-label="উপরে যান">
+<button type="button" id="toTop" class="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center" aria-label="উপরে যান">
   <svg class="ic w-5 h-5"><use href="#i-up"/></svg>
 </button>
 
@@ -791,7 +960,7 @@
   <div class="modal-card relative w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden grid md:grid-cols-2 max-h-[92vh] overflow-y-auto">
     <button type="button" id="closeLogin" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center" aria-label="বন্ধ করুন"><svg class="ic w-4 h-4"><use href="#i-x"/></svg></button>
 
-    <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-indigo-600 to-indigo-800 p-8 text-white relative">
+    <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-slate-900 to-emerald-900 p-8 text-white relative">
       <div class="absolute inset-0 dots opacity-10"></div>
       <div class="relative z-10 text-center">
         <div class="floaty w-24 h-24 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-sm border border-white/20"><svg class="ic w-10 h-10 text-indigo-100"><use href="#i-laptop"/></svg></div>
@@ -815,20 +984,20 @@
         <input type="hidden" name="redirect" id="redirect" value="">
         <div>
           <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Email Address</label>
-          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500 bg-slate-50">
+          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
             <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-mail"/></svg></span>
             <input name="email" type="text" id="email" placeholder="example@domain.com" class="w-full py-2.5 pr-4 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
           </div>
         </div>
         <div>
           <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
-          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-indigo-500 bg-slate-50">
+          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
             <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-lock"/></svg></span>
             <input name="password" type="password" id="password" placeholder="••••••••" class="w-full py-2.5 pr-4 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
           </div>
         </div>
         <div class="pt-2">
-          <input type="submit" id="loginsubmit" value="Login" class="shine w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 text-sm cursor-pointer">
+          <input type="submit" id="loginsubmit" value="Login" class="shine w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 text-sm cursor-pointer">
         </div>
       </form>
 
@@ -853,6 +1022,34 @@ const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'
 const icon = (id, cls = 'w-5 h-5') => `<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;
 
 /* ==========================================================
+   Persistent light / dark theme
+   ========================================================== */
+const THEME_KEY = 'oes-theme';
+function setTheme(theme, persist = true) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+    const iconName = next === 'dark' ? 'sun' : 'moon';
+    const label = next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+    const iconNode = button.querySelector('[data-theme-icon]');
+    if (iconNode) iconNode.innerHTML = `<use href="#i-${iconName}"></use>`;
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
+    button.setAttribute('aria-pressed', String(next === 'dark'));
+  });
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage may be unavailable */ }
+  }
+}
+setTheme(document.documentElement.dataset.theme || 'light', false);
+document.querySelectorAll('[data-theme-toggle]').forEach(button => {
+  button.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next, true);
+  });
+});
+
+/* ==========================================================
    WhatsApp Modal Logic
    ========================================================== */
 function openApplyHelpModal(circularTitle) {
@@ -875,6 +1072,10 @@ function closeApplyHelpModal() {
 $('#applyHelpModal').addEventListener('click', e => {
   if (e.target === $('#applyHelpModal')) closeApplyHelpModal();
 });
+document.addEventListener('click', e => {
+  const trigger = e.target.closest('[data-circular-title]');
+  if (trigger) openApplyHelpModal(trigger.dataset.circularTitle || 'নির্বাচিত সার্কুলার');
+});
 
 /* ==========================================================
    Data
@@ -892,7 +1093,7 @@ const DUR = {
   '1_year':   { label: '১ বছর', price: 1500, monthly: 125 },
 };
 const TONE = {
-  indigo:  { grad: 'from-indigo-600 to-indigo-800',  text: 'text-indigo-600',  btn: 'bg-indigo-600 hover:bg-indigo-700',   tile: 'bg-indigo-100 text-indigo-600' },
+  indigo:  { grad: 'from-slate-800 to-slate-950',  text: 'text-emerald-700',  btn: 'bg-emerald-600 hover:bg-emerald-700',   tile: 'bg-emerald-100 text-emerald-700' },
   emerald: { grad: 'from-emerald-500 to-emerald-700', text: 'text-emerald-600', btn: 'bg-emerald-600 hover:bg-emerald-700', tile: 'bg-emerald-100 text-emerald-600' },
   amber:   { grad: 'from-amber-500 to-orange-600',    text: 'text-amber-600',   btn: 'bg-amber-500 hover:bg-amber-600',     tile: 'bg-amber-100 text-amber-600' },
 };
@@ -901,19 +1102,19 @@ const TONE = {
    HERO slides
    ========================================================== */
 const SLIDES = [
-  { bg: 'from-indigo-600 via-indigo-700 to-indigo-900', cat: 'বিসিএস প্রিলিমিনারি', title: 'বিসিএস প্রিলিমিনারি মডেল টেস্ট',
-    desc: 'সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্ট দিয়ে নিজেকে তৈরি করুন।',
+  { bg: 'from-slate-950 via-slate-900 to-emerald-950', cat: 'বিসিএস প্রিলিমিনারি', title: 'চাকরির প্রস্তুতিতে এগিয়ে থাকুন আরও এক ধাপ',
+    desc: 'BCS, NTRCA, Primary, Bank Jobs ও Engineering পরীক্ষার জন্য Subject-wise Practice এবং Full Model Test দিয়ে প্রস্তুতি নিন নিজের গতিতে।',
     q: 'বাংলাদেশের মুক্তিযুদ্ধ কত সালে শুরু হয়?', opts: ['১৯৭০', '১৯৭১', '১৯৭২', '১৯৭৫'], ans: 1, w: '24%', n: 12 },
-  { bg: 'from-emerald-600 via-emerald-700 to-teal-900', cat: 'শিক্ষক নিবন্ধন (NTRCA)', title: 'NTRCA শিক্ষক নিবন্ধন প্রস্তুতি',
+  { bg: 'from-emerald-800 via-teal-800 to-slate-950', cat: 'শিক্ষক নিবন্ধন (NTRCA)', title: 'NTRCA প্রস্তুতি হোক আরও গোছানো',
     desc: 'শিক্ষক নিবন্ধন সিলেবাস ধরে বিষয়ভিত্তিক পরীক্ষা দিন, আর পূর্ণাঙ্গ মডেল টেস্টে নিজেকে যাচাই করুন।',
     q: '‘বলাকা’ কাব্যগ্রন্থের রচয়িতা কে?', opts: ['কাজী নজরুল ইসলাম', 'জীবনানন্দ দাশ', 'রবীন্দ্রনাথ ঠাকুর', 'সুকান্ত ভট্টাচার্য'], ans: 2, w: '38%', n: 19 },
-  { bg: 'from-amber-500 via-orange-600 to-orange-800', cat: 'প্রাথমিক সহকারী শিক্ষক', title: 'প্রাথমিক সহকারী শিক্ষক পরীক্ষার প্রস্তুতি',
+  { bg: 'from-slate-900 via-emerald-900 to-teal-800', cat: 'প্রাথমিক সহকারী শিক্ষক', title: 'Primary Teacher নিয়োগ পরীক্ষার প্রস্তুতি',
     desc: 'প্রাথমিক সহকারী শিক্ষক সিলেবাসের প্রতিটি বিষয়ে প্রশ্নব্যাংক ভিত্তিক মডেল টেস্ট।',
     q: '৭ × ৮ = কত?', opts: ['৫৪', '৫৬', '৬৩', '৬৪'], ans: 1, w: '16%', n: 8 },
-  { bg: 'from-indigo-600 via-violet-700 to-indigo-900', cat: 'ব্যাংক জবস', title: 'ব্যাংক জবস মডেল টেস্ট',
+  { bg: 'from-slate-950 via-indigo-950 to-emerald-900', cat: 'ব্যাংক জবস', title: 'Bank Job পরীক্ষায় নিজের দক্ষতা যাচাই করুন',
     desc: 'ব্যাংক জবস সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ পরীক্ষায় গতি ও নির্ভুলতা বাড়ান।',
     q: '২০০ টাকার ১৫% কত?', opts: ['২০ টাকা', '৩০ টাকা', '৪০ টাকা', '৫০ টাকা'], ans: 1, w: '46%', n: 23 },
-  { bg: 'from-teal-600 via-emerald-700 to-indigo-900', cat: 'Sub Assistant Engineer', title: 'Sub Assistant Engineer মডেল টেস্ট',
+  { bg: 'from-teal-900 via-emerald-900 to-slate-950', cat: 'Sub Assistant Engineer', title: 'Engineering Job Preparation শুরু করুন',
     desc: 'সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্টে প্রস্তুতি সম্পূর্ণ করুন।',
     q: 'ওহমের সূত্র অনুযায়ী ভোল্টেজ (V) = ?', opts: ['I ÷ R', 'I × R', 'R ÷ I', 'I + R'], ans: 1, w: '30%', n: 15 },
 ];
@@ -937,23 +1138,23 @@ function slideHTML(s, idx) {
         <h2 class="a mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight" style="--i:1">${s.title}</h2>
         <p class="a mt-4 text-indigo-100 text-base sm:text-lg max-w-lg leading-relaxed" style="--i:2">${s.desc}</p>
         <div class="a mt-8 flex flex-wrap gap-3" style="--i:3">
-          <a href="register.php" class="shine join-btn inline-flex items-center gap-2 rounded-full bg-white text-indigo-700 font-bold px-7 py-3 shadow-lg hover:scale-105 transition">Join Now ${icon('arrow', 'w-4 h-4')}</a>
-          <a href="#live-circulars" class="inline-flex items-center gap-2 rounded-full border border-white/40 hover:bg-white/10 font-semibold px-7 py-3 transition">সার্কুলার ও আবেদন</a>
+          <a href="register.php" class="shine hero-signup inline-flex items-center gap-2 rounded-full bg-white text-emerald-800 font-bold px-7 py-3 shadow-lg hover:scale-105 transition">Free Signup ${icon('arrow', 'w-4 h-4')}</a>
+          <a href="#live-circulars" class="inline-flex items-center gap-2 rounded-full border border-white/40 hover:bg-white/10 font-semibold px-7 py-3 transition">Job Circulars & Support</a>
         </div>
-        <div class="a mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-indigo-100" style="--i:4">
-          <span class="flex items-center gap-1.5">${icon('checkc', 'w-4 h-4')} বিষয়ভিত্তিক পরীক্ষা</span>
-          <span class="flex items-center gap-1.5">${icon('checkc', 'w-4 h-4')} পূর্ণাঙ্গ মডেল টেস্ট</span>
-          <span class="flex items-center gap-1.5">${icon('checkc', 'w-4 h-4')} A-Z আবেদন সহায়তা</span>
+        <div class="a hero-proof" style="--i:4">
+          <span>${icon('checkc', 'w-4 h-4')} Subject-wise Practice</span>
+          <span>${icon('checkc', 'w-4 h-4')} Full Model Tests</span>
+          <span>${icon('checkc', 'w-4 h-4')} Result & Leaderboard</span>
         </div>
       </div>
       <div class="card-in hidden lg:block">
         <div class="floaty max-w-md ml-auto bg-white text-slate-800 rounded-2xl shadow-2xl p-5">
           <div class="flex items-center justify-between mb-3">
-            <div><p class="text-sm font-bold text-slate-900">মডেল টেস্ট ০১</p><p class="text-xs text-slate-500">${s.cat}</p></div>
+            <div><p class="text-sm font-bold text-slate-900">Model Test 01</p><p class="text-xs text-slate-500">${s.cat}</p></div>
             <span class="flex items-center gap-1.5 bg-rose-50 text-rose-600 rounded-full px-3 py-1 text-xs font-bold">${icon('clock', 'w-3.5 h-3.5')} <span class="timer">৩৯:৫৯</span></span>
           </div>
           <div class="h-1.5 rounded-full bg-slate-100 mb-1"><div class="pbar h-1.5 rounded-full bg-indigo-600" style="--w:${s.w}"></div></div>
-          <p class="text-[11px] text-slate-400 mb-4">প্রশ্ন ${toBn(s.n)} / ${toBn(50)}</p>
+          <p class="text-[11px] text-slate-400 mb-4">Question ${toBn(s.n)} / ${toBn(50)}</p>
           <p class="font-bold text-slate-900 mb-3">${s.q}</p>
           <div class="space-y-2">${opts}</div>
         </div>
@@ -978,7 +1179,7 @@ solveTimer = setTimeout(() => $$('.slide')[0].classList.add('solved'), 2200);
 $('#next').onclick = () => go(cur + 1);
 $('#prev').onclick = () => go(cur - 1);
 dotsEl.addEventListener('click', e => { const b = e.target.closest('.dot'); if (b) go($$('.dot').indexOf(b)); });
-dotsEl.addEventListener('animationend', e => { if (e.target.matches('.dot.active i')) go(cur + 1); });
+dotsEl.addEventListener('animationend', e => { if (e.target.matches('.dot.active i') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) go(cur + 1); });
 let tx = 0;
 $('#hero').addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
 $('#hero').addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) go(cur + (d < 0 ? 1 : -1)); }, { passive: true });
@@ -1120,7 +1321,7 @@ burger.onclick = () => {
   mnav.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
 };
-mnav.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) { burger.classList.remove('open'); mnav.classList.remove('open'); } });
+mnav.addEventListener('click', e => { if (e.target.closest('a')) { burger.classList.remove('open'); mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 
 /* ==========================================================
    Login modal & AJAX Login

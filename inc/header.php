@@ -201,6 +201,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Exam System</title>
     
+
+
+
+
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -211,8 +216,20 @@
     
     <script src="js/jquery.js"></script>
     <script src="js/main.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+            extend: {
+                fontFamily: {
+                sans: ['"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+                }
+            }
+            }
+        };
+    </script>
+
     <style>
-        body { font-family: 'Hind Siliguri', sans-serif; }
+        body {}
         @keyframes blinkNew {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.25; transform: scale(1.08); }
@@ -235,8 +252,8 @@
                         <i class="fa-solid fa-graduation-cap text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none group-hover:text-indigo-600 transition">ExamPrep</h1>
-                        <span class="text-[10px] text-slate-500 font-medium tracking-wide uppercase">Job Assessment</span>
+                        <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none group-hover:text-indigo-600 transition">Online Exam System</h1>
+                        <span class="text-[10px] text-slate-500 font-medium tracking-wide uppercase">Smart Job Preparation & Model Tests</span>
                     </div>
                 </a>
 
