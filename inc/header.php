@@ -302,6 +302,31 @@
             background-color: #111c2d !important;
             border-color: #29384b !important;
         }
+
+        /* Header & Dropdown Hover Colors in Dark Mode (অতিরিক্ত সাদা এড়াতে ডিপ ইন্ডিগো-স্লেট) */
+        html[data-theme="dark"] header nav a:hover,
+        html[data-theme="dark"] #mobileMenu a:hover {
+            background-color: #1b2a47 !important;
+            color: #c7d2fe !important;
+        }
+        html[data-theme="dark"] #notifMenuBtn:hover,
+        html[data-theme="dark"] #userMenuBtn:hover {
+            background-color: #1b2a47 !important;
+            border-color: #33486b !important;
+            color: #e2e8f0 !important;
+        }
+        html[data-theme="dark"] #userDropdown a:hover {
+            background-color: #1b2a47 !important;
+            color: #c7d2fe !important;
+        }
+        html[data-theme="dark"] #userDropdown a.text-rose-600:hover {
+            background-color: #3a1824 !important;
+            color: #fda4af !important;
+        }
+        html[data-theme="dark"] .notif-item-link:hover {
+            background-color: #1d2e4d !important;
+        }
+
         html[data-theme="dark"] .theme-toggle {
             background: #1b2a3d;
             border-color: #34465d;
@@ -430,7 +455,7 @@
 <body class="min-h-screen flex flex-col justify-between">
 
     <!-- Main Navigation Header -->
-    <header class="bg-indigo-50/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
+    <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 
