@@ -3,12 +3,11 @@ $filepath = realpath(dirname(__FILE__));
 include_once($filepath . '/inc/header.php');
 
 if (Session::get("login") != true) {
-    echo "<div class='max-w-xl mx-auto my-10 p-6 bg-white rounded-2xl border border-slate-200 text-center'><p class='text-sm font-semibold text-slate-700 mb-3'>প্রোফাইল দেখতে আগে লগইন করুন।</p><a href='index.php' class='inline-block px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold'>Login</a></div>";
+    echo "<div class='max-w-xl mx-auto my-10 p-6 bg-white rounded-2xl border border-slate-200 text-center'><p class='text-sm font-semibold text-slate-700 mb-3'>প্রোফাইল দেখতে আগে লগইন করুন।</p><a href='index.php' class='inline-block px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold'>Login</a></div>";
     include_once($filepath . '/inc/footer.php');
     exit;
 }
 
-// সেশন থেকে User ID অথবা Email দিয়ে tbl_user থেকে বর্তমান ইউজার বের করা
 $userid = (int)(Session::get("userid") ?? Session::get("user_id") ?? Session::get("id") ?? $_SESSION['userid'] ?? $_SESSION['user_id'] ?? 0);
 $userData = false;
 
@@ -87,7 +86,6 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
 
         <!-- Profile Form -->
         <form method="POST" action="" enctype="multipart/form-data" class="space-y-4">
-            <!-- Profile Picture -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Picture</label>
                 <input 
@@ -98,7 +96,6 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
                 >
             </div>
 
-            <!-- Full Name -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Name</label>
                 <input 
@@ -109,7 +106,6 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
                 >
             </div>
 
-            <!-- Username -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
                 <input 
@@ -121,7 +117,6 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
                 >
             </div>
 
-            <!-- Email Address -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
                 <input 
@@ -132,7 +127,6 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
                 >
             </div>
 
-            <!-- Mobile No -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mobile No</label>
                 <input 	type="text" 
@@ -146,12 +140,11 @@ $initial    = strtoupper(substr($fullName !== '' ? $fullName : 'U', 0, 1));
 					>
             </div>
 
-            <!-- Gender -->
             <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Gender</label>
                 <select 
                     name="gender" 
-                    class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                    class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-200"
                 >
                     <option value="">Select Gender</option>
                     <option value="Male" <?php echo ($genderVal === 'Male') ? 'selected' : ''; ?>>Male</option>

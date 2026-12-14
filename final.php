@@ -4,7 +4,7 @@ Session::checkSession();
 
 $score    = isset($_SESSION['score']) ? (int)$_SESSION['score'] : 0;
 $wrong    = isset($_SESSION['wrong']) ? (int)$_SESSION['wrong'] : 0;
-$total    = Session::get("exam_total_ques") ? (int)Session::get("exam_total_ques") : ($score + $wrong);
+$total    = Session::get("exam_total_ques") ? (int)Session::get("exam_total_ques") : ($score +$wrong);
 
 // সেশন থেকে আইডি রিসিভ (না থাকলে 0 সেট হবে, ১ নয়)
 $categoryId = Session::get("exam_category_id") ? (int)Session::get("exam_category_id") : 0;
@@ -16,19 +16,17 @@ $attemptCode = false;
 
 // ডাটাবেজে হিস্ট্রি সেভ করা
 if ($total > 0 && $userId && method_exists($exm, 'saveExamResult')) {
-    $attemptCode = $exm->saveExamResult($userId, $categoryId, $subjectId, $total, $score, $wrong);
+    $attemptCode =$exm->saveExamResult($userId,$categoryId, $subjectId,$total, $score,$wrong);
 }
 
 // শতকরা নম্বর গণনা
 $percentage = ($total > 0) ? round(($score / $total) * 100, 2) : 0;
 
 // পারফরম্যান্স মেসেজ
-if ($percentage >= 80) {
-    $statusMsg = "অসাধারণ পারফরম্যান্স!";
+if ($percentage >= 80) {$statusMsg = "অসাধারণ পারফরম্যান্স!";
     $badgeColor = "bg-emerald-100 text-emerald-700 border-emerald-300";
     $icon = "fa-trophy text-amber-500";
-} elseif ($percentage >= 50) {
-    $statusMsg = "ভালো হয়েছে, আরও উন্নতি সম্ভব!";
+} elseif ($percentage >= 50) {$statusMsg = "ভালো হয়েছে, আরও উন্নতি সম্ভব!";
     $badgeColor = "bg-indigo-100 text-indigo-700 border-indigo-300";
     $icon = "fa-star text-indigo-500";
 } else {
@@ -36,6 +34,17 @@ if ($percentage >= 80) {
     $badgeColor = "bg-rose-100 text-rose-700 border-rose-300";
     $icon = "fa-circle-exclamation text-rose-500";
 }
+
+// সেশন ক্লিয়ার করার আগে "পুনরায় পরীক্ষা" বাটনের URL তৈরি (ক্যাটাগরি লক সহ)
+$retryParams = [];
+if ($categoryId > 0) {
+    $retryParams['cat_id']   =$categoryId;
+    $retryParams['lock_cat'] = 1;
+}
+if ($subjectId > 0) {
+    $retryParams['sub_id'] =$subjectId;
+}
+$retryTestUrl = !empty($retryParams) ? "starttest.php?" . http_build_query($retryParams) : "starttest.php";
 
 // পরীক্ষার সেশন ডেটা ক্লিয়ার করা
 unset($_SESSION['score']);
@@ -90,7 +99,7 @@ Session::set("exam_subject_id", null);
                 <span>রেকর্ড দেখুন</span>
             </a>
 
-            <a href="starttest.php" class="w-full sm:w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-5 rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 text-sm">
+            <a href="<?php echo htmlspecialchars($retryTestUrl, ENT_QUOTES, 'UTF-8'); ?>" class="w-full sm:w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-5 rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 text-sm">
                 <i class="fa-solid fa-rotate-right"></i>
                 <span>পুনরায় পরীক্ষা</span>
             </a>

@@ -1,6 +1,15 @@
 <?php include 'inc/header.php'; ?>
 
-<div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden grid md:grid-cols-2 my-auto">
+<style>
+    html[data-theme="dark"] .bg-gradient-to-br.from-indigo-600.to-indigo-800 {
+        background-image: linear-gradient(to bottom right, #1e293b, #0f172a) !important;
+    }
+    html[data-theme="dark"] .bg-slate-50.focus-within\:ring-2 {
+        background-color: #172437 !important;
+    }
+</style>
+
+<div class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden grid md:grid-cols-2 my-6">
     
     <!-- Left Column: Branding / Illustration -->
     <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-indigo-600 to-indigo-800 p-8 text-white relative">

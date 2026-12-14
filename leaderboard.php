@@ -22,7 +22,6 @@ $leaderboardData = $exm->getFilteredLeaderboard($categoryId, $subjectId, $attemp
         </h2>
         
         <form method="GET" action="" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Category -->
             <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">ক্যাটাগরি</label>
                 <select name="category_id" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
@@ -34,7 +33,6 @@ $leaderboardData = $exm->getFilteredLeaderboard($categoryId, $subjectId, $attemp
                 </select>
             </div>
 
-            <!-- Subject -->
             <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">সাবজেক্ট</label>
                 <select name="subject_id" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
@@ -47,13 +45,11 @@ $leaderboardData = $exm->getFilteredLeaderboard($categoryId, $subjectId, $attemp
                 </select>
             </div>
 
-            <!-- Exam Attempts Count -->
             <div>
                 <label class="block text-xs font-bold text-slate-600 mb-1">পরীক্ষার সংখ্যা (ঐচ্ছিক)</label>
                 <input type="number" min="1" name="attempts" value="<?php echo $attemptsCount > 0 ? $attemptsCount : ''; ?>" placeholder="যেমন: 5" class="w-full border border-slate-300 rounded-xl p-2.5 text-xs font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
 
-            <!-- Filter Button -->
             <div class="flex items-end">
                 <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold p-2.5 rounded-xl text-xs transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-filter"></i> ফিল্টার করুন
@@ -84,7 +80,7 @@ $leaderboardData = $exm->getFilteredLeaderboard($categoryId, $subjectId, $attemp
                             $isCurrentUser = ($row['userId'] == $currentUserId);
                     ?>
                         <tr class="<?php echo $isCurrentUser ? 'bg-indigo-50/70 font-bold border-l-4 border-l-indigo-600' : 'hover:bg-slate-50/50'; ?>">
-                            <td class="p-4 text-center font-black">
+                            <td class="p-4 text-center font-black text-slate-800">
                                 <?php 
                                     if ($rank == 1) echo '🥇 1';
                                     elseif ($rank == 2) echo '🥈 2';

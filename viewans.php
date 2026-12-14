@@ -25,7 +25,11 @@ if (!empty($attemptCode)) {
     }
 } 
 
-// ২. সেশন বা ফলব্যাক থেকে মোট প্রশ্ন সেট করা
+// ২. সেশন বা ফলব্যাক থেকে মোট প্রশ্ন ও ক্যাটাগরি আইডি সেট করা
+if (!$categoryId && Session::get("exam_category_id")) {
+    $categoryId = (int)Session::get("exam_category_id");
+}
+
 if (!$total) {
     if ($examQuestions && is_array($examQuestions)) {
         $total = count($examQuestions);
@@ -66,6 +70,57 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 }
 ?>
 
+<style>
+    html[data-theme="dark"] .viewans-option-default {
+        background-color: #18263a !important;
+        border-color: #2f425c !important;
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .viewans-option-right {
+        background-color: #0f362c !important;
+        border-color: #10b981 !important;
+        color: #ecfdf5 !important;
+    }
+    html[data-theme="dark"] .viewans-option-wrong {
+        background-color: #3b1824 !important;
+        border-color: #f43f5e !important;
+        color: #ffe4e6 !important;
+    }
+    html[data-theme="dark"] .viewans-radio-default {
+        background-color: #0f172a !important;
+        border-color: #64748b !important;
+        color: #e2e8f0 !important;
+    }
+    html[data-theme="dark"] .viewans-badge-right {
+        background-color: #059669 !important;
+        color: #ffffff !important;
+    }
+    html[data-theme="dark"] .viewans-badge-wrong {
+        background-color: #e11d48 !important;
+        color: #ffffff !important;
+    }
+    html[data-theme="dark"] .viewans-explanation-box {
+        background-color: #2b2212 !important;
+        border-color: #b45309 !important;
+        color: #fef3c7 !important;
+    }
+    html[data-theme="dark"] .viewans-explanation-title {
+        color: #fcd34d !important;
+    }
+    html[data-theme="dark"] .viewans-explanation-text {
+        color: #fef3c7 !important;
+    }
+    html[data-theme="dark"] .viewans-history-btn {
+        background-color: #1e293b !important;
+        color: #f1f5f9 !important;
+        border: 1px solid #334155 !important;
+    }
+    html[data-theme="dark"] .viewans-history-btn:hover {
+        background-color: #334155 !important;
+        color: #ffffff !important;
+    }
+</style>
+
 <div class="max-w-4xl mx-auto my-10 px-4">
     
     <!-- Header Section -->
@@ -101,6 +156,11 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                     $question = $exm->getQuesByNumber($quesNo);
 
                     if ($question) {
+                        // যদি এখনও categoryId না পাওয়া যায়, তবে প্রশ্ন থেকে সংগ্রহ করা
+                        if (!$categoryId && !empty($question['category_id'])) {
+                            $categoryId = (int)$question['category_id'];
+                        }
+
                         // প্রশ্নের মূল আইডি নির্ধারণ (id অথবা quesNo)
                         $realQuesId    = isset($question['id']) ? $question['id'] : (isset($question['quesNo']) ? $question['quesNo'] : $quesNo);
                         $selectedAnsId = isset($userAnswers[$quesNo]) ? $userAnswers[$quesNo] : (isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null);
@@ -131,16 +191,16 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                                 $isRight    = ($result['rightAns'] == '1');
                                 $isSelected = ($selectedAnsId == $result['id']);
 
-                                $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50";
+                                $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50 viewans-option-default";
                                 if ($isRight) {
-                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold";
+                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold viewans-option-right";
                                 } elseif ($isSelected && !$isRight) {
-                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold";
+                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold viewans-option-wrong";
                                 }
                     ?>
                         <div class="flex items-center justify-between p-3.5 rounded-xl border transition <?php echo $cardStyle; ?>">
                             <div class="flex items-center gap-3">
-                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white'); ?>">
+                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white viewans-radio-default'); ?>">
                                     <?php if ($isRight): ?>
                                         <i class="fa-solid fa-check"></i>
                                     <?php elseif ($isSelected): ?>
@@ -154,13 +214,13 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 
                             <div class="flex items-center gap-2">
                                 <?php if ($isSelected): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800' : 'bg-rose-200 text-rose-800'; ?>">
+                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800 viewans-badge-right' : 'bg-rose-200 text-rose-800 viewans-badge-wrong'; ?>">
                                         আপনার উত্তর
                                     </span>
                                 <?php endif; ?>
 
                                 <?php if ($isRight): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white viewans-badge-right">
                                         সঠিক উত্তর
                                     </span>
                                 <?php endif; ?>
@@ -174,12 +234,12 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                     ?>
 
                     <?php if ($hintsText !== ''): ?>
-                        <div class="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
-                            <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
+                        <div class="viewans-explanation-box mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
+                            <div class="viewans-explanation-title flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
                                 <i class="fa-solid fa-lightbulb text-amber-500"></i>
                                 <span>ব্যাখ্যা (Explanation):</span>
                             </div>
-                            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                            <p class="viewans-explanation-text text-xs sm:text-sm leading-relaxed text-slate-700">
                                 <?php echo nl2br(htmlspecialchars($hintsText, ENT_QUOTES, 'UTF-8')); ?>
                             </p>
                         </div>
@@ -208,6 +268,10 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                     $count = 0;
                     while ($question = $getQues->fetch_assoc()) {
                         $count++;
+
+                        if (!$categoryId && !empty($question['category_id'])) {
+                            $categoryId = (int)$question['category_id'];
+                        }
                         
                         $realQuesId    = isset($question['id']) ? $question['id'] : $question['quesNo'];
                         $selectedAnsId = isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null;
@@ -233,16 +297,16 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                                 $isRight    = ($result['rightAns'] == '1');
                                 $isSelected = ($selectedAnsId == $result['id']);
 
-                                $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50";
+                                $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50 viewans-option-default";
                                 if ($isRight) {
-                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold";
+                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold viewans-option-right";
                                 } elseif ($isSelected && !$isRight) {
-                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold";
+                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold viewans-option-wrong";
                                 }
                     ?>
                         <div class="flex items-center justify-between p-3.5 rounded-xl border transition <?php echo $cardStyle; ?>">
                             <div class="flex items-center gap-3">
-                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white'); ?>">
+                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white viewans-radio-default'); ?>">
                                     <?php if ($isRight): ?>
                                         <i class="fa-solid fa-check"></i>
                                     <?php elseif ($isSelected): ?>
@@ -256,13 +320,13 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 
                             <div class="flex items-center gap-2">
                                 <?php if ($isSelected): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800' : 'bg-rose-200 text-rose-800'; ?>">
+                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800 viewans-badge-right' : 'bg-rose-200 text-rose-800 viewans-badge-wrong'; ?>">
                                         আপনার উত্তর
                                     </span>
                                 <?php endif; ?>
 
                                 <?php if ($isRight): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">
+                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white viewans-badge-right">
                                         সঠিক উত্তর
                                     </span>
                                 <?php endif; ?>
@@ -276,12 +340,12 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                     ?>
 
                     <?php if ($hintsText !== ''): ?>
-                        <div class="mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
-                            <div class="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
+                        <div class="viewans-explanation-box mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
+                            <div class="viewans-explanation-title flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
                                 <i class="fa-solid fa-lightbulb text-amber-500"></i>
                                 <span>ব্যাখ্যা (Explanation):</span>
                             </div>
-                            <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                            <p class="viewans-explanation-text text-xs sm:text-sm leading-relaxed text-slate-700">
                                 <?php echo nl2br(htmlspecialchars($hintsText, ENT_QUOTES, 'UTF-8')); ?>
                             </p>
                         </div>
@@ -294,16 +358,19 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
                     echo "<div class='bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500'>কোনো প্রশ্ন খুঁজে পাওয়া যায়নি।</div>";
                 }
             } 
+
+            // নতুন পরীক্ষা দিন বাটনের URL তৈরি (আগের ক্যাটাগরি সহ)
+            $newTestUrl = ($categoryId && $categoryId > 0) ? "starttest.php?cat_id=" . (int)$categoryId : "starttest.php";
         ?>
     </div>
 
     <!-- Bottom Action Button -->
     <div class="flex justify-center gap-4 pb-8">
-        <a href="exam_history.php" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3.5 px-6 rounded-xl transition text-sm flex items-center gap-2">
+        <a href="exam_history.php" class="viewans-history-btn bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3.5 px-6 rounded-xl transition text-sm flex items-center gap-2">
             <i class="fa-solid fa-list-check"></i>
             <span>সব রেকর্ড দেখুন</span>
         </a>
-        <a href="starttest.php" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center gap-2 text-sm">
+        <a href="<?php echo $newTestUrl; ?>" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-8 rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center gap-2 text-sm">
             <i class="fa-solid fa-rotate-right"></i>
             <span>নতুন পরীক্ষা দিন</span>
         </a>

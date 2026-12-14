@@ -3,12 +3,9 @@
     include_once ($filepath.'/inc/header.php');
     include_once ($filepath.'/../classes/Exam.php');
 
-    // exam_history.php এর শুরুতে এই লাইনটি বসান[cite: 10]
     $userId = Session::get("userid") ? Session::get("userid") : Session::get("userId");
-    
     $exm = new Exam();
 
-    // Filter Inputs (GET)
     $category_id = isset($_GET['category_id']) ? (int)$_GET['category_id'] : 0;
     $subject_id  = isset($_GET['subject_id']) ? (int)$_GET['subject_id'] : 0;
     $status      = isset($_GET['status']) ? trim($_GET['status']) : '';
@@ -17,7 +14,6 @@
     }
     $search      = isset($_GET['search']) ? trim($_GET['search']) : '';
 
-    // Pagination Setup
     $per_page      = 10;
     $total_records = $exm->getFilteredExamHistoryCount($userId, $category_id, $subject_id, $status, $search);
     $total_pages   = max(1, (int)ceil($total_records / $per_page));
@@ -36,6 +32,20 @@
         'search'      => $search
     );
 ?>
+
+<style>
+    .history-row {
+        transition: background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .history-row:hover {
+        background-color: #eef2ff !important;
+        box-shadow: inset 3px 0 0 #4f46e5;
+    }
+    html[data-theme="dark"] .history-row:hover {
+        background-color: #1b2a47 !important;
+        box-shadow: inset 3px 0 0 #818cf8;
+    }
+</style>
 
 <div class="w-full max-w-5xl mx-auto my-8 px-4">
     <!-- Header -->
@@ -82,7 +92,7 @@
 
             <div>
                 <label for="search" class="block text-xs font-bold text-slate-600 mb-1.5">খুঁজুন (আইডি / বিষয়)</label>
-                <input type="text" name="search" id="search" value="<?php echo htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>" placeholder="EXM-... বা বিষয়" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                <input type="text" name="search" id="search" value="<?php echo htmlspecialchars($search, ENT_QUOTES, 'UTF-8'); ?>" placeholder="EXM-... বা বিষয়" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-200">
             </div>
         </div>
 
@@ -119,7 +129,7 @@
                     if ($historyData && $historyData->num_rows > 0) {
                         while ($row = $historyData->fetch_assoc()) {
                     ?>
-                        <tr class="hover:bg-slate-50/80 transition">
+                        <tr class="history-row">
                             <td class="py-4 px-4 font-mono font-bold text-indigo-600">
                                 <?php echo $row['attempt_code']; ?>
                             </td>
@@ -150,7 +160,6 @@
                                 <?php endif; ?>
                             </td>
                             
-                            <!-- Action Button -->
                             <td class="py-4 px-4 text-center">
                                 <a href="viewans.php?code=<?php echo $row['attempt_code']; ?>" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white px-3 py-1.5 rounded-lg border border-indigo-200 transition font-medium text-[11px]">
                                     <i class="fa-solid fa-eye"></i> বিস্তারিত
@@ -167,8 +176,6 @@
             </table>
         </div>
 
-        <!-- Pagination Bar -->
-        <!-- Pagination Bar -->
         <?php if ($total_records > 0): ?>
             <div class="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-4 border-t border-slate-100 text-xs">
                 <p class="text-slate-500">

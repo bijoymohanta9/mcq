@@ -66,7 +66,6 @@
         }
 
         if ($navSessionUserId > 0) {
-            // Read table নিশ্চিত করা
             @$db->link->query("CREATE TABLE IF NOT EXISTS `tbl_notification_read` (
                 `id` int(11) NOT NULL AUTO_INCREMENT,
                 `user_id` int(11) NOT NULL,
@@ -77,7 +76,6 @@
                 KEY `idx_user_id` (`user_id`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
 
-            // ইউজারের পড়া নোটিফিকেশন কি-গুলোর সেট সংগ্রহ
             $readKeys = [];
             $readRes = $db->select("SELECT notif_key FROM `tbl_notification_read` WHERE `user_id` = $navSessionUserId");
             if ($readRes && $readRes->num_rows > 0) {
@@ -200,18 +198,26 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Exam System</title>
-    
 
-
-
-
+    <!-- index.php-এর মতো Saved Theme (oes-theme) লোড করা -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('oes-theme');
+                var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.dataset.theme = saved || (systemDark ? 'dark' : 'light');
+            } catch (e) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/main.css">
     
     <script src="js/jquery.js"></script>
@@ -219,17 +225,31 @@
     <script>
         tailwind.config = {
             theme: {
-            extend: {
-                fontFamily: {
-                sans: ['"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
+                    }
                 }
-            }
             }
         };
     </script>
 
     <style>
-        body {}
+        :root {
+            --page: #f4f7f8;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --ink: #172b3a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+        }
+
+        body {
+            background: var(--page);
+            color: var(--ink);
+            font-family: "Inter", "Noto Sans Bengali", system-ui, sans-serif;
+        }
+
         @keyframes blinkNew {
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.25; transform: scale(1.08); }
@@ -237,12 +257,180 @@
         .new-blink-badge {
             animation: blinkNew 0.9s infinite;
         }
+
+        /* index.php-এর মতো Theme Toggle Button */
+        .theme-toggle {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dbe5e7;
+            border-radius: 999px;
+            background: #f8fafc;
+            color: #334155;
+            transition: all .2s;
+            flex: none;
+            cursor: pointer;
+        }
+        .theme-toggle:hover {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #047857;
+            transform: translateY(-1px);
+        }
+
+        /* Complete Dark Theme (index.php-এর মতো data-theme="dark") */
+        html[data-theme="dark"] {
+            color-scheme: dark;
+            --page: #0b1220;
+            --surface: #111c2d;
+            --surface-soft: #172437;
+            --ink: #e5edf5;
+            --muted: #a5b4c5;
+            --line: #29384b;
+        }
+        html[data-theme="dark"] body {
+            background: var(--page) !important;
+            color: var(--ink) !important;
+        }
+        html[data-theme="dark"] header {
+            background-color: rgba(12, 22, 36, 0.94) !important;
+            border-color: #26364a !important;
+        }
+        html[data-theme="dark"] #mobileMenu {
+            background-color: #111c2d !important;
+            border-color: #29384b !important;
+        }
+        html[data-theme="dark"] .theme-toggle {
+            background: #1b2a3d;
+            border-color: #34465d;
+            color: #fbbf24;
+        }
+        html[data-theme="dark"] .theme-toggle:hover {
+            background: #24384e;
+            border-color: #10b981;
+            color: #6ee7b7;
+        }
+        html[data-theme="dark"] .bg-white,
+        html[data-theme="dark"] .bg-white\/95 {
+            background-color: #111c2d !important;
+        }
+        html[data-theme="dark"] .bg-slate-50,
+        html[data-theme="dark"] .bg-slate-50\/70,
+        html[data-theme="dark"] .bg-slate-100,
+        html[data-theme="dark"] .bg-slate-100\/80,
+        html[data-theme="dark"] .bg-slate-100\/90 {
+            background-color: #172437 !important;
+        }
+        html[data-theme="dark"] .bg-indigo-50,
+        html[data-theme="dark"] .bg-indigo-50\/20,
+        html[data-theme="dark"] .bg-indigo-50\/40,
+        html[data-theme="dark"] .bg-indigo-50\/50,
+        html[data-theme="dark"] .bg-indigo-50\/70,
+        html[data-theme="dark"] .bg-indigo-100 {
+            background-color: #1b2940 !important;
+        }
+        html[data-theme="dark"] .bg-emerald-50,
+        html[data-theme="dark"] .bg-emerald-100 {
+            background-color: #12352f !important;
+        }
+        html[data-theme="dark"] .bg-amber-50,
+        html[data-theme="dark"] .bg-amber-50\/30,
+        html[data-theme="dark"] .bg-amber-100 {
+            background-color: #3b3020 !important;
+        }
+        html[data-theme="dark"] .bg-rose-50,
+        html[data-theme="dark"] .bg-rose-50\/20,
+        html[data-theme="dark"] .bg-rose-50\/40,
+        html[data-theme="dark"] .bg-rose-50\/70,
+        html[data-theme="dark"] .bg-rose-100 {
+            background-color: #3b222b !important;
+        }
+        html[data-theme="dark"] .text-slate-900,
+        html[data-theme="dark"] .text-slate-800 {
+            color: #edf4fb !important;
+        }
+        html[data-theme="dark"] .text-slate-700 {
+            color: #d5e0eb !important;
+        }
+        html[data-theme="dark"] .text-slate-600 {
+            color: #b7c5d4 !important;
+        }
+        html[data-theme="dark"] .text-slate-500 {
+            color: #9aabbd !important;
+        }
+        html[data-theme="dark"] .text-slate-400 {
+            color: #8396aa !important;
+        }
+        html[data-theme="dark"] .text-indigo-700,
+        html[data-theme="dark"] .text-indigo-600 {
+            color: #a5b4fc !important;
+        }
+        html[data-theme="dark"] .text-emerald-800,
+        html[data-theme="dark"] .text-emerald-700,
+        html[data-theme="dark"] .text-emerald-600 {
+            color: #6ee7b7 !important;
+        }
+        html[data-theme="dark"] .text-amber-800,
+        html[data-theme="dark"] .text-amber-700,
+        html[data-theme="dark"] .text-amber-600 {
+            color: #fcd34d !important;
+        }
+        html[data-theme="dark"] .text-rose-800,
+        html[data-theme="dark"] .text-rose-700,
+        html[data-theme="dark"] .text-rose-600 {
+            color: #fda4af !important;
+        }
+        html[data-theme="dark"] .border-slate-100,
+        html[data-theme="dark"] .border-slate-200,
+        html[data-theme="dark"] .border-slate-200\/70,
+        html[data-theme="dark"] .border-slate-200\/80,
+        html[data-theme="dark"] .border-slate-300 {
+            border-color: #2b3b50 !important;
+        }
+        html[data-theme="dark"] .border-indigo-100,
+        html[data-theme="dark"] .border-indigo-200 {
+            border-color: #34486a !important;
+        }
+        html[data-theme="dark"] .border-emerald-100,
+        html[data-theme="dark"] .border-emerald-200 {
+            border-color: #245c4b !important;
+        }
+        html[data-theme="dark"] .border-amber-200 {
+            border-color: #66502b !important;
+        }
+        html[data-theme="dark"] .border-rose-100,
+        html[data-theme="dark"] .border-rose-200 {
+            border-color: #6b3545 !important;
+        }
+        html[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #26364a !important;
+        }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] select,
+        html[data-theme="dark"] textarea {
+            color: #edf4fb !important;
+            background-color: #172437 !important;
+        }
+        html[data-theme="dark"] input[readonly] {
+            background-color: #111c2d !important;
+            color: #9aabbd !important;
+        }
+        html[data-theme="dark"] input::placeholder,
+        html[data-theme="dark"] textarea::placeholder {
+            color: #8396aa !important;
+        }
+        html[data-theme="dark"] select option {
+            background: #172437;
+            color: #edf4fb;
+        }
     </style>
 </head>
-<body class="bg-slate-50 min-h-screen flex flex-col justify-between text-slate-800">
+<body class="min-h-screen flex flex-col justify-between">
 
     <!-- Main Navigation Header -->
-    <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50">
+    <header class="bg-indigo-50/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 
@@ -280,6 +468,14 @@
 
                 <!-- Right Side Actions & User Menu -->
                 <div class="flex items-center space-x-2 sm:space-x-3">
+
+                    <!-- Day / Night Mode Toggle Button (index.php-এর মতো) -->
+                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" data-theme-icon>
+                            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                        </svg>
+                    </button>
+
                     <?php if (Session::get("login") == true) { ?>
                         
                         <!-- Primary Action: Buy Subscription -->
@@ -296,7 +492,6 @@
                                 </span>
                             </button>
 
-                            <!-- Notification Dropdown Box -->
                             <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden z-50">
                                 <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
                                     <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
@@ -395,7 +590,6 @@
                                 <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                             </button>
 
-                            <!-- Dropdown Box -->
                             <div id="userDropdown" class="hidden absolute right-0 mt-2 w-48 bg-white rounded-2xl shadow-xl border border-slate-100 py-2 z-50 animate-fadeIn">
                                 <div class="px-4 py-2 border-b border-slate-100">
                                     <p class="text-[11px] text-slate-400 font-medium">Logged in as</p>
@@ -452,6 +646,43 @@
     </header>
 
     <script>
+        // index.php-এর মতো Persistent Theme (oes-theme) Logic
+        (function () {
+            const THEME_KEY = 'oes-theme';
+            const sunPath = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+            const moonPath = '<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/>';
+
+            function applyTheme(theme, persist) {
+                const next = theme === 'dark' ? 'dark' : 'light';
+                document.documentElement.dataset.theme = next;
+                document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+                    const isDark = next === 'dark';
+                    const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+                    const iconNode = button.querySelector('[data-theme-icon]');
+                    if (iconNode) {
+                        iconNode.innerHTML = isDark ? sunPath : moonPath;
+                    }
+                    button.setAttribute('aria-label', label);
+                    button.setAttribute('title', label);
+                    button.setAttribute('aria-pressed', String(isDark));
+                });
+                if (persist) {
+                    try {
+                        localStorage.setItem(THEME_KEY, next);
+                    } catch (e) {}
+                }
+            }
+
+            applyTheme(document.documentElement.dataset.theme || 'light', false);
+
+            document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                    applyTheme(next, true);
+                });
+            });
+        })();
+
         const notifMenuBtn   = document.getElementById('notifMenuBtn');
         const notifDropdown  = document.getElementById('notifDropdown');
         const notifBadge     = document.getElementById('notifBadge');
@@ -492,7 +723,6 @@
             });
         }
 
-        // লিস্টের যে আইটেমে ক্লিক করবে: ১ করে ব্যাজ কমবে, বাকি লিস্ট থাকবে, এবং নির্ধারিত পেজে যাবে
         document.querySelectorAll('.notif-item-link').forEach((link) => {
             link.addEventListener('click', (e) => {
                 const targetUrl = link.getAttribute('href');
@@ -524,7 +754,6 @@
             });
         });
 
-        // User Profile Dropdown Toggle
         const userMenuBtn  = document.getElementById('userMenuBtn');
         const userDropdown = document.getElementById('userDropdown');
 
@@ -542,7 +771,6 @@
             });
         }
 
-        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu    = document.getElementById('mobileMenu');
 

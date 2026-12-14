@@ -4,8 +4,6 @@
     include_once ($filepath.'/inc/header.php');
 
     $userId = Session::get("userid") ? Session::get("userid") : Session::get("userId");
-    
-    // Check if user is logged in
     Session::checkSession();
 
     $highlightSubId = isset($_GET['highlight_sub']) ? (int)$_GET['highlight_sub'] : 0;
@@ -72,7 +70,7 @@
                                     <?php echo !empty($data['trx_id']) ? htmlspecialchars($data['trx_id']) : ''; ?>
                                 </span>
                             </td>
-                            <td class="p-4 font-bold">
+                            <td class="p-4 font-bold text-slate-900">
                                 ৳<?php echo number_format((float)($data['amount'] ?? 0), 2); ?>
                             </td>
                             <td class="p-4">

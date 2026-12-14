@@ -1,14 +1,12 @@
 <?php 
-    include_once 'inc/header.php'; // আপনার ক্লায়েন্ট ফ্রন্টএন্ড হেডার
+    include_once 'inc/header.php';
     include_once 'classes/Exam.php';
     $exm = new Exam();
 
-    // ক্যাটাগরি ফিল্টার ও নোটিফিকেশন হাইলাইট চেক
     $selected_cat   = isset($_GET['category']) ? (int)$_GET['category'] : null;
     $highlightCirId = isset($_GET['highlight_cir']) ? (int)$_GET['highlight_cir'] : 0;
     $getCirculars   = $exm->getActiveCirculars($selected_cat);
     
-    // আপনার হোয়াটসঅ্যাপ নম্বর (স্পেস বা + ছাড়া)
     $whatsapp_no = "8801954819285";
 ?>
 
@@ -44,7 +42,6 @@
             if ($getCirculars) {
                 while ($row = $getCirculars->fetch_assoc()) {
                     $formatted_deadline = date("d M, Y", strtotime($row['deadline']));
-                    // সার্কুলারের টাইটেল নিরাপদভাবে JS-এ পাঠানোর জন্য
                     $safe_title = htmlspecialchars($row['title'], ENT_QUOTES, 'UTF-8');
 
                     $cirRowId      = (int)$row['id'];
@@ -105,14 +102,12 @@
                             <span></span>
                         <?php endif; ?>
 
-                        <!-- Real External Application Link -->
                         <a href="<?php echo $row['apply_url']; ?>" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center gap-2">
                             <span>আবেদন করুন</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                         </a>
                     </div>
 
-                    <!-- New Friendly A-to-Z WhatsApp Application Button -->
                     <button type="button" 
                             onclick="openApplyHelpModal('<?php echo $safe_title; ?>')"
                             class="w-full py-2.5 px-3 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
@@ -125,7 +120,6 @@
                 }
             } else {
         ?>
-            <!-- Empty State -->
             <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-3">
                 <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 mx-auto text-xl">
                     <i class="fa-solid fa-folder-open"></i>
@@ -142,7 +136,6 @@
 <div id="applyHelpModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-4 relative animate-fade-in">
         
-        <!-- Close Button -->
         <button onclick="closeApplyHelpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
             <i class="fa-solid fa-xmark"></i>
         </button>
@@ -162,7 +155,6 @@
             <p id="modalCircularTitle" class="text-xs font-bold text-indigo-700 mt-0.5"></p>
         </div>
 
-        <!-- Step-by-Step & Payment Process -->
         <div class="space-y-2.5 text-xs text-slate-600">
             <p class="font-bold text-slate-800">কীভাবে আবেদন ও পেমেন্ট করবেন?</p>
             <ul class="space-y-2">
@@ -181,7 +173,6 @@
             </ul>
         </div>
 
-        <!-- Direct WhatsApp Redirect Button -->
         <div class="pt-2">
             <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" 
                class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
@@ -197,7 +188,6 @@
         const whatsappNumber = "<?php echo $whatsapp_no; ?>";
         document.getElementById('modalCircularTitle').innerText = circularTitle;
         
-        // Pre-filled message for WhatsApp
         const message = `আসসালামু আলাইকুম, আমি '${circularTitle}' সার্কুলারে আপনাদের মাধ্যমে বন্ধু হিসেবে A-to-Z আবেদন করতে চাই। কী কী তথ্য লাগবে এবং পেমেন্ট প্রসেসটি জানাবেন।`;
         const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
         
@@ -209,7 +199,6 @@
         document.getElementById('applyHelpModal').classList.add('hidden');
     }
 
-    // পপ-আপের বাইরে ক্লিক করলে বন্ধ হওয়ার জন্য
     document.getElementById('applyHelpModal').addEventListener('click', function(e) {
         if (e.target === this) {
             closeApplyHelpModal();

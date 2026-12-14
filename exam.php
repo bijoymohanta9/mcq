@@ -2,13 +2,9 @@
     include 'inc/header.php';
     Session::checkSession();
 
-    // Session Key Mismatch হ্যান্ডেল করা
     $userId = Session::get("userid") ? Session::get("userid") : Session::get("userId");
-    
-    // Safety handling
     $userId = mysqli_real_escape_string($db->link, $userId);
 
-    // ইউজারের সবকটি অ্যাক্টিভ/এপ্রুভড সাবস্ক্রিপশন নিয়ে আসার জন্য
     $subQuery = "SELECT s.*, c.category_name 
                  FROM tbl_subscription s 
                  LEFT JOIN tbl_category c ON s.category_id = c.id 
@@ -19,7 +15,6 @@
 
     $subData = $db->select($subQuery);
 
-    // কোনো অ্যাক্টিভ সাবস্ক্রিপশন না থাকলে সাবস্ক্রিপশন কিনতে পাঠাবে
     if (!$subData || $subData->num_rows == 0) {
         header("Location: subscription.php");
         exit();
@@ -47,29 +42,25 @@
         ?>
             <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                 <div>
-                    <!-- Top Badge -->
                     <div class="flex items-center justify-between mb-4">
-                        <span class="bg-indigo-50 text-indigo-600 text-[11px] font-bold px-3 py-1 rounded-lg border border-indigo-100">
+                        <span class="bg-indigo-50 text-indigo-600 text-[11px] font-bold px-3 py-1 rounded-lg">
                             <?php echo htmlspecialchars($subInfo['duration'] ?? 'Standard'); ?>
                         </span>
-                        <span class="bg-emerald-100 text-emerald-700 font-semibold text-xs px-2.5 py-0.5 rounded-full border border-emerald-200 flex items-center gap-1.5">
+                        <span class="bg-emerald-100 text-emerald-700 font-semibold text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                             একটিভ
                         </span>
                     </div>
 
-                    <!-- Exam Title -->
                     <h3 class="text-lg font-bold text-slate-800 mb-2">
                         <?php echo htmlspecialchars($catName); ?>
                     </h3>
                     
-                    <!-- Expiry Date -->
                     <p class="text-xs text-slate-500 mb-6">
                         মেয়াদ শেষ: <span class="font-semibold text-slate-700"><?php echo date('d M Y', strtotime($subInfo['expire_date'])); ?></span>
                     </p>
                 </div>
 
-                <!-- Start Exam Button with Category ID -->
                 <a href="starttest.php?cat_id=<?php echo $subInfo['category_id']; ?>" class="w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
                     <span>পরীক্ষা শুরু করুন</span>
                     <i class="fa-solid fa-arrow-right"></i>

@@ -515,10 +515,33 @@ public function getSubjectsWithQuestions($category_id = 0) {
 }
 
 public function getQuesByNumber($number){
-    $query = "SELECT * FROM tbl_ques WHERE quesNo ='$number'";
+    $quesNum = (int)$number;
+    if ($quesNum <= 0) {
+        return false;
+    }
+
+    // ১. প্রথমে quesNo দিয়ে খোঁজা (isDeleted = 0)
+    $query   = "SELECT * FROM tbl_ques WHERE quesNo = '$quesNum' AND isDeleted = 0 LIMIT 1";
     $getData = $this->db->select($query);
-    $result = $getData->fetch_assoc();
-    return $result;
+    if ($getData && is_object($getData) && $getData->num_rows > 0) {
+        return $getData->fetch_assoc();
+    }
+
+    // ২. কাস্টম পরীক্ষায় $number অনেক সময় প্রশ্নের মূল id হয়, তাই id দিয়ে খোঁজা
+    $queryById = "SELECT * FROM tbl_ques WHERE id = '$quesNum' AND isDeleted = 0 LIMIT 1";
+    $getById   = $this->db->select($queryById);
+    if ($getById && is_object($getById) && $getById->num_rows > 0) {
+        return $getById->fetch_assoc();
+    }
+
+    // ৩. পুরনো বা soft-deleted রেকর্ডের ক্ষেত্রে id দিয়ে শেষ ফলব্যাক
+    $queryFallback = "SELECT * FROM tbl_ques WHERE id = '$quesNum' LIMIT 1";
+    $getFallback   = $this->db->select($queryFallback);
+    if ($getFallback && is_object($getFallback) && $getFallback->num_rows > 0) {
+        return $getFallback->fetch_assoc();
+    }
+
+    return false;
 }
 
 public function getAnswer($quesId) {

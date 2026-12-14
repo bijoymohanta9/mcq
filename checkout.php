@@ -52,6 +52,15 @@
     $displayDuration = isset($planMap[$rawPlan]) ? $planMap[$rawPlan] : $rawPlan;
 ?>
 
+<style>
+    html[data-theme="dark"] .text-pink-600 {
+        color: #f472b6 !important;
+    }
+    html[data-theme="dark"] .text-orange-600 {
+        color: #fb923c !important;
+    }
+</style>
+
 <div class="w-full max-w-lg mx-auto my-10 px-4">
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6">
         <h2 class="text-xl font-bold text-slate-800 mb-1">সাবস্ক্রিপশন পেমেন্ট</h2>
@@ -91,7 +100,7 @@
                 <!-- Amount -->
                 <div>
                     <label class="block font-bold text-slate-700 mb-1">পরিমাণ (BDT)</label>
-                    <input type="number" name="amount" value="<?php echo $amount; ?>"style="padding:5px;" class="w-full p-2.5 border rounded-lg bg-slate-50 font-bold" readonly>
+                    <input type="number" name="amount" value="<?php echo $amount; ?>" style="padding:5px;" class="w-full p-2.5 border rounded-lg bg-slate-50 font-bold" readonly>
                 </div>
             </div>
 

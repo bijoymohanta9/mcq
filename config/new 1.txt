@@ -1,5 +1,15 @@
 ehos_root
 cFjle56kE@^c-^s3
 
+iHsi9GWglOBGk6hA
 	vfct_dev_mcq	vfct_dev_mcq_rnd_bgd
-	oy6necCK!FEjCxe1
+	xpmF1HEviIm8#G*M
+	
+	config.php
+	<?php
+define("DB_HOST", "localhost");
+define("DB_USER", "vfct_dev_mcq_rnd_bgd");
+define("DB_PASS", "xpmF1HEviIm8#G*M");
+define("DB_NAME", "vfct_dev_mcq");
+/* hare krishna */
+?>
