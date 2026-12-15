@@ -292,7 +292,38 @@
   @media(prefers-reduced-motion:reduce){
     .hero-proof span,.theme-toggle{transition:none;}
   }
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+.brand-text {
+    display: inline-block;
+    line-height: 1;
+}
 
+.brand-name {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    font-family: Arial, sans-serif;
+}
+
+.brand-name .job {
+    color: #575757;
+}
+
+.brand-name .sheba {
+    color: #08a982;
+}
+
+.brand-tagline {
+    font-size: 13px;
+    color: #4b5563;
+    letter-spacing: 1.2px;
+    margin-top: 6px;
+    font-family: Arial, sans-serif;
+}
 </style>
 </head>
 
@@ -338,12 +369,18 @@
 <header id="header" class="bg-white/95 backdrop-blur border-b border-slate-200 sticky z-50 transition-shadow" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
     <a href="index.php" class="flex items-center gap-3 min-w-0" aria-label="Online Exam System home">
-      <div class="bg-emerald-600 text-white p-2.5 rounded-2xl shadow-md flex-none">
-        <svg class="ic w-5 h-5"><use href="#i-cap"/></svg>
-      </div>
+      <div class="bg-emerald-600 text-white p-2 rounded-2xl shadow-md flex-none">
+		<img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
+	  </div>
       <div class="min-w-0">
-        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none truncate">Online Exam System</h1>
-        <span class="hidden sm:block text-[11px] text-slate-500 mt-1">Smart Job Preparation Platform</span>
+    <div class="brand-text">
+		<div class="brand-name">
+			<span class="job">Job</span><span class="sheba">Sheba</span>
+		</div>
+		<div class="brand-tagline">
+        JOB PORTAL & CAREER PREPARATION
+		</div>
+	</div>
       </div>
     </a>
 

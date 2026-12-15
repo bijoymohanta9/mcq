@@ -450,6 +450,38 @@
             background: #172437;
             color: #edf4fb;
         }
+		.logo-icon {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+.brand-text {
+    display: inline-block;
+    line-height: 1;
+}
+
+.brand-name {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    font-family: Arial, sans-serif;
+}
+
+.brand-name .job {
+    color: #575757;
+}
+
+.brand-name .sheba {
+    color: #08a982;
+}
+
+.brand-tagline {
+    font-size: 13px;
+    color: #4b5563;
+    letter-spacing: 1.2px;
+    margin-top: 6px;
+    font-family: Arial, sans-serif;
+}
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between">
@@ -457,17 +489,21 @@
     <!-- Main Navigation Header -->
     <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+            <div class="flex justify-between items-center h-20">
                 
                 <!-- Logo / Brand -->
                 <a href="index.php" class="flex items-center space-x-3 group">
-                    <div class="bg-indigo-600 group-hover:bg-indigo-700 text-white p-2 rounded-xl shadow-md transition-all duration-200">
-                        <i class="fa-solid fa-graduation-cap text-lg"></i>
-                    </div>
-                    <div>
-                        <h1 class="text-base font-bold text-slate-900 tracking-tight leading-none group-hover:text-indigo-600 transition">Online Exam System</h1>
-                        <span class="text-[10px] text-slate-500 font-medium tracking-wide uppercase">Smart Job Preparation & Model Tests</span>
-                    </div>
+                   <div class="bg-emerald-600 text-white p-2 rounded-2xl shadow-md flex-none">
+						<img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
+					</div>
+					<div class="brand-text">
+						<div class="brand-name">
+						<span class="job">Job</span><span class="sheba">Sheba</span>
+						</div>
+						<div class="brand-tagline">
+							JOB PORTAL & CAREER PREPARATION
+						</div>
+					</div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
