@@ -964,11 +964,27 @@
 <footer class="bg-slate-900 text-slate-300">
   <div class="max-w-7xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-10">
     <div class="md:col-span-2">
-      <div class="flex items-center gap-3">
-        <div class="bg-indigo-600 text-white p-2.5 rounded-xl"><svg class="ic w-5 h-5"><use href="#i-cap"/></svg></div>
-        <div><p class="font-bold text-white leading-none">Online Exam System</p><span class="text-xs text-slate-400">Job Prep &amp; Assessment</span></div>
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 flex items-center justify-center shadow-md shadow-amber-500/20 flex-none">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="3"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+            <polyline points="8 14 11 17 16 11"/>
+          </svg>
+        </div>
+        <div class="leading-none min-w-0">
+          <p class="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center">
+            <span class="text-amber-400">Job</span><span class="text-emerald-400">Sheba</span>
+          </p>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-300 mt-1 truncate">
+            Job Portal &amp; Career Preparation
+          </span>
+        </div>
       </div>
-      <p class="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার — সব পরীক্ষার মডেল টেস্ট ও A-Z আবেদন সহায়তা এক জায়গায়।</p>
+      <p class="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার — সব পরীক্ষার মডেল টেস্ট ও A-Z আবেদন সহায়তা এক জায়গায়।</p>
+      <p class="text-sm text-slate-300 mt-3">
+        Email: <a href="mailto:support@jobsheba.example.com" class="text-indigo-400 hover:text-indigo-300 underline underline-offset-2 transition">support@jobsheba.example.com</a>
+      </p>
     </div>
     <div>
       <h4 class="text-white font-bold mb-3">Explore</h4>
@@ -983,7 +999,7 @@
     <div>
       <h4 class="text-white font-bold mb-3">Support &amp; Account</h4>
       <ul class="space-y-2 text-sm">
-        <li><a href="https://wa.me/<?php echo $whatsapp_no; ?>" target="_blank" class="text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5"><svg class="ic w-4 h-4"><use href="#i-wa"/></svg> A-Z আবেদন সাপোর্ট</a></li>
+        <li><a href="https://wa.me/<?php echo $whatsapp_no; ?>" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition flex items-center gap-1.5"><svg class="ic w-4 h-4"><use href="#i-wa"/></svg> A-Z আবেদন সাপোর্ট</a></li>
         <li><button type="button" data-open-login class="hover:text-white transition">Login</button></li>
         <li><a href="register.php" class="hover:text-white transition">Register</a></li>
         <li><a href="exam_history.php" class="hover:text-white transition">Exam Records</a></li>
@@ -991,9 +1007,31 @@
     </div>
   </div>
   <div class="border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-      <p>&copy; 2026 Online Exam System. All rights reserved.</p>
-      <p class="font-medium text-slate-400"><a href="https://vfctechbd.com" class="hover:text-white transition"target="_blank">Developed by VFC Technologies</a></p>
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+      <p>&copy; 2026 JobSheba. All rights reserved.</p>
+
+      <!-- Social Icons -->
+      <div class="flex items-center gap-2.5" aria-label="Social Media Links">
+        <a href="https://facebook.com/example" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M13.5 9H16V6h-2.5C11.6 6 10 7.6 10 9.5V12H8v3h2v6h3v-6h2.2l.8-3H13V9.5c0-.3.2-.5.5-.5z"/></svg>
+        </a>
+        <a href="https://instagram.com/example" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://linkedin.com/company/example" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6.9 8.5H4V19h2.9V8.5zM5.4 4.5A1.7 1.7 0 1 0 5.4 8a1.7 1.7 0 0 0 0-3.5zM20 13.1c0-3-1.6-4.8-4.2-4.8-1.9 0-2.8 1-3.3 1.8V8.5H9.6V19h2.9v-5.8c0-1.5.3-2.9 2.2-2.9s1.9 1.6 1.9 3V19H20v-5.9z"/></svg>
+        </a>
+        <a href="https://youtube.com/@example" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M21.6 7.2a2.9 2.9 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.9 2.9 0 0 0-2 2A30 30 0 0 0 2 12a30 30 0 0 0 .4 4.8 2.9 2.9 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.9 2.9 0 0 0 2-2A30 30 0 0 0 22 12a30 30 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2-5.5 3.2z"/></svg>
+        </a>
+        <a href="https://tiktok.com/@example" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16.6 3h-2.8v11.3a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .9.1V9a5.4 5.4 0 1 0 4.5 5.3V8.7a7.4 7.4 0 0 0 4.3 1.4V7.3A4.6 4.6 0 0 1 16.6 3z"/></svg>
+        </a>
+      </div>
+
+      <p class="font-medium text-slate-400">
+        <a href="https://vfctechbd.com" class="hover:text-white transition" target="_blank" rel="noopener noreferrer">Developed by VFC Technologies</a>
+      </p>
     </div>
   </div>
 </footer>
