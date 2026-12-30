@@ -120,6 +120,45 @@
             }
         };
     </script>
+    <style>
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .brand-text {
+            display: inline-block;
+            line-height: 1;
+        }
+
+        .brand-name {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            font-family: Arial, sans-serif;
+        }
+
+        .brand-name .job {
+            color: #f59e0b;
+        }
+
+        .brand-name .sheba {
+            color: #08a982;
+        }
+
+        .brand-tagline {
+            font-size: 10px;
+            color: #044fc2;
+            letter-spacing: 1.2px;
+            margin-top: 6px;
+            font-family: Arial, sans-serif;
+        }
+        .bg-emerald-60{
+            --tw-bg-opacity: 1;
+                background-color: #fbbf24;
+             }
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
 
@@ -130,12 +169,16 @@
                 
                 <!-- Brand Logo -->
                 <a href="index.php" class="flex items-center space-x-3 group">
-                    <div class="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-bold text-lg shadow-md shadow-indigo-600/30 group-hover:bg-indigo-500 transition">
-                        <i class="fa-solid fa-graduation-cap"></i>
+                    <div class="bg-emerald-60 text-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shadow-md flex-none">
+                        <img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
                     </div>
-                    <div>
-                        <span class="text-white font-bold text-base tracking-wide block">Admin Portal</span>
-                        <span class="text-slate-400 text-[11px] -mt-1 block">Online Exam System</span>
+                    <div class="brand-text min-w-0">
+                        <div class="brand-name">
+                            <span class="job">Job</span><span class="sheba">Sheba</span>
+                        </div>
+                        <div class="brand-tagline truncate">
+                            JOB PORTAL & CAREER PREPARATION
+                        </div>
                     </div>
                 </a>
 

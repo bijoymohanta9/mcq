@@ -1,10 +1,4 @@
-ehos_root
-cFjle56kE@^c-^s3
 
-iHsi9GWglOBGk6hA
-	vfct_dev_mcq	vfct_dev_mcq_rnd_bgd
-	xpmF1HEviIm8#G*M
-	
 	config.php
 	<?php
 define("DB_HOST", "localhost");
@@ -13,3 +7,22 @@ define("DB_PASS", "xpmF1HEviIm8#G*M");
 define("DB_NAME", "vfct_dev_mcq");
 /* hare krishna */
 ?>
+
+
+***jobsheba website host kora nicer server*****
+
+https://ncp.vfctechbd.com:8090/
+user:admin  
+pass:BydqrsUP2FhjrtXy
+db_pass:e+ucaj*lL6Aw1hk^
+DB_USER:jobs_jobs_jobseba_phpdb
+DB_NAME:jobs_jobs_jobseba_phpdb
+
+
+
+
+
+
+https://cp.vfctechbd.com:8090/
+user:admin  
+pass:iHsi9GWglOBGk6hA

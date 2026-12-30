@@ -195,6 +195,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
+    <link rel="icon" type="image/png" href="img/jobsheba_icon.png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Online Exam System</title>
@@ -450,41 +451,60 @@
             background: #172437;
             color: #edf4fb;
         }
-		.logo-icon {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-}
-.brand-text {
-    display: inline-block;
-    line-height: 1;
-}
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        .brand-text {
+            display: inline-block;
+            line-height: 1;
+        }
 
-.brand-name {
-    font-size: 42px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    font-family: Arial, sans-serif;
-}
+        .brand-name {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            font-family: Arial, sans-serif;
+        }
 
-.brand-name .job {
-    color: #575757;
-}
+        .brand-name .job {
+            color: #f59e0b;
+        }
 
-.brand-name .sheba {
-    color: #08a982;
-}
+        .brand-name .sheba {
+            color: #08a982;
+        }
 
-.brand-tagline {
-    font-size: 13px;
-    color: #4b5563;
-    letter-spacing: 1.2px;
-    margin-top: 6px;
-    font-family: Arial, sans-serif;
-}
+        .brand-tagline {
+            font-size: 10px;
+            color: #044fc2;
+            letter-spacing: 1.2px;
+            margin-top: 6px;
+            font-family: Arial, sans-serif;
+        }
+        .bg-emerald-60{
+            --tw-bg-opacity: 1;
+                background-color: #fbbf24;
+             }
+        @media (max-width: 639px) {
+            .logo-icon {
+                width: 30px !important;
+                height: 30px !important;
+            }
+            .brand-name {
+                font-size: 20px;
+                letter-spacing: -0.8px;
+            }
+            .brand-tagline {
+                font-size: 6.5px;
+                letter-spacing: 0.5px;
+                margin-top: 3px;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between">
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden">
 
     <!-- Main Navigation Header -->
     <header class="bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 sticky top-0 z-50 transition-shadow">
@@ -492,18 +512,18 @@
             <div class="flex justify-between items-center h-20">
                 
                 <!-- Logo / Brand -->
-                <a href="index.php" class="flex items-center space-x-3 group">
-                   <div class="bg-emerald-600 text-white p-2 rounded-2xl shadow-md flex-none">
-						<img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
-					</div>
-					<div class="brand-text">
-						<div class="brand-name">
-						<span class="job">Job</span><span class="sheba">Sheba</span>
-						</div>
-						<div class="brand-tagline">
-							JOB PORTAL & CAREER PREPARATION
-						</div>
-					</div>
+                <a href="index.php" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
+                   <div class="bg-emerald-60 text-white p-1.5 sm:p-2 rounded-xl sm:rounded-2xl shadow-md flex-none">
+                        <img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
+                    </div>
+                    <div class="brand-text min-w-0">
+                        <div class="brand-name">
+                            <span class="job">Job</span><span class="sheba">Sheba</span>
+                        </div>
+                        <div class="brand-tagline truncate">
+                            JOB PORTAL & CAREER PREPARATION
+                        </div>
+                    </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
@@ -528,10 +548,10 @@
                 </nav>
 
                 <!-- Right Side Actions & User Menu -->
-                <div class="flex items-center space-x-2 sm:space-x-3">
+                <div class="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
 
-                    <!-- Day / Night Mode Toggle Button (index.php-এর মতো) -->
-                    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode">
+                    <!-- Day / Night Mode Toggle Button (Mobile ও Desktop সব জায়গায় উপরে থাকবে) -->
+                    <button type="button" class="theme-toggle hidden sm:inline-flex w-8 h-8 sm:w-[38px] sm:h-[38px]" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" data-theme-icon>
                             <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
                         </svg>
@@ -539,13 +559,13 @@
 
                     <?php if (Session::get("login") == true) { ?>
                         
-                        <!-- Primary Action: Buy Subscription -->
-                        <a href="subscription.php" class="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl transition shadow-sm hover:shadow flex items-center gap-1.5">
+                        <!-- Primary Action: Buy Subscription (Mobile-এ drawer menu-তে থাকবে) -->
+                        <a href="subscription.php" class="hidden sm:inline-flex px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-95 rounded-xl transition shadow-sm hover:shadow items-center gap-1.5">
                             <i class="fa-solid fa-gem text-amber-300"></i> Plan কিনুন
                         </a>
 
                         <!-- Notification Menu -->
-                        <div class="relative" id="notifMenuWrapper">
+                        <div class="relative hidden sm:block" id="notifMenuWrapper">
                             <button type="button" id="notifMenuBtn" class="relative p-2.5 rounded-xl text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-transparent hover:border-slate-200 transition focus:outline-none" title="নোটিফিকেশন">
                                 <i class="fa-regular fa-bell text-base"></i>
                                 <span id="notifBadge" class="<?php echo ($unreadCount > 0) ? 'flex' : 'hidden'; ?> absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold items-center justify-center shadow">
@@ -674,8 +694,8 @@
                         </div>
 
                     <?php } else { ?>
-                        <a href="register.php" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition">Register</a>
-                        <a href="index.php" class="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Login</a>
+                        <a href="register.php" class="hidden sm:inline-flex px-3 py-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition">Register</a>
+                        <a href="index.php" class="hidden sm:inline-flex px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Login</a>
                     <?php } ?>
 
                     <!-- Mobile Menu Button -->
@@ -702,6 +722,72 @@
                 <a href="leaderboard.php" class="block px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 rounded-lg">
                     <i class="fa-solid fa-trophy text-amber-500 mr-2"></i> লিডারবোর্ড
                 </a>
+
+                <!-- Mobile Menu Notifications -->
+                <div class="pt-2 border-t border-slate-100">
+                    <div class="px-3 py-1.5 flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                            <i class="fa-solid fa-bell text-indigo-600"></i> নোটিফিকেশন
+                        </span>
+                        <span id="mobileNotifCountText" class="text-[11px] font-semibold <?php echo ($unreadCount > 0) ? 'text-rose-600' : 'text-slate-400'; ?>">
+                            <?php echo ($unreadCount > 0) ? (int)$unreadCount . 'টি নতুন' : '০টি নতুন'; ?>
+                        </span>
+                    </div>
+                    <div id="mobileNotifListBody" class="max-h-56 overflow-y-auto divide-y divide-slate-100 rounded-xl border border-slate-100 bg-slate-50/50">
+                        <?php if (!empty($notifications)) { ?>
+                            <?php foreach ($notifications as $n) { ?>
+                                <a href="<?php echo htmlspecialchars($n['url'], ENT_QUOTES, 'UTF-8'); ?>"
+                                   data-notif-key="<?php echo htmlspecialchars($n['key'], ENT_QUOTES, 'UTF-8'); ?>"
+                                   class="notif-item-link flex items-start gap-2.5 px-3 py-2.5 hover:bg-indigo-50/50 transition">
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-[10px] font-bold uppercase tracking-wide text-indigo-600">
+                                                <?php echo htmlspecialchars($n['time_label'], ENT_QUOTES, 'UTF-8'); ?>
+                                            </span>
+                                            <span class="new-blink-badge px-1.5 py-0.5 rounded bg-rose-600 text-white text-[9px] font-bold shrink-0">
+                                                new
+                                            </span>
+                                        </div>
+                                        <p class="text-xs font-bold text-slate-800 truncate mt-0.5">
+                                            <?php echo htmlspecialchars($n['title'], ENT_QUOTES, 'UTF-8'); ?>
+                                        </p>
+                                        <p class="text-[11px] text-slate-500 truncate">
+                                            <?php echo htmlspecialchars($n['subtitle'], ENT_QUOTES, 'UTF-8'); ?>
+                                        </p>
+                                    </div>
+                                </a>
+                            <?php } ?>
+                        <?php } else { ?>
+                            <div id="mobileNotifEmptyMsg" class="px-3 py-4 text-center text-xs text-slate-400">
+                                কোনো নতুন নোটিফিকেশন নেই।
+                            </div>
+                        <?php } ?>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" class="theme-toggle w-9 h-9" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" data-theme-icon>
+                            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                        </svg>
+                    </button>
+                    <a href="subscription.php" class="flex-1 py-2.5 text-center text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">
+                        <i class="fa-solid fa-gem text-amber-300 mr-1"></i> Plan কিনুন
+                    </a>
+                    <a href="?action=logout" class="px-3.5 py-2.5 text-xs font-semibold text-rose-600 bg-rose-50 rounded-xl">
+                        Logout
+                    </a>
+                </div>
+            <?php } else { ?>
+                <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" class="theme-toggle w-9 h-9" data-theme-toggle aria-label="Switch theme" title="Switch theme">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" data-theme-icon>
+                            <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"></path>
+                        </svg>
+                    </button>
+                    <a href="register.php" class="flex-1 py-2.5 text-center text-xs font-bold text-indigo-600 bg-indigo-50 rounded-full transition">Register</a>
+                    <a href="index.php" class="flex-1 py-2.5 text-center text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition">Login</a>
+                </div>
             <?php } ?>
         </div>
     </header>
@@ -750,6 +836,9 @@
         const notifCountText = document.getElementById('notifCountText');
         const notifListBody  = document.getElementById('notifListBody');
 
+        const mobileNotifCountText = document.getElementById('mobileNotifCountText');
+        const mobileNotifListBody  = document.getElementById('mobileNotifListBody');
+
         function updateBadgeCount(newCount) {
             const count = Math.max(0, parseInt(newCount, 10) || 0);
             if (notifBadge) {
@@ -762,11 +851,18 @@
                     notifBadge.classList.remove('flex');
                 }
             }
+            const label = count > 0 ? (count + 'টি নতুন') : '০টি নতুন';
             if (notifCountText) {
-                notifCountText.textContent = count > 0 ? (count + 'টি নতুন') : '০টি নতুন';
+                notifCountText.textContent = label;
+            }
+            if (mobileNotifCountText) {
+                mobileNotifCountText.textContent = label;
             }
             if (count === 0 && notifListBody && !document.getElementById('notifEmptyMsg')) {
                 notifListBody.innerHTML = '<div id="notifEmptyMsg" class="px-4 py-8 text-center text-xs text-slate-400">কোনো নতুন নোটিফিকেশন নেই।</div>';
+            }
+            if (count === 0 && mobileNotifListBody && !document.getElementById('mobileNotifEmptyMsg')) {
+                mobileNotifListBody.innerHTML = '<div id="mobileNotifEmptyMsg" class="px-3 py-4 text-center text-xs text-slate-400">কোনো নতুন নোটিফিকেশন নেই।</div>';
             }
         }
 
@@ -794,7 +890,7 @@
 
                 const currentCount = notifBadge ? parseInt(notifBadge.textContent, 10) || 0 : 0;
                 updateBadgeCount(Math.max(0, currentCount - 1));
-                link.remove();
+                document.querySelectorAll('.notif-item-link[data-notif-key="' + notifKey.replace(/"/g, '') + '"]').forEach((el) => el.remove());
 
                 const bodyData = new URLSearchParams();
                 bodyData.append('notif_key', notifKey);

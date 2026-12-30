@@ -20,9 +20,21 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
+  <link rel="icon" type="image/png" href="img/jobsheba_icon.png">
+<meta charset="utf8mb4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Open Graph / WhatsApp Link Preview -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JobSheba">
+<meta property="og:url" content="https://www.jobsheba.com/">
+<meta property="og:title" content="JobSheba | Smart Job Preparation, Model Tests & A-Z Application Support">
+<meta property="og:description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট এবং সরকারি চাকরির A-Z আবেদন সহায়তা।">
+<meta property="og:image" content="https://www.jobsheba.com/img/washare.jpg">
+<meta property="og:image:secure_url" content="https://www.jobsheba.com/img/washare.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
 <title>Online Exam System | Smart Job Preparation & Model Tests</title>
+<link rel="icon" type="image/png" href="img/washareimg.jpeg">
 <meta name="description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট, Job Preparation এবং A-Z Online Application Support।">
 
 <!-- Tailwind CSS CDN -->
@@ -303,14 +315,14 @@
 }
 
 .brand-name {
-    font-size: 42px;
+    font-size: 36px;
     font-weight: 800;
     letter-spacing: -1.5px;
     font-family: Arial, sans-serif;
 }
 
 .brand-name .job {
-    color: #575757;
+    color: #f59e0b;
 }
 
 .brand-name .sheba {
@@ -318,12 +330,67 @@
 }
 
 .brand-tagline {
-    font-size: 13px;
-    color: #4b5563;
+    font-size: 10px;
+    color: #044fc2;
     letter-spacing: 1.2px;
     margin-top: 6px;
     font-family: Arial, sans-serif;
 }
+.bg-emerald-60{
+    --tw-bg-opacity: 1;
+    background-color: #fbbf24;
+}
+@media (max-width: 639px) {
+  .brand-name {
+    font-size: 26px;
+    letter-spacing: -1px;
+  }
+  .brand-tagline {
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+  }
+}
+  #waFloat {
+    position: fixed !important;
+    left: 16px !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px) !important;
+    z-index: 2147483647 !important;
+    width: 52px !important;
+    height: 52px !important;
+    flex-shrink: 0 !important;
+    border-radius: 9999px !important;
+    background-color: #25D366 !important;
+    color: #ffffff !important;
+    border: 2px solid rgba(255, 255, 255, .9) !important;
+    box-shadow: 0 12px 26px -8px rgba(16, 185, 129, .65) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateZ(0) !important;
+    transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+  }
+
+  #waFloat svg {
+    width: 28px !important;
+    height: 28px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+  }
+
+  #waFloat:hover {
+    background-color: #1ebe5d !important;
+    transform: translateZ(0) translateY(-2px) scale(1.05) !important;
+    box-shadow: 0 16px 30px -8px rgba(16, 185, 129, .8) !important;
+  }
+
+
 </style>
 </head>
 
@@ -369,7 +436,7 @@
 <header id="header" class="bg-white/95 backdrop-blur border-b border-slate-200 sticky z-50 transition-shadow" style="top:env(safe-area-inset-top,0px)">
   <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
     <a href="index.php" class="flex items-center gap-3 min-w-0" aria-label="Online Exam System home">
-      <div class="bg-emerald-600 text-white p-2 rounded-2xl shadow-md flex-none">
+      <div class="bg-emerald-60 text-white p-2 rounded-2xl shadow-md flex-none">
 		<img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
 	  </div>
       <div class="min-w-0">
@@ -396,7 +463,7 @@
     <div class="flex items-center gap-2">
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg class="ic" data-theme-icon><use href="#i-moon"/></svg></button>
       <button type="button" data-open-login class="hidden sm:flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-full transition"><svg class="ic w-4 h-4"><use href="#i-user"/></svg> Login</button>
-      <a href="register.php" class="join-btn shine inline-flex items-center gap-1.5 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">Free Signup <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
+      <a href="register.php" class="join-btn shine hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">Free Signup <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
       <button type="button" id="burger" class="burger lg:hidden flex flex-col gap-[5px] p-2 ml-0" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -926,11 +993,21 @@
   <div class="border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
       <p>&copy; 2026 Online Exam System. All rights reserved.</p>
-      <p class="font-medium text-slate-400">Developed by VFC Technologies</p>
+      <p class="font-medium text-slate-400"><a href="https://vfctechbd.com" class="hover:text-white transition"target="_blank">Developed by VFC Technologies</a></p>
     </div>
   </div>
 </footer>
 
+<a id="waFloat"
+   href="https://wa.me/<?php echo $whatsapp_no; ?>?text=<?php echo urlencode('আসসালামু আলাইকুম, আমি সরকারি চাকরির অনলাইন আবেদন ও প্রস্তুতি বিষয়ে সাহায্য চাই।'); ?>"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="WhatsApp-এ কথা বলুন"
+   title="WhatsApp Support (+880 1954-819285)">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true">
+    <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.53L3.1 29l6.65-1.74A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.95 1.04 1.06-3.85-.27-.44A10.74 10.74 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8 5.96 0 10.8 4.84 10.8 10.8 0 5.96-4.84 10.8-10.8 10.8zm5.92-8.1c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.71 0 1.6 1.17 3.15 1.33 3.37.16.22 2.3 3.51 5.57 4.92.78.34 1.38.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z"/>
+  </svg>
+</a>
 <button type="button" id="toTop" class="w-11 h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg flex items-center justify-center" aria-label="উপরে যান">
   <svg class="ic w-5 h-5"><use href="#i-up"/></svg>
 </button>
