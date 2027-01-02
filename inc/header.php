@@ -195,6 +195,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
+<link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="img/jobsheba_icon.png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -544,6 +545,9 @@
                         <a href="leaderboard.php" class="px-3 py-2 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 <?php echo ($currentPage == 'leaderboard.php') ? 'text-amber-600 bg-amber-50' : 'text-slate-600 hover:text-amber-600 hover:bg-amber-50'; ?>">
                             <i class="fa-solid fa-trophy text-amber-500"></i> লিডারবোর্ড
                         </a>
+						<a href="articles.php" class="px-3 py-2 text-xs font-semibold rounded-lg transition-all flex items-center gap-1.5 <?php echo ($currentPage == 'articles.php') ? 'text-emerald-600 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-emerald-50'; ?>">
+    <i class="fa-solid fa-newspaper text-emerald-500"></i> আর্টিকেল
+</a>
                     <?php } ?>
                 </nav>
 
@@ -695,7 +699,7 @@
 
                     <?php } else { ?>
                         <a href="register.php" class="hidden sm:inline-flex px-3 py-2 text-xs font-semibold text-slate-600 hover:text-indigo-600 transition">Register</a>
-                        <a href="index.php" class="hidden sm:inline-flex px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Login</a>
+                        <a href="register.php?mode=login" class="hidden sm:inline-flex px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition">Login</a>
                     <?php } ?>
 
                     <!-- Mobile Menu Button -->
@@ -786,7 +790,7 @@
                         </svg>
                     </button>
                     <a href="register.php" class="flex-1 py-2.5 text-center text-xs font-bold text-indigo-600 bg-indigo-50 rounded-full transition">Register</a>
-                    <a href="index.php" class="flex-1 py-2.5 text-center text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition">Login</a>
+                   <a href="register.php?mode=login" class="flex-1 py-2.5 text-center text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-full transition">Login</a>
                 </div>
             <?php } ?>
         </div>

@@ -2,12 +2,27 @@
 include 'inc/header.php';
 Session::checkSession();
 
-// সেশন থেকে ইউজারের সিলেক্ট করা উত্তরসমূহ ও প্রশ্ন লোড করা
-$userAnswers   = Session::get("user_ans") ? Session::get("user_ans") : [];
+// সেশন থেকে ইউজারের সিলেক্ট করা উত্তরসমূহ ও প্রশ্ন লোড করা (ব্যাকআপ সেশনসহ)
+$userAnswers = Session::get("user_ans");
+if (!is_array($userAnswers) || empty($userAnswers)) {
+    $backupAns = Session::get("last_exam_user_ans");
+    if (is_array($backupAns)) {
+        $userAnswers = $backupAns;
+    } else {
+        $userAnswers = [];
+    }
+}
+
 $examQuestions = Session::get("exam_questions");
+if (!is_array($examQuestions) || empty($examQuestions)) {
+    $backupQues = Session::get("last_exam_questions");
+    if (is_array($backupQues)) {
+        $examQuestions = $backupQues;
+    }
+}
 
 // URL থেকে ট্র্যাকিং কোড রিড করা
-$attemptCode   = isset($_GET['code']) ? mysqli_real_escape_string($db->link, $_GET['code']) : '';
+$attemptCode = isset($_GET['code']) ? mysqli_real_escape_string($db->link, trim($_GET['code'])) : '';
 
 $categoryId = null;
 $subjectId  = null;
@@ -15,7 +30,7 @@ $total      = null;
 
 // ১. হিস্ট্রি টেবিল থেকে অ্যাটেম্পটের বিবরণ ও ক্যাটাগরি/সাবজেক্ট ফিল্টার লোড করা
 if (!empty($attemptCode)) {
-    $historyQuery = "SELECT total_questions, category_id, subject_id FROM tbl_exam_history WHERE attempt_code = '$attemptCode'";
+    $historyQuery = "SELECT total_questions, category_id, subject_id FROM tbl_exam_history WHERE attempt_code = '$attemptCode' LIMIT 1";
     $historyData  = $db->select($historyQuery);
     if ($historyData && $historyData->num_rows > 0) {
         $hRow       = $historyData->fetch_assoc();
@@ -23,18 +38,24 @@ if (!empty($attemptCode)) {
         $categoryId = (int)$hRow['category_id'];
         $subjectId  = (int)$hRow['subject_id'];
     }
-} 
+}
 
 // ২. সেশন বা ফলব্যাক থেকে মোট প্রশ্ন ও ক্যাটাগরি আইডি সেট করা
 if (!$categoryId && Session::get("exam_category_id")) {
     $categoryId = (int)Session::get("exam_category_id");
+} elseif (!$categoryId && Session::get("last_exam_category_id")) {
+    $categoryId = (int)Session::get("last_exam_category_id");
 }
 
 if (!$total) {
-    if ($examQuestions && is_array($examQuestions)) {
+    if (is_array($examQuestions) && count($examQuestions) > 0) {
         $total = count($examQuestions);
+    } elseif (Session::get("exam_total_ques")) {
+        $total = (int)Session::get("exam_total_ques");
+    } elseif (Session::get("last_exam_total_ques")) {
+        $total = (int)Session::get("last_exam_total_ques");
     } else {
-        $total = Session::get("exam_total_ques") ? Session::get("exam_total_ques") : $exm->getTotalRows();
+        $total = 0;
     }
 }
 
@@ -68,9 +89,35 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 
     return '';
 }
+
+// যে প্রশ্নগুলোতে পরীক্ষা দেওয়া হয়েছে শুধু সেই প্রশ্নগুলোর তালিকা তৈরি করা
+$attemptedQuestionIds = [];
+if (is_array($examQuestions) && count($examQuestions) > 0) {
+    foreach ($examQuestions as $qItem) {
+        $qVal = (int)$qItem;
+        if ($qVal > 0 && !in_array($qVal, $attemptedQuestionIds, true)) {
+            $attemptedQuestionIds[] = $qVal;
+        }
+    }
+} elseif (!empty($userAnswers) && is_array($userAnswers)) {
+    foreach ($userAnswers as $qKey => $ansVal) {
+        $qVal = (int)$qKey;
+        if ($qVal > 0 && !in_array($qVal, $attemptedQuestionIds, true)) {
+            $attemptedQuestionIds[] = $qVal;
+        }
+    }
+}
+
+$displayCount = count($attemptedQuestionIds) > 0 ? count($attemptedQuestionIds) : (int)$total;
 ?>
 
 <style>
+    .viewans-option-wrong {
+        background-color: #ffe4e6 !important;
+        border-color: #f43f5e !important;
+        color: #9f1239 !important;
+        box-shadow: inset 3px 0 0 #e11d48;
+    }
     html[data-theme="dark"] .viewans-option-default {
         background-color: #18263a !important;
         border-color: #2f425c !important;
@@ -82,9 +129,10 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
         color: #ecfdf5 !important;
     }
     html[data-theme="dark"] .viewans-option-wrong {
-        background-color: #3b1824 !important;
-        border-color: #f43f5e !important;
+        background-color: #4c1122 !important;
+        border-color: #fb7185 !important;
         color: #ffe4e6 !important;
+        box-shadow: inset 3px 0 0 #fb7185;
     }
     html[data-theme="dark"] .viewans-radio-default {
         background-color: #0f172a !important;
@@ -124,18 +172,18 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 <div class="max-w-4xl mx-auto my-10 px-4">
     
     <!-- Header Section -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8 flex items-center justify-between">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-xl sm:text-2xl font-black text-slate-800 tracking-tight flex items-center gap-2">
                 <i class="fa-solid fa-square-poll-vertical text-indigo-600"></i>
                 <span>উত্তর পুনঃনিরীক্ষা ও সঠিক উত্তরসমূহ</span>
             </h1>
-            <p class="text-slate-500 text-xs sm:text-sm mt-1">আপনার প্রদত্ত উত্তর ও সঠিক উত্তরের বিস্তারিত পর্যালোচনা</p>
+            <p class="text-slate-500 text-xs sm:text-sm mt-1">আপনি যে প্রশ্নগুলোতে পরীক্ষা দিয়েছেন সেগুলোর সঠিক উত্তর ও আপনার প্রদত্ত উত্তর (ভুল হলে লাল চিহ্নিত)</p>
         </div>
         <div class="flex items-center gap-3">
             <div class="bg-indigo-50 border border-indigo-100 px-4 py-2 rounded-xl text-center">
                 <span class="text-xs text-indigo-500 font-bold block uppercase">মোট প্রশ্ন</span>
-                <span class="text-xl font-black text-indigo-700"><?php echo $total; ?></span>
+                <span class="text-xl font-black text-indigo-700"><?php echo (int)$displayCount; ?></span>
             </div>
             <a href="exam_history.php" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-3 rounded-xl text-xs font-bold transition flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left"></i> হিস্ট্রিতে ফিরুন
@@ -146,64 +194,76 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
     <!-- Questions Container -->
     <div class="space-y-6 mb-8">
         <?php 
-            // অপশন A: যদি সেশনে পরীক্ষার প্রশ্ন সংরক্ষিত থাকে
-            if ($examQuestions && is_array($examQuestions) && count($examQuestions) > 0) {
+            if (count($attemptedQuestionIds) > 0) {
                 $count = 0;
-                foreach ($examQuestions as $key => $quesNo) {
-                    $count++;
-                    
-                    // এখানে getQuesByNumber যদি প্রশ্ন রিটার্ন করে
-                    $question = $exm->getQuesByNumber($quesNo);
+                foreach ($attemptedQuestionIds as $quesId) {
+                    $question = method_exists($exm, 'getQuestionById')
+                        ? $exm->getQuestionById($quesId)
+                        : $exm->getQuesByNumber($quesId);
+
+                    if (!$question) {
+                        $question = $exm->getQuesByNumber($quesId);
+                    }
 
                     if ($question) {
-                        // যদি এখনও categoryId না পাওয়া যায়, তবে প্রশ্ন থেকে সংগ্রহ করা
+                        $count++;
                         if (!$categoryId && !empty($question['category_id'])) {
                             $categoryId = (int)$question['category_id'];
                         }
 
-                        // প্রশ্নের মূল আইডি নির্ধারণ (id অথবা quesNo)
-                        $realQuesId    = isset($question['id']) ? $question['id'] : (isset($question['quesNo']) ? $question['quesNo'] : $quesNo);
-                        $selectedAnsId = isset($userAnswers[$quesNo]) ? $userAnswers[$quesNo] : (isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null);
-                        $hintsText     = getQuestionHints($db, $question, $quesNo);
+                        $realQuesId    = isset($question['id']) ? (int)$question['id'] : (int)$quesId;
+                        $selectedAnsId = null;
+                        if (isset($userAnswers[$quesId])) {
+                            $selectedAnsId = (int)$userAnswers[$quesId];
+                        } elseif (isset($userAnswers[$realQuesId])) {
+                            $selectedAnsId = (int)$userAnswers[$realQuesId];
+                        }
+
+                        $hintsText = getQuestionHints($db, $question, $quesId);
         ?>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 <!-- Question Title Header -->
-                <div class="bg-slate-50 border-b border-slate-100 p-5">
+                <div class="bg-slate-50 border-b border-slate-100 p-5 flex items-start justify-between gap-3">
                     <h3 class="text-base font-bold text-slate-800 leading-relaxed">
                         <span class="text-indigo-600 font-black mr-1">Q<?php echo $count; ?>.</span> 
                         <?php echo htmlspecialchars($question['ques']); ?>
                     </h3>
+                    <?php if (empty($selectedAnsId)): ?>
+                        <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">উত্তর দেওয়া হয়নি</span>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Answer List -->
                 <div class="p-5 space-y-2.5">
                     <?php 
-                        // ডাটাবেজের প্রকৃত কলাম আইডির ওপর ভিত্তি করে অপশন আনা
-                        $answer = $exm->getAnswer($realQuesId);
-                        
-                        // যদি $realQuesId দিয়ে না পায়, তবে $quesNo দিয়ে ফলব্যাক খোঁজা
+                        $answer = method_exists($exm, 'getAnswers')
+                            ? $exm->getAnswers($realQuesId)
+                            : $exm->getAnswer($realQuesId);
+
                         if (!$answer || $answer->num_rows == 0) {
-                            $answer = $exm->getAnswer($quesNo);
+                            $answer = $exm->getAnswer($quesId);
                         }
 
                         if ($answer && $answer->num_rows > 0) {
                             while ($result = $answer->fetch_assoc()) {
-                                $isRight    = ($result['rightAns'] == '1');
-                                $isSelected = ($selectedAnsId == $result['id']);
+                                $optId      = (int)$result['id'];
+                                $isRight    = ((string)$result['rightAns'] === '1');
+                                $isSelected = ($selectedAnsId !== null && $selectedAnsId > 0 && $selectedAnsId === $optId);
+                                $isWrongPick = ($isSelected && !$isRight);
 
                                 $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50 viewans-option-default";
                                 if ($isRight) {
-                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold viewans-option-right";
-                                } elseif ($isSelected && !$isRight) {
-                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold viewans-option-wrong";
+                                    $cardStyle = "border-emerald-300 bg-emerald-50/80 text-emerald-900 font-semibold viewans-option-right";
+                                } elseif ($isWrongPick) {
+                                    $cardStyle = "border-rose-400 bg-rose-50 text-rose-900 font-bold viewans-option-wrong";
                                 }
                     ?>
                         <div class="flex items-center justify-between p-3.5 rounded-xl border transition <?php echo $cardStyle; ?>">
                             <div class="flex items-center gap-3">
-                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white viewans-radio-default'); ?>">
+                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isWrongPick ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white viewans-radio-default'); ?>">
                                     <?php if ($isRight): ?>
                                         <i class="fa-solid fa-check"></i>
-                                    <?php elseif ($isSelected): ?>
+                                    <?php elseif ($isWrongPick): ?>
                                         <i class="fa-solid fa-xmark"></i>
                                     <?php endif; ?>
                                 </div>
@@ -214,13 +274,13 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
 
                             <div class="flex items-center gap-2">
                                 <?php if ($isSelected): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800 viewans-badge-right' : 'bg-rose-200 text-rose-800 viewans-badge-wrong'; ?>">
-                                        আপনার উত্তর
+                                    <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-900 viewans-badge-right' : 'bg-rose-600 text-white viewans-badge-wrong'; ?>">
+                                        <?php echo $isRight ? 'আপনার উত্তর' : 'আপনার উত্তর (ভুল)'; ?>
                                     </span>
                                 <?php endif; ?>
 
                                 <?php if ($isRight): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white viewans-badge-right">
+                                    <span class="text-[10px] uppercase font-bold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white viewans-badge-right">
                                         সঠিক উত্তর
                                     </span>
                                 <?php endif; ?>
@@ -248,116 +308,14 @@ function getQuestionHints($db, $question, $fallbackQuesNo = null) {
             </div>
         <?php 
                     }
+                }
+
+                if ($count === 0) {
+                    echo "<div class='bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500'>আপনি যে প্রশ্নগুলোতে পরীক্ষা দিয়েছিলেন সেগুলোর বিস্তারিত তথ্য পাওয়া যায়নি।</div>";
                 }
             } else {
-                // অপশন B: সেশন না থাকলে নির্দিষ্ট Category ও Subject ফিল্টার করে ডাটাবেজ থেকে প্রশ্ন লোড করা
-                $conditions = ["isDeleted = 0"];
-                if ($categoryId && $categoryId > 0) {
-                    $conditions[] = "category_id = '$categoryId'";
-                }
-                if ($subjectId && $subjectId > 0) {
-                    $conditions[] = "subject_id = '$subjectId'";
-                }
-
-                $whereClause = "WHERE " . implode(" AND ", $conditions);
-                $limitClause = $total ? "LIMIT $total" : "";
-
-                $getQues = $db->select("SELECT * FROM tbl_ques $whereClause ORDER BY id ASC $limitClause");
-
-                if ($getQues && $getQues->num_rows > 0) {
-                    $count = 0;
-                    while ($question = $getQues->fetch_assoc()) {
-                        $count++;
-
-                        if (!$categoryId && !empty($question['category_id'])) {
-                            $categoryId = (int)$question['category_id'];
-                        }
-                        
-                        $realQuesId    = isset($question['id']) ? $question['id'] : $question['quesNo'];
-                        $selectedAnsId = isset($userAnswers[$realQuesId]) ? $userAnswers[$realQuesId] : null;
-                        $hintsText     = getQuestionHints($db, $question, $question['quesNo'] ?? null);
-        ?>
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="bg-slate-50 border-b border-slate-100 p-5">
-                    <h3 class="text-base font-bold text-slate-800">
-                        <span class="text-indigo-600 font-black mr-1">Q<?php echo $count; ?>.</span> 
-                        <?php echo htmlspecialchars($question['ques']); ?>
-                    </h3>
-                </div>
-                <div class="p-5 space-y-2.5">
-                    <?php 
-                        $answer = $exm->getAnswer($realQuesId);
-                        
-                        if (!$answer || $answer->num_rows == 0) {
-                            $answer = $exm->getAnswer($question['quesNo']);
-                        }
-
-                        if ($answer && $answer->num_rows > 0) {
-                            while ($result = $answer->fetch_assoc()) {
-                                $isRight    = ($result['rightAns'] == '1');
-                                $isSelected = ($selectedAnsId == $result['id']);
-
-                                $cardStyle = "border-slate-100 text-slate-600 bg-slate-50/50 viewans-option-default";
-                                if ($isRight) {
-                                    $cardStyle = "border-emerald-300 bg-emerald-50/70 text-emerald-900 font-semibold viewans-option-right";
-                                } elseif ($isSelected && !$isRight) {
-                                    $cardStyle = "border-rose-300 bg-rose-50/70 text-rose-900 font-semibold viewans-option-wrong";
-                                }
-                    ?>
-                        <div class="flex items-center justify-between p-3.5 rounded-xl border transition <?php echo $cardStyle; ?>">
-                            <div class="flex items-center gap-3">
-                                <div class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] <?php echo $isRight ? 'border-emerald-600 bg-emerald-600 text-white' : ($isSelected ? 'border-rose-600 bg-rose-600 text-white' : 'border-slate-300 bg-white viewans-radio-default'); ?>">
-                                    <?php if ($isRight): ?>
-                                        <i class="fa-solid fa-check"></i>
-                                    <?php elseif ($isSelected): ?>
-                                        <i class="fa-solid fa-xmark"></i>
-                                    <?php endif; ?>
-                                </div>
-                                <span class="text-xs sm:text-sm">
-                                    <?php echo htmlspecialchars($result['ans']); ?>
-                                </span>
-                            </div>
-
-                            <div class="flex items-center gap-2">
-                                <?php if ($isSelected): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full <?php echo $isRight ? 'bg-emerald-200 text-emerald-800 viewans-badge-right' : 'bg-rose-200 text-rose-800 viewans-badge-wrong'; ?>">
-                                        আপনার উত্তর
-                                    </span>
-                                <?php endif; ?>
-
-                                <?php if ($isRight): ?>
-                                    <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white viewans-badge-right">
-                                        সঠিক উত্তর
-                                    </span>
-                                <?php endif; ?>
-                            </div>
-                        </div>
-                    <?php 
-                            }
-                        } else {
-                            echo "<p class='text-xs text-rose-500 italic p-2'>কোনো উত্তর পাওয়া যায়নি!</p>";
-                        }
-                    ?>
-
-                    <?php if ($hintsText !== ''): ?>
-                        <div class="viewans-explanation-box mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200/80 text-slate-700">
-                            <div class="viewans-explanation-title flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
-                                <i class="fa-solid fa-lightbulb text-amber-500"></i>
-                                <span>ব্যাখ্যা (Explanation):</span>
-                            </div>
-                            <p class="viewans-explanation-text text-xs sm:text-sm leading-relaxed text-slate-700">
-                                <?php echo nl2br(htmlspecialchars($hintsText, ENT_QUOTES, 'UTF-8')); ?>
-                            </p>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        <?php 
-                    }
-                } else {
-                    echo "<div class='bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500'>কোনো প্রশ্ন খুঁজে পাওয়া যায়নি।</div>";
-                }
-            } 
+                echo "<div class='bg-white p-8 rounded-2xl text-center border border-slate-200 text-slate-500'>এই পরীক্ষার কোনো প্রশ্ন সেশনে পাওয়া যায়নি। নতুন কোনো পরীক্ষা দিলে সেখানে প্রদত্ত প্রশ্নগুলোর উত্তর পুনঃনিরীক্ষা করতে পারবেন।</div>";
+            }
 
             // নতুন পরীক্ষা দিন বাটনের URL তৈরি (আগের ক্যাটাগরি সহ)
             $newTestUrl = ($categoryId && $categoryId > 0) ? "starttest.php?cat_id=" . (int)$categoryId : "starttest.php";

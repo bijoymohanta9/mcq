@@ -38,14 +38,6 @@
 <meta name="description" content="বিসিএস, শিক্ষক নিবন্ধন, প্রাথমিক সহকারী শিক্ষক, ব্যাংক জবস ও সাব অ্যাসিস্ট্যান্ট ইঞ্জিনিয়ার পরীক্ষার মডেল টেস্ট, Job Preparation এবং A-Z Online Application Support।">
 
 <!-- Tailwind CSS CDN -->
-<!-- <script src="https://cdn.tailwindcss.com"></script> -->
-<!-- Google Font -->
-<!-- <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-  tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Hind Siliguri"', 'system-ui', 'sans-serif'] } } } };
-</script> -->
-
-<!-- Tailwind CSS CDN -->
 <script src="https://cdn.tailwindcss.com"></script>
 <!-- Google Font: Noto Sans Bengali -->
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -108,8 +100,6 @@
   .navlink{position:relative;}
   .navlink::after{content:'';position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#4f46e5;transform:scaleX(0);transition:transform .3s;}
   .navlink:hover::after{transform:scaleX(1);}
-  .pulse-link{animation:none;color:#047857!important;}
-  @keyframes navpulse{0%,100%{color:#047857;text-shadow:none}50%{color:#059669;text-shadow:none}}
   .join-btn{animation:ring 2.2s infinite;}
   @keyframes ring{0%{box-shadow:0 0 0 0 rgba(79,70,229,.5)}70%{box-shadow:0 0 0 12px rgba(79,70,229,0)}100%{box-shadow:0 0 0 0 rgba(79,70,229,0)}}
   .wa-pulse{animation:waring 2.2s infinite;}
@@ -201,7 +191,6 @@
     .dot.active i{animation:none !important;transform:scaleX(1);}
   }
 
-
   /* ---------- premium visual system ---------- */
   #header{background:rgba(255,255,255,.92);backdrop-filter:blur(18px);}
   .navlink{border-radius:12px;transition:background .2s,color .2s;}
@@ -241,6 +230,26 @@
   .course-card .card-icon{box-shadow:0 10px 24px rgba(15,23,42,.12);}
   .modal-card{border-radius:24px;}
 
+  /* Social icons row in footer */
+  .social-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+  .social-btn{
+    width:32px;height:32px;border-radius:9999px;
+    background:#1e293b;color:#cbd5e1;
+    border:1px solid rgba(148,163,184,.2);
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+  }
+  .social-btn:hover{
+    background:#059669;color:#ffffff;border-color:#10b981;
+    transform:translateY(-1px);
+  }
+  .footer-support-mail{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;color:#94a3b8;margin-left:4px;
+    transition:color .2s ease;
+  }
+  .footer-support-mail:hover{color:#ffffff;}
+
   /* ---------- complete dark theme ---------- */
   html[data-theme="dark"]{color-scheme:dark;--page:#0b1220;--surface:#111c2d;--surface-soft:#172437;--ink:#e5edf5;--muted:#a5b4c5;--line:#29384b;}
   html[data-theme="dark"] body{background:var(--page);color:var(--ink);}
@@ -270,6 +279,30 @@
   html[data-theme="dark"] .border-indigo-100,html[data-theme="dark"] .border-indigo-200{border-color:#34486a!important;}
   html[data-theme="dark"] .border-emerald-100,html[data-theme="dark"] .border-emerald-200{border-color:#245c4b!important;}
   html[data-theme="dark"] .border-amber-200{border-color:#66502b!important;}
+
+  /* Fix middle/highlighted plan card in dark mode */
+  html[data-theme="dark"] #plans .bg-emerald-50\/40,
+  html[data-theme="dark"] #plans .border-2.border-emerald-600{
+    background-color:#14362e!important;
+    border-color:#10b981!important;
+  }
+  html[data-theme="dark"] #plans .border-2.border-emerald-600 h5,
+  html[data-theme="dark"] #plans .border-2.border-emerald-600 .text-slate-800{
+    color:#f0fdf4!important;
+  }
+  html[data-theme="dark"] #plans .border-2.border-emerald-600 .text-slate-500,
+  html[data-theme="dark"] #plans .border-2.border-emerald-600 .text-slate-400{
+    color:#a7f3d0!important;
+  }
+  html[data-theme="dark"] #plans .border-emerald-600.text-emerald-600{
+    color:#6ee7b7!important;
+    border-color:#34d399!important;
+  }
+  html[data-theme="dark"] #plans .border-emerald-600.text-emerald-600:hover{
+    background-color:#059669!important;
+    color:#ffffff!important;
+  }
+
   html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color:#edf4fb!important;background-color:#172437;}
   html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#8396aa!important;}
   html[data-theme="dark"] select option{background:#172437;color:#edf4fb;}
@@ -341,14 +374,24 @@
     background-color: #fbbf24;
 }
 @media (max-width: 639px) {
+  .logo-icon {
+    width: 30px !important;
+    height: 30px !important;
+  }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+  }
+  .theme-toggle svg {
+    width: 15px;
+    height: 15px;
+  }
   .brand-name {
-    font-size: 26px;
-    letter-spacing: -1px;
+    font-size: 20px;
+    letter-spacing: -0.8px;
   }
   .brand-tagline {
-    font-size: 8.5px;
-    letter-spacing: 0.8px;
-    margin-top: 4px;
+    display: none;
   }
 }
   #waFloat {
@@ -389,8 +432,6 @@
     transform: translateZ(0) translateY(-2px) scale(1.05) !important;
     box-shadow: 0 16px 30px -8px rgba(16, 185, 129, .8) !important;
   }
-
-
 </style>
 </head>
 
@@ -398,6 +439,7 @@
 
 <!-- ============ SVG icon set ============ -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></symbol>
   <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
@@ -421,11 +463,19 @@
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="m1 1 22 22"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></symbol>
   <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></symbol>
 </svg>
 
 <div id="loader"><div class="ring"></div></div>
@@ -434,20 +484,20 @@
      HEADER
      ============================================================ -->
 <header id="header" class="bg-white/95 backdrop-blur border-b border-slate-200 sticky z-50 transition-shadow" style="top:env(safe-area-inset-top,0px)">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-    <a href="index.php" class="flex items-center gap-3 min-w-0" aria-label="Online Exam System home">
-      <div class="bg-emerald-60 text-white p-2 rounded-2xl shadow-md flex-none">
-		<img src="img/jobsheba_icon.png" style="width: 40px; height: 40px;" class="object-contain logo-icon" alt="JobSheba">
-	  </div>
+  <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+    <a href="index.php" class="flex items-center gap-2 sm:gap-3 min-w-0" aria-label="Online Exam System home">
+      <div class="bg-emerald-60 text-white p-1.5 sm:p-2 rounded-2xl shadow-md flex-none">
+        <img src="img/jobsheba_icon.png" class="object-contain logo-icon" alt="JobSheba">
+      </div>
       <div class="min-w-0">
-    <div class="brand-text">
-		<div class="brand-name">
-			<span class="job">Job</span><span class="sheba">Sheba</span>
-		</div>
-		<div class="brand-tagline">
-        JOB PORTAL & CAREER PREPARATION
-		</div>
-	</div>
+        <div class="brand-text">
+          <div class="brand-name">
+            <span class="job">Job</span><span class="sheba">Sheba</span>
+          </div>
+          <div class="brand-tagline hidden xs:block sm:block">
+            JOB PORTAL & CAREER PREPARATION
+          </div>
+        </div>
       </div>
     </a>
 
@@ -458,13 +508,14 @@
       <a href="#plans" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">Pricing</a>
       <a href="#faq" class="navlink px-3 py-2 text-sm font-semibold text-slate-700">FAQ</a>
       <a href="leaderboard.php" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 flex items-center gap-1.5"><svg class="ic w-4 h-4 text-amber-500"><use href="#i-trophy"/></svg> Leaderboard</a>
+      <a href="articles.php" class="navlink px-3 py-2 text-sm font-semibold text-slate-700 flex items-center gap-1.5"><svg class="ic w-4 h-4 text-emerald-600"><use href="#i-book"/></svg> Articles</a>
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-none">
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode" title="Dark mode"><svg class="ic" data-theme-icon><use href="#i-moon"/></svg></button>
-      <button type="button" data-open-login class="hidden sm:flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-full transition"><svg class="ic w-4 h-4"><use href="#i-user"/></svg> Login</button>
-      <a href="register.php" class="join-btn shine hidden sm:inline-flex items-center gap-1.5 rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-bold text-white transition">Free Signup <svg class="ic w-4 h-4"><use href="#i-arrow"/></svg></a>
-      <button type="button" id="burger" class="burger lg:hidden flex flex-col gap-[5px] p-2 ml-0" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button type="button" data-open-login class="inline-flex items-center gap-1 px-2.5 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-full transition whitespace-nowrap"><svg class="ic w-3.5 h-3.5 sm:w-4 sm:h-4 hidden sm:inline"><use href="#i-user"/></svg> Login</button>
+      <a href="register.php" class="join-btn shine inline-flex items-center gap-1 rounded-full px-3 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white transition whitespace-nowrap"><span class="sm:hidden">Signup</span><span class="hidden sm:inline">Free Signup</span> <svg class="ic w-3.5 h-3.5 sm:w-4 sm:h-4 hidden sm:inline"><use href="#i-arrow"/></svg></a>
+      <button type="button" id="burger" class="burger lg:hidden flex flex-col gap-[5px] p-1.5 sm:p-2 ml-0.5" aria-label="মেনু খুলুন" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 
@@ -476,11 +527,7 @@
       <a href="#plans" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">Pricing & Plans</a>
       <a href="#faq" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">FAQ</a>
       <a href="leaderboard.php" class="py-2.5 text-sm font-semibold text-slate-700 border-b border-slate-100">Leaderboard</a>
-      <div class="flex items-center gap-2 pt-3">
-        <button type="button" data-theme-toggle class="theme-toggle" aria-label="Switch theme" title="Switch theme"><svg class="ic" data-theme-icon><use href="#i-moon"/></svg></button>
-        <button type="button" data-open-login class="flex-1 py-2.5 text-sm font-bold text-emerald-700 bg-emerald-50 rounded-full">Login</button>
-        <a href="register.php" class="flex-1 py-2.5 text-sm font-bold text-white bg-emerald-600 rounded-full text-center">Signup Free</a>
-      </div>
+      <a href="articles.php" class="py-2.5 text-sm font-semibold text-slate-700">Articles</a>
     </div>
   </div>
   <div id="progress"></div>
@@ -598,7 +645,7 @@
         if ($homeCirculars && $homeCirculars->num_rows > 0) {
             $count = 0;
             while ($row = $homeCirculars->fetch_assoc()) {
-                if ($count >= 3) break; // হোমপেজে সর্বোচ্চ ৩টি লেটেস্ট সার্কুলার দেখাবে
+                if ($count >= 3) break;
                 $count++;
                 $formatted_deadline = date("d M, Y", strtotime($row['deadline']));
                 $safe_title = htmlspecialchars((string)$row['title'], ENT_QUOTES, 'UTF-8');
@@ -615,7 +662,6 @@
       ?>
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-                <!-- Category & Deadline -->
                 <div class="flex items-center justify-between gap-2">
                     <span class="px-2.5 py-1 text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-lg">
                         <?php echo $safe_category; ?>
@@ -625,7 +671,6 @@
                     </span>
                 </div>
 
-                <!-- Title & Organization -->
                 <div>
                     <h3 class="text-base font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
                         <?php echo $safe_title; ?>
@@ -636,7 +681,6 @@
                     </p>
                 </div>
 
-                <!-- Details Box -->
                 <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-center justify-between text-xs">
                     <div>
                         <span class="block text-[10px] text-slate-400 font-bold uppercase">মোট পদসংখ্যা</span>
@@ -649,7 +693,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="pt-3 border-t border-slate-100 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                     <?php if (!empty($row['pdf_url'])): ?>
@@ -667,7 +710,6 @@
                     </a>
                 </div>
 
-                <!-- Smart & Professional A-to-Z Application Support Button -->
                 <button type="button" 
                         data-circular-title="<?php echo $safe_title; ?>"
                         class="w-full py-2.5 px-3 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
@@ -700,7 +742,6 @@
       <p class="text-slate-600 text-sm mt-4 max-w-xl mx-auto">পছন্দের Exam Category খুঁজে নিন, Subscription Duration নির্বাচন করুন এবং প্রস্তুতি শুরু করুন।</p>
     </div>
 
-    <!-- Filters -->
     <div class="grid md:grid-cols-3 gap-3 mb-8 reveal" style="--d:100ms">
       <select id="fGroup" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
         <option value="all">সব ধরনের পরীক্ষা</option>
@@ -774,7 +815,7 @@
 
     <div class="reveal reveal-r order-1 md:order-2">
       <div class="relative">
-        <div class="absolute -inset-4 bg-gradient-to-br from-indigo-100 to-amber-100 rounded-3xl -rotate-2"></div>
+        <div class="absolute -inset-4 bg-gradient-to-br from-indigo-10 to-amber-100 rounded-3xl -rotate-2"></div>
         <div class="relative bg-white rounded-2xl border border-slate-200 shadow-xl p-6">
           <div class="flex items-center justify-between mb-5">
             <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-rose-400"></span><span class="w-3 h-3 rounded-full bg-amber-400"></span><span class="w-3 h-3 rounded-full bg-emerald-400"></span></div>
@@ -815,7 +856,7 @@
         <ul class="space-y-3">
           <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-amber-100 text-amber-600 font-bold text-sm flex items-center justify-center">১</span><span class="w-28 text-sm font-medium text-slate-700">পরীক্ষার্থী ক</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="bar h-2.5 rounded-full bg-amber-500" style="--w:96%"></div></div><span class="text-xs text-slate-500 w-9 text-right">৯৬</span></li>
           <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center">২</span><span class="w-28 text-sm font-medium text-slate-700">পরীক্ষার্থী খ</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="bar h-2.5 rounded-full bg-indigo-500" style="--w:91%"></div></div><span class="text-xs text-slate-500 w-9 text-right">৯১</span></li>
-          <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 font-bold text-sm flex items-center justify-center">৩</span><span class="w-28 text-sm font-medium text-slate-700">পরীক্ষার্থী গ</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="bar h-2.5 rounded-full bg-indigo-500" style="--w:87%"></div></div><span class="text-xs text-slate-500 w-9 text-right">৮৭</span></li>
+          <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center">৩</span><span class="w-28 text-sm font-medium text-slate-700">পরীক্ষার্থী গ</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="bar h-2.5 rounded-full bg-indigo-500" style="--w:87%"></div></div><span class="text-xs text-slate-500 w-9 text-right">৮৭</span></li>
           <li class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold text-sm flex items-center justify-center">৪</span><span class="w-28 text-sm font-medium text-slate-700">পরীক্ষার্থী ঘ</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="bar h-2.5 rounded-full bg-indigo-400" style="--w:80%"></div></div><span class="text-xs text-slate-500 w-9 text-right">৮০</span></li>
         </ul>
       </div>
@@ -898,7 +939,7 @@
 </section>
 
 <!-- ============================================================
-     FAQ: common student questions
+     FAQ
      ============================================================ -->
 <section id="faq" class="py-14 sm:py-20 bg-slate-50 border-y border-slate-200">
   <div class="max-w-4xl mx-auto px-4">
@@ -991,9 +1032,48 @@
     </div>
   </div>
   <div class="border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
-      <p>&copy; 2026 Online Exam System. All rights reserved.</p>
-      <p class="font-medium text-slate-400"><a href="https://vfctechbd.com" class="hover:text-white transition"target="_blank">Developed by VFC Technologies</a></p>
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span>&copy; 2026 <strong class="text-slate-200 font-semibold">JobSheba</strong>. All rights reserved.</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-700/50 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Systems Operational
+        </span>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-4 text-slate-400">
+          <a href="#faq" class="hover:text-white transition">প্রাইভেসি পলিসি</a>
+          <span>•</span>
+          <a href="#faq" class="hover:text-white transition">ব্যবহারের শর্তাবলী</a>
+          <span>•</span>
+          <a href="https://wa.me/<?php echo $whatsapp_no; ?>" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">হেল্প ও সাপোর্ট</a>
+        </div>
+        <div class="social-row">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="social-btn">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-fb"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="social-btn">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-ig"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="social-btn">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-in"/></svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube" class="social-btn">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-yt"/></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok" class="social-btn">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-tt"/></svg>
+          </a>
+          <a href="mailto:support@jobsheba.com" class="footer-support-mail">
+            <svg class="ic w-3.5 h-3.5"><use href="#i-mail"/></svg>
+            <span>support@jobsheba.com</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="font-medium text-slate-400">
+        <a href="https://vfctechbd.com" class="hover:text-white transition" target="_blank" rel="noopener noreferrer">Developed by VFC Technologies</a>
+      </p>
     </div>
   </div>
 </footer>
@@ -1013,7 +1093,41 @@
 </button>
 
 <div id="toast" class="bg-slate-900 text-white text-sm px-5 py-3 rounded-xl shadow-2xl max-w-[90vw] text-center"></div>
+<div id="pushNotifPopup" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="pushNotifTitle">
+  <div class="modal-card bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4 relative">
+    <button type="button" id="closePushNotifPopup" aria-label="বন্ধ করুন" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center cursor-pointer">
+      <svg class="ic w-4 h-4"><use href="#i-x"/></svg>
+    </button>
 
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+        <svg class="ic w-6 h-6"><use href="#i-bell"/></svg>
+      </div>
+      <div>
+        <span class="text-[11px] font-bold text-emerald-600 uppercase tracking-wider">Notification Alert</span>
+        <h3 id="pushNotifTitle" class="text-base font-bold text-slate-900">মোবাইল নোটিফিকেশন চালু করুন</h3>
+      </div>
+    </div>
+
+    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+      অনুমতি দিলে নতুন <b>Job Circular</b>, <b>Model Test</b> ও আপডেট সরাসরি আপনার মোবাইলের নোটিফিকেশনে পৌঁছে যাবে।
+    </p>
+
+    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 flex items-center justify-between gap-2">
+      <span>বর্তমান স্ট্যাটাস:</span>
+      <strong id="pushNotifStatusText" class="text-amber-600">অপেক্ষমাণ</strong>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+      <button type="button" id="allowPushNotifBtn" class="shine flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+        অনুমতি দিন (Allow)
+      </button>
+      <button type="button" id="dismissPushNotifBtn" class="py-3 px-4 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+        পরে দেখব
+      </button>
+    </div>
+  </div>
+</div>
 <!-- ============================================================
      WHATSAPP A-TO-Z SUPPORT & PAYMENT MODAL
      ============================================================ -->
@@ -1068,7 +1182,7 @@
 </div>
 
 <!-- ============================================================
-     LOGIN MODAL
+     LOGIN MODAL (with Forgot Password "i" info & OTP reset flow)
      ============================================================ -->
 <div id="loginModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Login">
   <div class="modal-card relative w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden grid md:grid-cols-2 max-h-[92vh] overflow-y-auto">
@@ -1084,60 +1198,146 @@
     </div>
 
     <div class="p-6 sm:p-10 flex flex-col justify-center">
-      <div class="mb-6">
-        <h2 class="text-2xl font-bold text-slate-900 tracking-tight">User Login</h2>
-        <p class="text-slate-500 text-sm mt-1">Please enter your credentials to continue</p>
+      <!-- Login View -->
+      <div id="modalLoginView">
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">User Login</h2>
+          <p class="text-slate-500 text-sm mt-1">Please enter your credentials to continue</p>
+        </div>
+
+        <div id="loginNotice" class="hidden mb-5 bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-lg text-sm leading-relaxed flex gap-2">
+          <svg class="ic w-5 h-5 mt-0.5 text-indigo-600"><use href="#i-lock"/></svg>
+          <span id="loginNoticeText"></span>
+        </div>
+
+        <form action="" method="post" class="space-y-4" id="loginForm">
+          <input type="hidden" name="redirect" id="redirect" value="">
+          <div>
+            <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Email Address</label>
+            <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
+              <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-mail"/></svg></span>
+              <input name="email" type="text" id="email" placeholder="example@domain.com" class="w-full py-2.5 pr-4 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Password</label>
+              <div class="inline-flex items-center gap-1.5">
+                <button type="button" id="openModalForgotBtn" class="text-xs font-bold text-amber-600 hover:underline">Forgot Password?</button>
+                <button type="button" id="toggleForgotInfoBtn" title="পাসওয়ার্ড রিসেট তথ্য" aria-label="পাসওয়ার্ড রিসেট তথ্য" class="w-5 h-5 rounded-full bg-slate-100 hover:bg-emerald-100 text-slate-600 hover:text-emerald-700 inline-flex items-center justify-center text-[11px] font-bold transition">
+                  <svg class="ic w-3.5 h-3.5"><use href="#i-info"/></svg>
+                </button>
+              </div>
+            </div>
+            <div id="forgotInfoBanner" class="hidden mb-2 p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 leading-relaxed">
+              <strong>Forgot Password নিয়ম:</strong> আপনার রেজিস্টার্ড ইমেইলে ৬-সংখ্যার <strong>OTP</strong> পাঠানো হবে। OTP ভেরিফাই হওয়ার পরই নতুন পাসওয়ার্ড সেট করতে পারবেন।
+            </div>
+            <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
+              <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-lock"/></svg></span>
+              <input name="password" type="password" id="password" placeholder="••••••••" class="w-full py-2.5 pr-2 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
+              <button type="button" data-toggle-pass="password" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" class="px-3 py-2 text-slate-400 hover:text-emerald-600 focus:outline-none cursor-pointer">
+                <svg class="ic w-4 h-4"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pt-2">
+            <input type="submit" id="loginsubmit" value="Login" class="shine w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 text-sm cursor-pointer">
+          </div>
+        </form>
+
+        <p class="text-center text-sm text-slate-500 mt-6">New User? <a href="register.php" class="font-semibold text-indigo-600 hover:underline">Signup Free</a></p>
+
+        <div class="mt-4 space-y-2">
+          <div class="empty bg-amber-50 border border-amber-200 text-amber-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">Field must not be empty!</div>
+          <div class="error bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">Email or Password not matched!</div>
+          <div class="disable bg-slate-100 border border-slate-300 text-slate-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">User Id disabled!</div>
+        </div>
       </div>
 
-      <div id="loginNotice" class="hidden mb-5 bg-indigo-50 border border-indigo-200 text-indigo-800 px-4 py-3 rounded-lg text-sm leading-relaxed flex gap-2">
-        <svg class="ic w-5 h-5 mt-0.5 text-indigo-600"><use href="#i-lock"/></svg>
-        <span id="loginNoticeText"></span>
-      </div>
+      <!-- Forgot Password with Email OTP View inside Modal -->
+      <div id="modalForgotView" class="hidden">
+        <div class="mb-4">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight">Forgot Password (OTP Verification)</h2>
+          <p class="text-slate-500 text-xs mt-1">প্রথমে ইমেইলে OTP পাঠান ও ভেরিফাই করুন, তারপর নতুন পাসওয়ার্ড দিন</p>
+        </div>
 
-      <form action="" method="post" class="space-y-4" id="loginForm">
-        <input type="hidden" name="redirect" id="redirect" value="">
-        <div>
-          <label for="email" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Email Address</label>
-          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
-            <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-mail"/></svg></span>
-            <input name="email" type="text" id="email" placeholder="example@domain.com" class="w-full py-2.5 pr-4 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
+        <div id="modalOtpFeedback" class="hidden mb-3 px-3.5 py-2.5 rounded-lg text-xs font-semibold"></div>
+
+        <!-- Step 1: Email & Send OTP -->
+        <div id="modalOtpStep1" class="space-y-3">
+          <div>
+            <label for="mForgotEmail" class="block text-xs font-semibold text-slate-600 mb-1">Registered Email</label>
+            <input type="email" id="mForgotEmail" placeholder="example@domain.com" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm text-slate-800">
           </div>
+          <button type="button" id="mSendOtpBtn" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">
+            Send Email OTP
+          </button>
         </div>
-        <div>
-          <label for="password" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Password</label>
-          <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
-            <span class="px-3.5 text-slate-400"><svg class="ic w-4 h-4"><use href="#i-lock"/></svg></span>
-            <input name="password" type="password" id="password" placeholder="••••••••" class="w-full py-2.5 pr-4 bg-transparent text-sm text-slate-800 focus:outline-none border-none outline-none">
+
+        <!-- Step 2: Verify OTP -->
+        <div id="modalOtpStep2" class="hidden space-y-3 mt-3 pt-3 border-t border-slate-200">
+          <div>
+            <label for="mOtpCode" class="block text-xs font-semibold text-slate-600 mb-1">Enter 6-Digit Email OTP</label>
+            <input type="text" id="mOtpCode" maxlength="6" placeholder="৬ ডিজিটের OTP" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm text-slate-800 tracking-widest font-bold">
           </div>
+          <button type="button" id="mVerifyOtpBtn" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition cursor-pointer">
+            Verify OTP
+          </button>
         </div>
-        <div class="pt-2">
-          <input type="submit" id="loginsubmit" value="Login" class="shine w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 rounded-lg transition shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 text-sm cursor-pointer">
+
+        <!-- Step 3: Set New Password after OTP Verified -->
+        <div id="modalOtpStep3" class="hidden space-y-3 mt-3 pt-3 border-t border-slate-200">
+          <div>
+            <label for="mNewPass" class="block text-xs font-semibold text-slate-600 mb-1">New Password</label>
+            <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
+              <input type="password" id="mNewPass" placeholder="নতুন পাসওয়ার্ড" class="w-full px-3.5 py-2.5 bg-transparent text-sm text-slate-800 focus:outline-none">
+              <button type="button" data-toggle-pass="mNewPass" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" class="px-3 py-2 text-slate-400 hover:text-emerald-600 focus:outline-none cursor-pointer">
+                <svg class="ic w-4 h-4"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+          <div>
+            <label for="mConfPass" class="block text-xs font-semibold text-slate-600 mb-1">Confirm New Password</label>
+            <div class="flex items-center border border-slate-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 bg-slate-50">
+              <input type="password" id="mConfPass" placeholder="আবার নতুন পাসওয়ার্ড দিন" class="w-full px-3.5 py-2.5 bg-transparent text-sm text-slate-800 focus:outline-none">
+              <button type="button" data-toggle-pass="mConfPass" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" class="px-3 py-2 text-slate-400 hover:text-emerald-600 focus:outline-none cursor-pointer">
+                <svg class="ic w-4 h-4"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+          <button type="button" id="mResetPassBtn" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition cursor-pointer">
+            Update Password
+          </button>
         </div>
-      </form>
 
-      <p class="text-center text-sm text-slate-500 mt-6">New User? <a href="register.php" class="font-semibold text-indigo-600 hover:underline">Signup Free</a></p>
-
-      <div class="mt-4 space-y-2">
-        <div class="empty bg-amber-50 border border-amber-200 text-amber-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">Field must not be empty!</div>
-        <div class="error bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">Email or Password not matched!</div>
-        <div class="disable bg-slate-100 border border-slate-300 text-slate-700 px-4 py-2.5 rounded-lg text-xs font-medium flex items-center gap-2" style="display:none;">User Id disabled!</div>
+        <div class="mt-5 text-center">
+          <button type="button" id="backToModalLoginBtn" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">
+            ← Back to Login
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-/* ==========================================================
-   Helpers
-   ========================================================== */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const toBn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const icon = (id, cls = 'w-5 h-5') => `<svg class="ic ${cls}"><use href="#i-${id}"/></svg>`;
 
-/* ==========================================================
-   Persistent light / dark theme
-   ========================================================== */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-toggle-pass]');
+  if (!btn) return;
+  const input = document.getElementById(btn.getAttribute('data-toggle-pass'));
+  if (!input) return;
+  const show = input.type === 'password';
+  input.type = show ? 'text' : 'password';
+  const useEl = btn.querySelector('use');
+  if (useEl) useEl.setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+  btn.setAttribute('aria-pressed', String(show));
+});
+
 const THEME_KEY = 'oes-theme';
 function setTheme(theme, persist = true) {
   const next = theme === 'dark' ? 'dark' : 'light';
@@ -1152,7 +1352,7 @@ function setTheme(theme, persist = true) {
     button.setAttribute('aria-pressed', String(next === 'dark'));
   });
   if (persist) {
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* storage may be unavailable */ }
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
   }
 }
 setTheme(document.documentElement.dataset.theme || 'light', false);
@@ -1163,19 +1363,14 @@ document.querySelectorAll('[data-theme-toggle]').forEach(button => {
   });
 });
 
-/* ==========================================================
-   WhatsApp Modal Logic
-   ========================================================== */
 function openApplyHelpModal(circularTitle) {
   const whatsappNumber = "<?php echo $whatsapp_no; ?>";
   $('#modalCircularTitle').innerText = circularTitle;
-  
   const message = `আসসালামু আলাইকুম, আমি '${circularTitle}' সার্কুলারে আপনাদের মাধ্যমে A-to-Z আবেদন করতে চাই। কী কী তথ্য লাগবে এবং পেমেন্ট প্রসেসটি জানাবেন।`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-  
   $('#whatsappDirectLink').href = whatsappUrl;
   $('#applyHelpModal').classList.add('show');
-  document.body.style.overflow = 'hidden';
+  //document.body.style.overflow = 'hidden';
 }
 
 function closeApplyHelpModal() {
@@ -1191,9 +1386,6 @@ document.addEventListener('click', e => {
   if (trigger) openApplyHelpModal(trigger.dataset.circularTitle || 'নির্বাচিত সার্কুলার');
 });
 
-/* ==========================================================
-   Data
-   ========================================================== */
 const CATS = [
   { id: 1, group: 'govt',    tone: 'indigo',  ic: 'book',   title: 'বিসিএস প্রিলিমিনারি',        short: 'বিসিএস প্রিলিমিনারি সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্ট।' },
   { id: 2, group: 'teacher', tone: 'emerald', ic: 'bank',   title: 'শিক্ষক নিবন্ধন (NTRCA)',     short: 'শিক্ষক নিবন্ধন (NTRCA) সিলেবাস অনুযায়ী বিষয়ভিত্তিক ও পূর্ণাঙ্গ প্রশ্নব্যাংক মডেল টেস্ট।' },
@@ -1212,9 +1404,6 @@ const TONE = {
   amber:   { grad: 'from-amber-500 to-orange-600',    text: 'text-amber-600',   btn: 'bg-amber-500 hover:bg-amber-600',     tile: 'bg-amber-100 text-amber-600' },
 };
 
-/* ==========================================================
-   HERO slides
-   ========================================================== */
 const SLIDES = [
   { bg: 'from-slate-950 via-slate-900 to-emerald-950', cat: 'বিসিএস প্রিলিমিনারি', title: 'চাকরির প্রস্তুতিতে এগিয়ে থাকুন আরও এক ধাপ',
     desc: 'BCS, NTRCA, Primary, Bank Jobs ও Engineering পরীক্ষার জন্য Subject-wise Practice এবং Full Model Test দিয়ে প্রস্তুতি নিন নিজের গতিতে।',
@@ -1305,16 +1494,10 @@ setInterval(() => {
   $$('.timer').forEach(el => el.textContent = t);
 }, 1000);
 
-/* ==========================================================
-   Ticker
-   ========================================================== */
 const tickItems = ['বিসিএস প্রিলিমিনারি', 'শিক্ষক নিবন্ধন (NTRCA)', 'প্রাথমিক সহকারী শিক্ষক', 'ব্যাংক জবস', 'Sub Assistant Engineer', 'সরকারি সার্কুলার ও A-Z আবেদন'];
 const tickHTML = tickItems.map(t => `<span class="flex items-center gap-3 px-6 whitespace-nowrap">${icon('star', 'w-3.5 h-3.5 text-amber-400')} ${t}</span>`).join('');
 $('#marquee').innerHTML = tickHTML + tickHTML;
 
-/* ==========================================================
-   Course cards + filters
-   ========================================================== */
 const gridEl = $('#grid');
 function cardHTML(c, i, dur) {
   const t = TONE[c.tone], d = DUR[dur];
@@ -1376,9 +1559,6 @@ function renderCards() {
 $('#fSearch').addEventListener('input', renderCards);
 renderCards();
 
-/* ==========================================================
-   Service tiles (Updated with A-to-Z Application Support)
-   ========================================================== */
 const TILES = [
   { ic: 'wa',     t: 'A-Z আবেদন সাপোর্ট',       s: 'WhatsApp-এ নির্ভুল আবেদন',      href: '#live-circulars', c: 'bg-emerald-100 text-emerald-600' },
   { ic: 'brief',  t: 'সরকারি সার্কুলার',        s: 'সকল চলমান নিয়োগ বিজ্ঞপ্তি',       href: 'circulars.php',   c: 'bg-indigo-100 text-indigo-600' },
@@ -1396,9 +1576,6 @@ $('#tiles').innerHTML = TILES.map((x, i) => `
     <p class="text-xs text-slate-500 mt-1">${x.s}</p>
   </a>`).join('');
 
-/* ==========================================================
-   Scroll reveal + counters
-   ========================================================== */
 function runCount(el) {
   const to = +el.dataset.count, pre = el.dataset.pre || '', suf = el.dataset.suf || '';
   let s = null;
@@ -1417,9 +1594,6 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .18 });
 $$('.reveal').forEach(el => io.observe(el));
 
-/* ==========================================================
-   Header, progress bar, back-to-top, mobile menu
-   ========================================================== */
 const header = $('#header'), prog = $('#progress'), toTop = $('#toTop');
 addEventListener('scroll', () => {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
@@ -1438,10 +1612,23 @@ burger.onclick = () => {
 mnav.addEventListener('click', e => { if (e.target.closest('a')) { burger.classList.remove('open'); mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
 
 /* ==========================================================
-   Login modal & AJAX Login
+   Login modal, Forgot "i" banner & OTP Reset flow
    ========================================================== */
 const modal = $('#loginModal');
+function switchModalView(viewName) {
+  const loginV = $('#modalLoginView');
+  const forgotV = $('#modalForgotView');
+  if (viewName === 'forgot') {
+    if (loginV) loginV.classList.add('hidden');
+    if (forgotV) forgotV.classList.remove('hidden');
+  } else {
+    if (forgotV) forgotV.classList.add('hidden');
+    if (loginV) loginV.classList.remove('hidden');
+  }
+}
+
 const openLogin = (why, next) => {
+  switchModalView('login');
   const box = $('#loginNotice');
   if (why) {
     $('#loginNoticeText').innerHTML = why + ' আগে লগইন করতে হবে। একাউন্ট না থাকলে <a href="register.php" class="font-bold underline">ফ্রি সাইনআপ</a> করুন।';
@@ -1463,6 +1650,139 @@ addEventListener('keydown', e => {
     closeApplyHelpModal();
   }
 });
+
+// Toggle info banner on "i" button
+if ($('#toggleForgotInfoBtn')) {
+  $('#toggleForgotInfoBtn').addEventListener('click', () => {
+    $('#forgotInfoBanner').classList.toggle('hidden');
+  });
+}
+if ($('#openModalForgotBtn')) {
+  $('#openModalForgotBtn').addEventListener('click', () => {
+    switchModalView('forgot');
+  });
+}
+if ($('#backToModalLoginBtn')) {
+  $('#backToModalLoginBtn').addEventListener('click', () => {
+    switchModalView('login');
+  });
+}
+
+function showModalOtpMsg(text, ok = false) {
+  const fb = $('#modalOtpFeedback');
+  if (!fb) return;
+  fb.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+  fb.classList.add('border', ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'text-emerald-700' : 'text-rose-700', ok ? 'border-emerald-200' : 'border-rose-200');
+  fb.innerHTML = text;
+}
+
+if ($('#mSendOtpBtn')) {
+  $('#mSendOtpBtn').addEventListener('click', () => {
+    const email = ($('#mForgotEmail').value || '').trim();
+    if (!email) {
+      showModalOtpMsg('আগে রেজিস্টার্ড ইমেইল ঠিকানা দিন।', false);
+      return;
+    }
+    const btn = $('#mSendOtpBtn');
+    btn.disabled = true;
+    btn.innerText = 'Sending OTP...';
+    const fd = new URLSearchParams();
+    fd.append('action', 'send_otp');
+    fd.append('email', email);
+
+    fetch('otp_password_reset.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: fd.toString()
+    })
+    .then(r => r.json())
+    .then(data => {
+      btn.disabled = false;
+      btn.innerText = 'Send Email OTP';
+      if (data.status === 'ok') {
+        $('#modalOtpStep2').classList.remove('hidden');
+        showModalOtpMsg(data.message, true);
+      } else {
+        showModalOtpMsg(data.message || 'OTP পাঠানো যায়নি।', false);
+      }
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.innerText = 'Send Email OTP';
+      showModalOtpMsg('সার্ভারে সংযোগ করা যায়নি।', false);
+    });
+  });
+}
+
+if ($('#mVerifyOtpBtn')) {
+  $('#mVerifyOtpBtn').addEventListener('click', () => {
+    const email = ($('#mForgotEmail').value || '').trim();
+    const otp = ($('#mOtpCode').value || '').trim();
+    if (!email || !otp) {
+      showModalOtpMsg('ইমেইল এবং ৬ ডিজিটের OTP লিখুন।', false);
+      return;
+    }
+    const fd = new URLSearchParams();
+    fd.append('action', 'verify_otp');
+    fd.append('email', email);
+    fd.append('otp', otp);
+
+    fetch('otp_password_reset.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: fd.toString()
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.status === 'ok') {
+        $('#modalOtpStep3').classList.remove('hidden');
+        showModalOtpMsg(data.message, true);
+      } else {
+        showModalOtpMsg(data.message || 'OTP সঠিক নয়।', false);
+      }
+    })
+    .catch(() => showModalOtpMsg('OTP যাচাই করা যায়নি।', false));
+  });
+}
+
+if ($('#mResetPassBtn')) {
+  $('#mResetPassBtn').addEventListener('click', () => {
+    const email = ($('#mForgotEmail').value || '').trim();
+    const newPass = ($('#mNewPass').value || '').trim();
+    const confPass = ($('#mConfPass').value || '').trim();
+    if (!newPass || !confPass) {
+      showModalOtpMsg('নতুন পাসওয়ার্ড দুটি পূরণ করুন।', false);
+      return;
+    }
+    if (newPass !== confPass) {
+      showModalOtpMsg('নতুন পাসওয়ার্ড দুটি মেলেনি!', false);
+      return;
+    }
+    const fd = new URLSearchParams();
+    fd.append('action', 'reset_password');
+    fd.append('email', email);
+    fd.append('new_password', newPass);
+
+    fetch('otp_password_reset.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: fd.toString()
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.status === 'ok') {
+        showModalOtpMsg(data.message, true);
+        setTimeout(() => {
+          switchModalView('login');
+          if ($('#email')) $('#email').value = email;
+        }, 1200);
+      } else {
+        showModalOtpMsg(data.message || 'পাসওয়ার্ড আপডেট করা যায়নি।', false);
+      }
+    })
+    .catch(() => showModalOtpMsg('পাসওয়ার্ড আপডেট ব্যর্থ হয়েছে।', false));
+  });
+}
 
 const loginForm = $('#loginForm');
 if (loginForm) {
@@ -1512,9 +1832,6 @@ if (loginForm) {
   });
 }
 
-/* ==========================================================
-   GUEST MODE PROTECTION
-   ========================================================== */
 const PROTECT = [
   [/exam_history\.php/,        'Exam Records দেখতে'],
   [/exam\.php/,                'পরীক্ষা দিতে'],
@@ -1531,6 +1848,165 @@ document.addEventListener('click', e => {
   if (why) { e.preventDefault(); openLogin(why, h); return; }
 });
 if (/[?&]login=1/.test(location.search)) openLogin('এই পেজ দেখতে');
+(function () {
+  const VAPID_PUBLIC_KEY = 'YOUR_VAPID_PUBLIC_KEY';
+  const popup = $('#pushNotifPopup');
+  const allowBtn = $('#allowPushNotifBtn');
+  const dismissBtn = $('#dismissPushNotifBtn');
+  const closeBtn = $('#closePushNotifPopup');
+  const statusText = $('#pushNotifStatusText');
+
+  function urlBase64ToUint8Array(base64String) {
+    const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  }
+
+  function updateStatus() {
+    if (!statusText || !('Notification' in window)) return;
+    if (Notification.permission === 'granted') {
+      statusText.textContent = 'চালু আছে (Allowed)';
+      statusText.className = 'text-emerald-600';
+    } else if (Notification.permission === 'denied') {
+      statusText.textContent = 'ব্লক করা আছে';
+      statusText.className = 'text-rose-600';
+    } else {
+      statusText.textContent = 'অনুমতি প্রয়োজন';
+      statusText.className = 'text-amber-600';
+    }
+  }
+
+ function openPopup() {
+  if (!popup) return;
+  updateStatus();
+  popup.classList.remove('hidden');
+  popup.classList.add('flex', 'show');
+}
+
+function closePopup() {
+  if (!popup) return;
+  popup.classList.remove('flex', 'show');
+  popup.classList.add('hidden');
+  document.body.style.overflow = 'auto';
+  document.documentElement.style.overflow = 'auto';
+}
+
+  async function savePushSubscription(reg) {
+    if (!('PushManager' in window)) return;
+    if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.startsWith('YOUR_')) return;
+
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+
+    await fetch('save_push_subscription.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub.toJSON())
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', closePopup);
+  if (dismissBtn) dismissBtn.addEventListener('click', closePopup);
+  if (popup) popup.addEventListener('click', e => { if (e.target === popup) closePopup(); });
+
+  if (allowBtn) {
+    allowBtn.addEventListener('click', async () => {
+      if (!('Notification' in window)) return;
+
+      let reg = null;
+      if ('serviceWorker' in navigator) {
+        try {
+          reg = await navigator.serviceWorker.register('sw.js');
+          await navigator.serviceWorker.ready;
+        } catch (e) {}
+      }
+
+      const permission = await Notification.requestPermission();
+      updateStatus();
+
+      if (permission === 'granted') {
+        closePopup();
+        if (reg) {
+          try { await savePushSubscription(reg); } catch (e) {}
+        }
+        if (reg && reg.showNotification) {
+          reg.showNotification('JobSheba নোটিফিকেশন চালু হয়েছে', {
+            body: 'নতুন সার্কুলার ও পরীক্ষার আপডেট এখন নোটিফিকেশনে পাবেন।',
+            icon: 'img/jobsheba_icon.png',
+            badge: 'img/jobsheba_icon.png'
+          });
+        }
+      }
+    });
+  }
+
+  if ('Notification' in window && Notification.permission === 'default') {
+    setTimeout(() => {
+      if (Notification.permission === 'default' && !$('#loginModal').classList.contains('show') && !$('#applyHelpModal').classList.contains('show')) {
+        openPopup();
+      }
+    }, 2000);
+  }
+})();
+(function () {
+  const VAPID_PUBLIC_KEY = 'BC9BTuvpISGFT24HFBQM0mtZTHb3K8igRm6-YlaESDDoGAYcEeyClbVgvhGX79UvxxnBroLhr3YL8UQo__k1L4A';
+
+  function urlBase64ToUint8Array(base64String) {
+    const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+      outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+  }
+
+  async function subscribeVisitorToPush() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+    if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.startsWith('YOUR_')) return;
+
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+
+    await fetch('save_push_subscription.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub.toJSON())
+    });
+  }
+
+  const allowBtn = document.getElementById('allowPushNotifBtn');
+  if (allowBtn) {
+    allowBtn.addEventListener('click', async () => {
+      if (!('Notification' in window)) return;
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        await subscribeVisitorToPush();
+      }
+    });
+  }
+})();
+document.body.style.overflow = 'auto';
+document.documentElement.style.overflow = 'auto';
 </script>
 </body>
 </html>

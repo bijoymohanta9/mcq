@@ -46,6 +46,8 @@
 
                     $cirRowId      = (int)$row['id'];
                     $isNewCircular = ($highlightCirId > 0 && $highlightCirId === $cirRowId);
+                    $officeLogo    = !empty($row['logo']) ? 'uploads/circulars/' . htmlspecialchars(basename($row['logo']), ENT_QUOTES, 'UTF-8') : '';
+                    $description   = !empty($row['description']) ? $row['description'] : '';
         ?>
             <div class="bg-white border <?php echo $isNewCircular ? 'border-rose-400 ring-2 ring-rose-200 bg-rose-50/20' : 'border-slate-200'; ?> rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
@@ -59,23 +61,37 @@
                         </span>
                     </div>
 
-                    <!-- Title & Organization -->
-                    <div>
-                        <div class="flex items-start justify-between gap-2">
-                            <h3 class="text-sm font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
-                                <?php echo $row['title']; ?>
-                            </h3>
-                            <?php if ($isNewCircular): ?>
-                                <span class="new-blink-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
-                                    new
-                                </span>
-                            <?php endif; ?>
+                    <!-- Logo, Title & Organization (PDF Point 13) -->
+                    <div class="flex items-start gap-3">
+                        <?php if (!empty($officeLogo)): ?>
+                            <img src="<?php echo $officeLogo; ?>" alt="Office Logo" class="w-11 h-11 rounded-xl object-contain border border-slate-200 bg-white p-1 shrink-0">
+                        <?php else: ?>
+                            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 border border-indigo-100 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-building text-base"></i>
+                            </div>
+                        <?php endif; ?>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="text-sm font-bold text-slate-800 line-clamp-2 hover:text-indigo-600 transition">
+                                    <?php echo $row['title']; ?>
+                                </h3>
+                                <?php if ($isNewCircular): ?>
+                                    <span class="new-blink-badge shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-600 text-white shadow-sm">
+                                        new
+                                    </span>
+                                <?php endif; ?>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 font-medium">
+                                <?php echo $row['organization']; ?>
+                            </p>
                         </div>
-                        <p class="text-xs text-slate-500 mt-1 font-medium flex items-center gap-1.5">
-                            <i class="fa-solid fa-building text-slate-400"></i>
-                            <span><?php echo $row['organization']; ?></span>
-                        </p>
                     </div>
+
+                    <?php if (!empty($description)): ?>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                            <?php echo nl2br(htmlspecialchars($description, ENT_QUOTES, 'UTF-8')); ?>
+                        </p>
+                    <?php endif; ?>
 
                     <!-- Details Box -->
                     <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-center justify-between text-xs">
@@ -135,11 +151,9 @@
 <!-- WhatsApp A-to-Z Support & Payment Info Modal -->
 <div id="applyHelpModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100 space-y-4 relative animate-fade-in">
-        
         <button onclick="closeApplyHelpModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
             <i class="fa-solid fa-xmark"></i>
         </button>
-
         <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl">
                 <i class="fa-brands fa-whatsapp"></i>
@@ -149,12 +163,10 @@
                 <p class="text-xs text-slate-500">কোনো ঝামেলা ছাড়াই নির্ভুলভাবে আবেদন করুন</p>
             </div>
         </div>
-
         <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
             <span class="text-[10px] font-bold text-slate-400 uppercase block">নির্বাচিত সার্কুলার:</span>
             <p id="modalCircularTitle" class="text-xs font-bold text-indigo-700 mt-0.5"></p>
         </div>
-
         <div class="space-y-2.5 text-xs text-slate-600">
             <p class="font-bold text-slate-800">কীভাবে আবেদন ও পেমেন্ট করবেন?</p>
             <ul class="space-y-2">
@@ -172,7 +184,6 @@
                 </li>
             </ul>
         </div>
-
         <div class="pt-2">
             <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" 
                class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
@@ -187,22 +198,15 @@
     function openApplyHelpModal(circularTitle) {
         const whatsappNumber = "<?php echo $whatsapp_no; ?>";
         document.getElementById('modalCircularTitle').innerText = circularTitle;
-        
         const message = `আসসালামু আলাইকুম, আমি '${circularTitle}' সার্কুলারে আপনাদের মাধ্যমে বন্ধু হিসেবে A-to-Z আবেদন করতে চাই। কী কী তথ্য লাগবে এবং পেমেন্ট প্রসেসটি জানাবেন।`;
-        const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-        
-        document.getElementById('whatsappDirectLink').href = whatsappUrl;
+        document.getElementById('whatsappDirectLink').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
         document.getElementById('applyHelpModal').classList.remove('hidden');
     }
-
     function closeApplyHelpModal() {
         document.getElementById('applyHelpModal').classList.add('hidden');
     }
-
     document.getElementById('applyHelpModal').addEventListener('click', function(e) {
-        if (e.target === this) {
-            closeApplyHelpModal();
-        }
+        if (e.target === this) closeApplyHelpModal();
     });
 </script>
 

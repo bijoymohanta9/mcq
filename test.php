@@ -8,6 +8,23 @@
     $catId         = Session::get("exam_category_id");
     $subId         = Session::get("exam_subject_id");
 
+    // নতুন পরীক্ষা শুরু হলে (প্রথম প্রশ্ন q=1 এবং GET রিকোয়েস্ট) আগের user_ans ক্লিয়ার করা
+    $reqQ = isset($_GET['q']) ? (int)$_GET['q'] : 1;
+    $currentStartTime = Session::get("exam_start_time") ? (int)Session::get("exam_start_time") : 0;
+    $lastTrackedStart = Session::get("tracked_exam_start_time") ? (int)Session::get("tracked_exam_start_time") : 0;
+
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' && ($reqQ <= 1 || ($currentStartTime > 0 && $currentStartTime !== $lastTrackedStart))) {
+        if ($reqQ <= 1) {
+            Session::set("user_ans", array());
+            Session::set("tracked_exam_start_time", $currentStartTime);
+        }
+    }
+
+    $userAnswers = Session::get("user_ans");
+    if (!is_array($userAnswers)) {
+        $userAnswers = array();
+    }
+
     // টাইমার ক্যালকুলেশন
     $timeLimit        = Session::get("exam_time_limit") ? (int)Session::get("exam_time_limit") : 5; // মিনিটে
     $startTime        = Session::get("exam_start_time") ? (int)Session::get("exam_start_time") : time();
@@ -21,9 +38,18 @@
         $selectedAns   = isset($_POST['ans']) ? (int)$_POST['ans'] : 0;
 
         // বর্তমান প্রশ্নের আসল Primary Key ID বের করা
-        if (isset($examQuestions[$currentNumber - 1])) {
-            $quesId = $examQuestions[$currentNumber - 1]; // যেমন: 68
-            
+        if (is_array($examQuestions) && isset($examQuestions[$currentNumber - 1])) {
+            $quesId = (int)$examQuestions[$currentNumber - 1]; // যেমন: 68
+
+            // পরীক্ষার্থীর উত্তর সেশনে সংরক্ষণ করা (viewans.php-এর জন্য)
+            $userAnswers[$quesId] = $selectedAns;
+            Session::set("user_ans", $userAnswers);
+            Session::set("last_exam_questions", $examQuestions);
+            Session::set("last_exam_user_ans", $userAnswers);
+            Session::set("last_exam_category_id", (int)$catId);
+            Session::set("last_exam_subject_id", (int)$subId);
+            Session::set("last_exam_total_ques", (int)$totalQues);
+
             // উত্তর প্রসেস করা (Score / Correct Answer আপডেট)
             if (method_exists($exm, 'processAnswer')) {
                 $exm->processAnswer($quesId, $selectedAns);
@@ -44,14 +70,14 @@
     // ৩. বর্তমান প্রশ্নের সিকোয়েন্স নম্বর (q = 1, 2, 3...)
     $number = isset($_GET['q']) ? (int)$_GET['q'] : 1;
 
-    if (!$examQuestions || $number > $totalQues || !isset($examQuestions[$number - 1])) {
+    if (!$examQuestions || !is_array($examQuestions) || $number > $totalQues || !isset($examQuestions[$number - 1])) {
         header("Location: final.php");
         exit();
     }
 
     // $quesId হলো tbl_ques টেবিলের মূল Primary Key 'id' (যেমন: 68)
-    $quesId   = $examQuestions[$number - 1];
-    
+    $quesId = (int)$examQuestions[$number - 1];
+
     // Primary Key 'id' দিয়ে প্রশ্ন ফেচ করা
     if (method_exists($exm, 'getQuestionById')) {
         $question = $exm->getQuestionById($quesId);
@@ -76,6 +102,8 @@
             $subjectName = $row['subject_name'] ?? $row['name'];
         }
     }
+
+    $previousSelectedAns = isset($userAnswers[$quesId]) ? (int)$userAnswers[$quesId] : 0;
 ?>
 
 <div class="max-w-3xl mx-auto my-8 px-4">
@@ -121,9 +149,10 @@
                     $ans = $exm->getAnswers($quesId);
                     if ($ans):
                         while ($row = $ans->fetch_assoc()):
+                            $isChecked = ($previousSelectedAns > 0 && (int)$row['id'] === $previousSelectedAns) ? 'checked' : '';
             ?>
                 <label class="flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 transition cursor-pointer group">
-                    <input type="radio" name="ans" value="<?php echo $row['id']; ?>" class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300" required>
+                    <input type="radio" name="ans" value="<?php echo (int)$row['id']; ?>" <?php echo $isChecked; ?> class="w-4 h-4 text-indigo-600 focus:ring-indigo-500 border-slate-300" required>
                     <span class="ml-3 text-sm font-semibold text-slate-700 group-hover:text-slate-900">
                         <?php echo htmlspecialchars($row['ans']); ?>
                     </span>

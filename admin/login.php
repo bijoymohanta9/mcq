@@ -2,24 +2,60 @@
     $filepath = realpath(dirname(__FILE__));
     include_once ($filepath.'/../lib/Session.php');
     Session::init();
+    include_once ($filepath.'/../lib/Database.php');
     include_once ($filepath.'/../classes/Admin.php');
+
+    $db = new Database();
     $ad = new Admin();
 
-    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-        $selectedRole = isset($_POST['adminUser']) ? strtolower(trim($_POST['adminUser'])) : 'admin';
-        if (!in_array($selectedRole, array('admin', 'co-admin'), true)) {
-            $selectedRole = 'admin';
+    if (isset($db->link) && $db->link instanceof mysqli) {
+        $db->link->set_charset("utf8mb4");
+    }
+
+    // Load adminUser options directly from tbl_admin
+    $adminUserOptions = array();
+    if (isset($db->link) && $db->link instanceof mysqli) {
+        $uRes = $db->link->query("SELECT `adminId`, `adminUser`, `name` FROM `tbl_admin` ORDER BY `adminId` ASC");
+        if ($uRes && $uRes->num_rows > 0) {
+            while ($uRow = $uRes->fetch_assoc()) {
+                $uVal = trim((string)($uRow['adminUser'] ?? ''));
+                if ($uVal !== '') {
+                    $adminUserOptions[] = array(
+                        'adminUser' => $uVal,
+                        'name'      => trim((string)($uRow['name'] ?? ''))
+                    );
+                }
+            }
         }
-        $_SESSION['pending_admin_role'] = $selectedRole;
+    }
+
+    if (empty($adminUserOptions)) {
+        $adminUserOptions = array(
+            array('adminUser' => 'admin', 'name' => ''),
+            array('adminUser' => 'co-admin', 'name' => '')
+        );
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $postedUser = isset($_POST['adminUser']) ? trim((string)$_POST['adminUser']) : 'admin';
+        $lowerUser  = strtolower($postedUser);
+        $resolvedRole = (strpos($lowerUser, 'co-admin') !== false || strpos($lowerUser, 'coadmin') !== false) ? 'co-admin' : 'admin';
+
+        $_SESSION['pending_admin_role'] = $resolvedRole;
 
         $adminData = $ad->getAdminData($_POST);
 
         if (Session::get("adminLogin") == true || Session::get("login") == true || isset($_SESSION['adminId']) || isset($_SESSION['adminUser'])) {
-            Session::set("adminRole", $selectedRole);
-            $_SESSION['adminRole'] = $selectedRole;
+            Session::set("adminRole", $resolvedRole);
+            $_SESSION['adminRole'] = $resolvedRole;
+            if (!isset($_SESSION['adminUser'])) {
+                $_SESSION['adminUser'] = $postedUser;
+            }
             unset($_SESSION['pending_admin_role']);
         }
     }
+
+    $selectedAdminUser = isset($_POST['adminUser']) ? trim((string)$_POST['adminUser']) : (string)$adminUserOptions[0]['adminUser'];
 ?>
 <!DOCTYPE html>
 <html lang="bn">
@@ -73,7 +109,7 @@
             <!-- Form Section -->
             <form action="" method="post" class="space-y-5">
                 
-                <!-- Username Dropdown -->
+                <!-- Username Dropdown loaded from tbl_admin.adminUser -->
                 <div>
                     <label class="block text-xs font-medium text-slate-300 mb-2">ইউজারনেম</label>
                     <div class="relative">
@@ -82,21 +118,34 @@
                         </span>
                         <select name="adminUser" required 
                                 class="w-full pl-11 pr-4 py-3 bg-slate-900/60 border border-slate-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
-                            <option value="admin" class="bg-slate-900 text-slate-100" <?php echo ((isset($_POST['adminUser']) ? $_POST['adminUser'] : 'admin') === 'admin') ? 'selected' : ''; ?>>admin</option>
-                            <option value="co-admin" class="bg-slate-900 text-slate-100" <?php echo ((isset($_POST['adminUser']) ? $_POST['adminUser'] : '') === 'co-admin') ? 'selected' : ''; ?>>co-admin</option>
+                            <?php foreach ($adminUserOptions as $opt): ?>
+                                <?php
+                                    $uVal  = (string)$opt['adminUser'];
+                                    $uName = (string)$opt['name'];
+                                    $label = ($uName !== '' && $uName !== '0') ? ($uVal . ' (' . $uName . ')') : $uVal;
+                                    $isSel = ($selectedAdminUser === $uVal);
+                                ?>
+                                <option value="<?php echo htmlspecialchars($uVal, ENT_QUOTES, 'UTF-8'); ?>" class="bg-slate-900 text-slate-100" <?php echo $isSel ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                 </div>
 
-                <!-- Password Input -->
+                <!-- Password Input with Show/Hide Eye Button -->
                 <div>
-                    <label class="block text-xs font-medium text-slate-300 mb-2">পাসওয়ার্ড</label>
+                    <label for="adminPassInput" class="block text-xs font-medium text-slate-300 mb-2">পাসওয়ার্ড</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
                             <i class="fa-solid fa-lock text-xs"></i>
                         </span>
-                        <input type="password" name="adminPass" placeholder="••••••••" required 
-                               class="w-full pl-11 pr-4 py-3 bg-slate-900/60 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <input id="adminPassInput" type="password" name="adminPass" placeholder="••••••••" required 
+                               class="w-full pl-11 pr-11 py-3 bg-slate-900/60 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                        <button type="button" id="toggleAdminPassBtn" aria-label="পাসওয়ার্ড দেখুন বা লুকান" title="পাসওয়ার্ড দেখুন বা লুকান" aria-pressed="false"
+                                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-indigo-400 focus:outline-none cursor-pointer transition-colors">
+                            <i id="toggleAdminPassIcon" class="fa-solid fa-eye text-sm"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -117,6 +166,26 @@
         </div>
 
     </div>
+
+    <script>
+        (function () {
+            const toggleBtn = document.getElementById('toggleAdminPassBtn');
+            const passInput = document.getElementById('adminPassInput');
+            const passIcon  = document.getElementById('toggleAdminPassIcon');
+
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener('click', function () {
+                    const isHidden = passInput.type === 'password';
+                    passInput.type = isHidden ? 'text' : 'password';
+                    toggleBtn.setAttribute('aria-pressed', String(isHidden));
+                    if (passIcon) {
+                        passIcon.classList.toggle('fa-eye', !isHidden);
+                        passIcon.classList.toggle('fa-eye-slash', isHidden);
+                    }
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>

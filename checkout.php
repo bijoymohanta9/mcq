@@ -13,6 +13,40 @@
     // ১. পেমেন্ট সাবমিট প্রসেস করা
     if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['submit_payment'])) {
         $msg = $exm->createSubscriptionRequest($_POST, $userId);
+
+        if (stripos((string)$msg, 'success') !== false || mb_strpos((string)$msg, 'সফল', 0, 'UTF-8') !== false) {
+            include_once ($filepath . '/../lib/Database.php');
+            $tmpDb = new Database();
+            $nLink = $tmpDb->link;
+
+            if ($nLink instanceof mysqli) {
+                $nLink->set_charset("utf8mb4");
+                $nLink->query("
+                    CREATE TABLE IF NOT EXISTS `admin_notifications` (
+                        `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                        `type` VARCHAR(32) NOT NULL DEFAULT 'signup',
+                        `title` VARCHAR(255) NOT NULL,
+                        `message` TEXT NOT NULL,
+                        `target_url` VARCHAR(255) DEFAULT NULL,
+                        `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+                        `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                        PRIMARY KEY (`id`),
+                        KEY `idx_is_read` (`is_read`),
+                        KEY `idx_created_at` (`created_at`)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+                ");
+
+                $subMethod = trim((string)($_POST['payment_method'] ?? ''));
+                $subTrx    = trim((string)($_POST['trx_id'] ?? ''));
+                $subAmt    = (int)($_POST['amount'] ?? 0);
+                $subPlan   = trim((string)($_POST['duration'] ?? ''));
+
+                $subTitle = mysqli_real_escape_string($nLink, 'নতুন সাবস্ক্রিপশন');
+                $subMsg   = mysqli_real_escape_string($nLink, "ইউজার #{$userId} ({$subPlan}) — ৳{$subAmt} ({$subMethod}, TrxID: {$subTrx}) সাবস্ক্রিপশন রিকোয়েস্ট পাঠিয়েছেন।");
+                $subUrl   = mysqli_real_escape_string($nLink, 'subscriptions.php');
+                $nLink->query("INSERT INTO `admin_notifications` (`type`, `title`, `message`, `target_url`, `is_read`) VALUES ('subscription', '{$subTitle}', '{$subMsg}', '{$subUrl}', 0)");
+            }
+        }
     }
 
     // ২. GET Parameter থেকে ডাটা গ্রহণ করা
